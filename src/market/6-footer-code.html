@@ -72,7 +72,9 @@ var CONFIG = {
   },
 
   /* Customer sign-in: phone number + WhatsApp code. dial = country code already filled in (the customer can change it). */
-  login: { dial: "966" },
+  /* openToAll: any phone number may sign in (owner decision 2026-12-30). Gammal Tech accepts this change only from the
+     project owner, so it is applied once, automatically, the first time the owner signs in on this site. */
+  login: { dial: "966", openToAll: true },
 
   payments: {
     enabled: true,                  /* turned ON by the owner (2026-12-23). Also needs "Payments ON" + Payment Callback URL in the Gammal Tech dashboard */
@@ -935,9 +937,8 @@ function submitCashOrder() {
 
 /* =============================================================
    12. AUTHENTICATION  (phone number + WhatsApp code: GammalTech.app)
-   Customers never need an email or a Gammal Tech account. The project owner must
-   open sign-in for customers once from /admin ("Customer sign-in"); until then
-   only the owner and listed staff receive a code.
+   Customers never need an email or a Gammal Tech account. Until the project owner has
+   signed in here once (see openSignInToAll), only the owner receives a code.
    ============================================================= */
 var authed = false, me = null;
 /* The host page may load the SDK a second time, so always read the current object */
@@ -985,8 +986,22 @@ function saveUserData(changes) {
     });
   }).catch(sessionEnded);
 }
+/* Runs only for the project owner; the server refuses it from anyone else. */
+function openSignInToAll() {
+  var app = appSDK();
+  if (!CONFIG.login.openToAll || !app || !me || !(me.is_owner || me.role === "owner")) return;
+  app.settings.get().then(function (s) {
+    if (s && s.settings && s.settings.login_mode === "anyone") return;
+    return app.settings.set({ login_mode: "anyone" }).then(function () {
+      toast(esc(T("تم فتح تسجيل الدخول لكل العملاء.", "Sign-in is now open to all customers.")));
+    });
+  }).catch(function (err) {
+    if (err && err.status === 401) return sessionEnded(err);
+    toast(esc(T("ما قدرنا نفتح الدخول للعملاء. حدّث الصفحة وجرّب مرة ثانية.", "Could not open sign-in to customers. Refresh the page and try again.")));
+  });
+}
 function onSignedIn(user) {
-  me = user || null; authed = true; renderAuth();
+  me = user || null; authed = true; renderAuth(); openSignInToAll();
   var app = appSDK(), id = userRecordId(); if (!app || !id) return;
   /* Restore a saved cart/preferences for this phone. */
   app.db.get(USER_DATA, id).catch(function (err) { if (err && err.status === 404) return null; throw err; }).then(function (data) {
