@@ -1,0 +1,481 @@
+<!-- ============================================================
+     OASIS PLAZA — HOME PAGE — BODY CODE
+     Paste into the MeNooN "Body code" field.
+     Routes: / · /restaurant · /cafe · /market · /about
+     ============================================================ -->
+<div id="oz" dir="rtl" lang="ar" data-lang="ar">
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-palm" viewBox="0 0 24 28"><path fill="currentColor" d="M12.6 9.2c2.6-3.4 6.6-3.9 9.9-2.2-3.1-.2-5.6.8-7.3 2.6 2.9-.9 5.9.1 7.6 2.6-2.6-1.2-5.3-1.2-7.4.1 1.2 1.6 1.7 3.6 1.3 5.6-.6-2-1.8-3.6-3.3-4.6-.1 4.9.9 10 2.6 14.5h-2.3c-1.4-4.3-2.2-9-2-13.8-1.6 1-2.8 2.7-3.3 4.6-.5-2 .1-4 1.3-5.6-2.1-1.3-4.8-1.3-7.4-.1 1.7-2.5 4.7-3.5 7.6-2.6C8.2 8.1 5.7 7.1 2.6 7.3c3.3-1.7 7.2-1.2 9.8 2.1-.1-2.6 1.4-5.3 4-6.6-1.3 1.6-2 3.6-1.8 6.4z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 7h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 7zm3 0V6a4 4 0 0 1 8 0v1"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7.5 8a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm9 2-4-4M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5v-9z"/><circle cx="8.5" cy="9.5" r="1" fill="currentColor"/><circle cx="12" cy="9.5" r="1" fill="currentColor"/><circle cx="15.5" cy="9.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9L12 2.5zm6.5 12.5.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6l.1 6.5L15 12 3.5 13.9z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zm13 1h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3m4-3v3"/></symbol>
+  <symbol id="i-dish" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M3 17h18M5 17a7 7 0 0 1 14 0M12 7V5m-2 0h4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 8h16l-1 12H5L4 8zm4 0a4 4 0 0 1 8 0"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 7h18v10H3zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 10v4m12-4v4"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 6h18v12H3zM3 10h18M7 15h4"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 7h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7zm0 0 11-3v3m1 7h4"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2.1-13.9L20 18M8.1 16.9 20 6"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 11h16v9H4zm-1-4h18v4H3zm9 0v13M12 7S10.5 3 8 3.5 8.5 7 12 7zm0 0s1.5-4 4-3.5S15.5 7 12 7z"/></symbol>
+  <symbol id="i-needle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M19 5 6 18l-2 2m15-15a1.5 1.5 0 1 0-2-2l-1 3M9 9c-4 1-5 4-3 6s5 1 6-3"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15M5 19l7-7"/></symbol>
+  <!-- Market aisle icons (fallback for market products without a photo, on every page) -->
+  <symbol id="i-m-water" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M10 2.5h4v2.2l1.6 2.3v13a1.5 1.5 0 0 1-1.5 1.5H9.9a1.5 1.5 0 0 1-1.5-1.5V7l1.6-2.3zM8.4 11h7.2m-7.2 5h7.2"/></symbol>
+  <symbol id="i-m-can" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M8 4.5h8l1 2v11.5l-1 2H8l-1-2V6.5zM7 7h10M7 17h10M11 3.5h2"/></symbol>
+  <symbol id="i-m-juice" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" d="M8 7h8l-.9 13a1.2 1.2 0 0 1-1.2 1.1h-3.8A1.2 1.2 0 0 1 8.9 20zM12 7l2-4.5h2.5M8.3 11.5h7.4"/></symbol>
+  <symbol id="i-m-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M13.5 2.5 5.5 13.5h6l-1 8 8-11h-6z"/></symbol>
+  <symbol id="i-m-protein" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M3 12h2m14 0h2M5 8.5v7M19 8.5v7M7.5 6.5v11M16.5 6.5v11M7.5 12h9"/></symbol>
+  <symbol id="i-m-chips" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6 3.5h12l-1 3 1 11-1 3H7l-1-3 1-11zM9.5 11.5c1.2-1.5 3.8-1.5 5 0-1.2 1.5-3.8 1.5-5 0z"/></symbol>
+  <symbol id="i-m-choc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6 3.5h12v17H6zM6 9h12M6 14.5h12M12 3.5v17"/></symbol>
+  <symbol id="i-m-cookie" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M20.5 12.5A8.5 8.5 0 1 1 11.5 3.5a3 3 0 0 0 3.2 3.4 3 3 0 0 0 3.4 3.4 3 3 0 0 0 2.4 2.2zM9 10h.01M8.5 15h.01M13 14h.01M15.5 16.5h.01"/></symbol>
+  <symbol id="i-m-candy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M9 9a4.2 4.2 0 1 1 6 6 4.2 4.2 0 0 1-6-6zM9 9 5.5 5.5 3 7l1 2.5L9 9zm6 6 3.5 3.5L21 17l-1-2.5L15 15z"/></symbol>
+  <symbol id="i-m-ice" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M7 10a5 5 0 0 1 10 0zm0 0 5 11.5L17 10"/></symbol>
+  <symbol id="i-m-bowl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0zM8 8.5c0-1.5 1-1.5 1-3M12 8.5c0-1.5 1-1.5 1-3M16 8.5c0-1.5 1-1.5 1-3"/></symbol>
+</svg>
+
+<a class="oz-skip" href="#oz-main"><span data-ar>تخطَّ إلى المحتوى</span><span data-en>Skip to content</span></a>
+
+<!-- ================= 01 · NAVBAR ================= -->
+<header class="oz-nav" id="oz-nav">
+  <div class="oz-wrap oz-nav__in">
+    <a class="oz-brand" href="/" aria-label="Oasis Plaza">OASIS<svg aria-hidden="true"><use href="#i-palm"/></svg><b>PLAZA</b></a>
+    <nav class="oz-nav__links" aria-label="Main">
+      <a href="/" aria-current="page"><span data-ar>الرئيسية</span><span data-en>Home</span></a>
+      <a href="/restaurant"><span data-ar>المطعم</span><span data-en>Restaurant</span></a>
+      <a href="/cafe"><span data-ar>الكافيه</span><span data-en>Café</span></a>
+      <a href="/market"><span data-ar>الماركت</span><span data-en>Market</span></a>
+      <a href="/about"><span data-ar>اكتشف الواحة</span><span data-en>Discover Oasis</span></a>
+    </nav>
+    <div class="oz-nav__tools">
+      <div class="oz-pillsel" role="group" aria-label="Language / اللغة">
+        <button type="button" data-set-lang="ar" aria-pressed="true">ع</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <label class="oz-cur"><span class="oz-sr"><span data-ar>العملة</span><span data-en>Currency</span></span>
+        <select data-currency-select>
+          <option value="SAR">SAR · ر.س</option>
+          <option value="USD">USD · $</option>
+          <option value="EGP">EGP · ج.م</option>
+        </select>
+      </label>
+      <div class="oz-acctwrap oz-acct" data-auth-root>
+        <button type="button" class="oz-icon-btn" data-account-btn aria-haspopup="true" aria-expanded="false">
+          <svg aria-hidden="true"><use href="#i-user"/></svg><i class="oz-dot"></i>
+          <span class="oz-sr" data-account-label></span>
+        </button>
+        <div class="oz-acctmenu" data-account-menu role="menu">
+          <p><span data-ar>أنت مسجّل الدخول</span><span data-en>You are signed in</span></p>
+          <button type="button" role="menuitem" data-logout><span data-ar>تسجيل الخروج</span><span data-en>Sign out</span></button>
+        </div>
+      </div>
+      <button type="button" class="oz-icon-btn" data-open-cart aria-controls="oz-drawer">
+        <svg aria-hidden="true"><use href="#i-cart"/></svg>
+        <span class="oz-badge" data-cart-count aria-hidden="true">0</span>
+        <span class="oz-sr" data-cart-label><span data-ar>سلة المشتريات</span><span data-en>Shopping cart</span></span>
+      </button>
+      <button type="button" class="oz-icon-btn oz-burger" data-burger aria-controls="oz-mm" aria-expanded="false">
+        <span class="oz-sr"><span data-ar>القائمة</span><span data-en>Menu</span></span>
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="oz-mm" id="oz-mm" aria-hidden="true">
+  <div class="oz-mm__scrim" data-close-mm></div>
+  <div class="oz-mm__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="oz-mm__top">
+      <a class="oz-brand" href="/" style="color:#fff">OASIS<svg aria-hidden="true"><use href="#i-palm"/></svg><b>PLAZA</b></a>
+      <button type="button" class="oz-icon-btn" data-close-mm style="color:#fff"><svg aria-hidden="true"><use href="#i-x"/></svg><span class="oz-sr"><span data-ar>إغلاق</span><span data-en>Close</span></span></button>
+    </div>
+    <nav class="oz-mm__links" aria-label="Mobile">
+      <a href="/" style="--i:0"><span><span data-ar>الرئيسية</span><span data-en>Home</span></span><small>01</small></a>
+      <a href="/restaurant" style="--i:1"><span><span data-ar>المطعم</span><span data-en>Restaurant</span></span><small>02</small></a>
+      <a href="/cafe" style="--i:2"><span><span data-ar>الكافيه</span><span data-en>Café</span></span><small>03</small></a>
+      <a href="/market" style="--i:3"><span><span data-ar>الماركت</span><span data-en>Market</span></span><small>04</small></a>
+      <a href="/about" style="--i:4"><span><span data-ar>اكتشف الواحة</span><span data-en>Discover Oasis</span></span><small>05</small></a>
+    </nav>
+    <div class="oz-mm__ctrl">
+      <label><span data-ar>اللغة</span><span data-en>Language</span></label>
+      <div class="oz-pillsel" role="group" aria-label="Language">
+        <button type="button" data-set-lang="ar" aria-pressed="true">العربية</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+      </div>
+      <label><span data-ar>عملة العرض</span><span data-en>Display currency</span></label>
+      <label class="oz-cur"><span class="oz-sr">Currency</span>
+        <select data-currency-select>
+          <option value="SAR">SAR · ر.س</option>
+          <option value="USD">USD · $</option>
+          <option value="EGP">EGP · ج.م</option>
+        </select>
+      </label>
+      <button type="button" class="oz-btn oz-btn--gold" data-login-btn><svg aria-hidden="true"><use href="#i-user"/></svg><span data-login-text><span data-ar>تسجيل الدخول</span><span data-en>Sign in</span></span></button>
+    </div>
+  </div>
+</div>
+
+<main id="oz-main">
+
+<!-- ================= 02 · HERO ================= -->
+<section class="oz-hero oz-dark" aria-labelledby="oz-hero-title">
+  <div class="oz-hero__bg oz-media oz-media--dark" data-img="hero" data-eager data-parallax="0.25" data-parallax-mode="scroll" data-label-ar="واجهة أواسيس بلازا" data-label-en="Oasis Plaza exterior"><img data-static fetchpriority="high" decoding="async" alt="واجهة أواسيس بلازا" sizes="(max-width: 640px) 50vw, 25vw" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_240/oasis-plaza/venue/oasis-exterior-close 240w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/venue/oasis-exterior-close 480w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/venue/oasis-exterior-close"></div>
+  <div class="oz-wrap oz-hero__in">
+    <span class="oz-hero__kicker oz-rise" style="--d:150"><i></i><span data-ar>مطعم · كافيه · ماركت</span><span data-en>Restaurant · Café · Market</span></span>
+    <h1 id="oz-hero-title">
+      <span data-ar><span class="oz-mask"><span style="--d:300">واحتك المفضلة</span></span><span class="oz-mask"><span style="--d:450" class="oz-gold">لكل لحظة</span></span></span>
+      <span data-en><span class="oz-mask"><span style="--d:300">Your Favorite Oasis</span></span><span class="oz-mask"><span style="--d:450" class="oz-gold">for Every Moment</span></span></span>
+    </h1>
+    <p class="oz-hero__desc oz-rise" style="--d:700">
+      <span data-ar>مذاق يفتح النفس، قهوة تروق لك، وكل احتياجاتك في مكان واحد.</span>
+      <span data-en>Food that whets your appetite, coffee that suits your mood, and everything you need in one place.</span>
+    </p>
+    <div class="oz-hero__ctas oz-rise" style="--d:880">
+      <a class="oz-btn oz-btn--gold" href="/restaurant"><span data-ar>استكشف قائمة المطعم</span><span data-en>Explore the restaurant menu</span><svg class="oz-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="oz-btn oz-btn--light" href="/cafe"><span data-ar>اكتشف عالم القهوة</span><span data-en>Discover our coffee</span><svg class="oz-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="oz-btn oz-btn--light" href="/market"><span data-ar>تسوق الآن</span><span data-en>Shop now</span><svg class="oz-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="oz-hero__meta oz-rise" style="--d:1050">
+      <span><svg aria-hidden="true"><use href="#i-dish"/></svg><span data-ar>مطعم الواحة</span><span data-en>Oasis Restaurant</span></span>
+      <span><svg aria-hidden="true"><use href="#i-cup"/></svg><span data-ar>كافيه الواحة</span><span data-en>Oasis Café</span></span>
+      <span><svg aria-hidden="true"><use href="#i-bag"/></svg><span data-ar>ماركت الواحة</span><span data-en>Oasis Market</span></span>
+      <span><svg aria-hidden="true"><use href="#i-leaf"/></svg><span data-ar>جلسات خارجية مريحة</span><span data-en>Relaxed outdoor seating</span></span>
+    </div>
+  </div>
+  <div class="oz-scrollcue" aria-hidden="true">SCROLL</div>
+</section>
+
+<!-- ================= 03 · DISCOVER OUR WORLD ================= -->
+<section class="oz-sec" aria-labelledby="oz-world-title">
+  <div class="oz-wrap">
+    <div class="oz-head">
+      <div>
+        <span class="oz-eyebrow oz-rv"><span data-ar>اكتشف عالمنا</span><span data-en>Discover our world</span></span>
+        <h2 class="oz-h2 oz-rv" style="--i:1" id="oz-world-title"><span data-ar>ثلاث تجارب... ووجهة واحدة</span><span data-en>Three experiences... one destination</span></h2>
+      </div>
+      <p class="oz-lead oz-rv" style="--i:2"><span data-ar>مجمع واحد... كل احتياجاتكم. مذاق مميز، تسوق متكامل، وأوقات أجمل.</span><span data-en>A complete experience in one place: good food, great shopping and good times.</span></p>
+    </div>
+    <div class="oz-exp">
+      <a class="oz-xcard oz-rv" href="/restaurant" style="--i:0;--tint:rgba(23,77,59,.55)">
+        <div class="oz-media oz-media--dark" data-img="restaurant" data-label-ar="صالة مطعم الواحة" data-label-en="Oasis Restaurant dining hall"><img data-static loading="lazy" decoding="async" alt="صالة مطعم الواحة" sizes="(max-width: 640px) 50vw, 25vw" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_240/oasis-plaza/venue/restaurant-interior 240w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/venue/restaurant-interior 480w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/venue/restaurant-interior"></div>
+        <div class="oz-xcard__body">
+          <span class="oz-xcard__num">01 · RESTAURANT</span>
+          <h3><span data-ar>مطعم الواحة</span><span data-en>Oasis Restaurant</span></h3>
+          <p><span data-ar>مذاق يستحق التجربة</span><span data-en>Flavours worth the visit</span></p>
+          <span class="oz-xcard__go"><span data-ar>تصفّح القائمة</span><span data-en>Browse the menu</span><svg class="oz-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+      <a class="oz-xcard oz-rv" href="/cafe" style="--i:1;--tint:rgba(197,164,109,.6)">
+        <div class="oz-media oz-media--dark" data-img="cafe" data-label-ar="كافيه الواحة" data-label-en="Oasis Café lounge"><img data-static loading="lazy" decoding="async" alt="كافيه الواحة" sizes="(max-width: 640px) 50vw, 25vw" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_240/oasis-plaza/venue/cafe-interior 240w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/venue/cafe-interior 480w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/venue/cafe-interior"></div>
+        <div class="oz-xcard__body">
+          <span class="oz-xcard__num">02 · CAFÉ</span>
+          <h3><span data-ar>كافيه الواحة</span><span data-en>Oasis Café</span></h3>
+          <p><span data-ar>لكل مزاج قهوته</span><span data-en>A coffee for every mood</span></p>
+          <span class="oz-xcard__go"><span data-ar>قائمة المشروبات</span><span data-en>See the drinks</span><svg class="oz-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+      <a class="oz-xcard oz-rv" href="/market" style="--i:2;--tint:rgba(0,138,205,.45)">
+        <div class="oz-media oz-media--dark" data-img="market" data-label-ar="ممرات ماركت الواحة" data-label-en="Oasis Market aisles"><img data-static loading="lazy" decoding="async" alt="ممرات ماركت الواحة" sizes="(max-width: 640px) 50vw, 25vw" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_240/oasis-plaza/venue/market-interior 240w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/venue/market-interior 480w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/venue/market-interior"></div>
+        <div class="oz-xcard__body">
+          <span class="oz-xcard__num">03 · MARKET</span>
+          <h3><span data-ar>ماركت الواحة</span><span data-en>Oasis Market</span></h3>
+          <p><span data-ar>كل احتياجاتك أقرب إليك</span><span data-en>Everything you need, closer to you</span></p>
+          <span class="oz-xcard__go"><span data-ar>استكشف الماركت</span><span data-en>Explore the market</span><svg class="oz-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 · SIGNATURE PICKS ================= -->
+<section class="oz-sec oz-picks" aria-labelledby="oz-picks-title">
+  <div class="oz-wrap">
+    <div class="oz-head">
+      <div>
+        <span class="oz-eyebrow oz-rv"><span data-ar>اختيارات الواحة</span><span data-en>Oasis signature picks</span></span>
+        <h2 class="oz-h2 oz-rv" style="--i:1" id="oz-picks-title"><span data-ar>وش خاطرك فيه اليوم؟</span><span data-en>What are you craving today?</span></h2>
+      </div>
+      <p class="oz-lead oz-rv" style="--i:2"><span data-ar>ستة أطباق ومشروبات من قوائم المطعم والكافيه، بأسعارها المعتمدة.</span><span data-en>Six dishes and drinks from our restaurant and café menus, at their listed prices.</span></p>
+    </div>
+    <div class="oz-grid" data-picks aria-live="polite"></div>
+    <p class="oz-note" data-price-note></p>
+  </div>
+</section>
+
+<!-- ================= 05 · RESTAURANT EXPERIENCE ================= -->
+<section class="oz-sec oz-rest oz-dark" aria-labelledby="oz-rest-title">
+  <div class="oz-wrap oz-ed">
+    <div class="oz-collage">
+      <div class="oz-media oz-media--dark c1 oz-rv oz-rv--zoom" data-img="burger" data-parallax="-0.05" data-label-ar="أواسيس برجر" data-label-en="Oasis Burger"><img data-static loading="lazy" decoding="async" alt="أواسيس برجر" sizes="(max-width: 640px) 50vw, 25vw" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_240/oasis-plaza/restaurant/oasis-burger 240w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/restaurant/oasis-burger 480w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/restaurant/oasis-burger"></div>
+      <div class="oz-media oz-media--dark c2 oz-rv oz-rv--right" style="--i:1" data-img="pizza" data-parallax="0.08" data-label-ar="بيتزا" data-label-en="Pizza"><img data-static loading="lazy" decoding="async" alt="بيتزا" sizes="(max-width: 640px) 50vw, 25vw" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_240/oasis-plaza/restaurant/margherita-pizza 240w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/restaurant/margherita-pizza 480w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/restaurant/margherita-pizza"></div>
+      <div class="oz-media oz-media--dark c3 oz-rv oz-rv--left" style="--i:2" data-img="mixedGrill" data-parallax="0.04" data-label-ar="مشويات على الفحم" data-label-en="Charcoal grills"><img data-static loading="lazy" decoding="async" alt="مشويات على الفحم" sizes="(max-width: 640px) 50vw, 25vw" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_240/oasis-plaza/restaurant/mixed-grill 240w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/restaurant/mixed-grill 480w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/restaurant/mixed-grill"></div>
+      <div class="oz-stamp" aria-hidden="true"><span><span data-ar>مطعم<br>الواحة</span><span data-en>OASIS<br>KITCHEN</span></span></div>
+    </div>
+    <div>
+      <span class="oz-eyebrow oz-rv"><span data-ar>مطعم الواحة</span><span data-en>Oasis Restaurant</span></span>
+      <h2 class="oz-h2 oz-rv" style="--i:1" id="oz-rest-title"><span data-ar>من أول لقمة... تعرف الفرق</span><span data-en>From the first bite, you taste the difference</span></h2>
+      <p class="oz-lead oz-rv" style="--i:2"><span data-ar>برجر على خبز البريوش، بيتزا مخبوزة بعناية، مشويات على الفحم، وأطباق رئيسية مثل ستيك الريب آي والسلمون المشوي. أطباق شهية لكل الأذواق.</span><span data-en>Burgers on brioche buns, carefully baked pizzas, charcoal grills, and signature plates like ribeye steak and grilled salmon. Delicious food for every taste.</span></p>
+      <div class="oz-cats" data-rest-cats></div>
+      <div style="margin-top:32px" class="oz-rv" ><a class="oz-btn oz-btn--gold" href="/restaurant"><span data-ar>استكشف قائمة المطعم</span><span data-en>Explore the restaurant menu</span><svg class="oz-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 · CAFÉ EXPERIENCE ================= -->
+<section class="oz-sec oz-cafe" aria-labelledby="oz-cafe-title">
+  <div class="oz-wrap oz-cafe__grid">
+    <div>
+      <span class="oz-eyebrow oz-rv"><span data-ar>كافيه الواحة</span><span data-en>Oasis Café</span></span>
+      <h2 class="oz-h2 oz-rv" style="--i:1" id="oz-cafe-title"><span data-ar>خذ لك لحظة... مع قهوتك المفضلة</span><span data-en>Take a moment with your favourite coffee</span></h2>
+      <p class="oz-lead oz-rv" style="--i:2"><span data-ar>قهوة رائعة.. أجواء أجمل. من سبانيش لاتيه الساخن إلى آيس بستاشيو لاتيه، ومن الموهيتو المنعش إلى السموذي الطبيعي.</span><span data-en>Great coffee, brighter days. From a hot Spanish latte to an iced pistachio latte, from sparkling mojitos to fresh fruit smoothies.</span></p>
+      <div class="oz-drinks" data-cafe-list></div>
+      <div style="margin-top:30px" class="oz-rv"><a class="oz-btn" href="/cafe"><span data-ar>اكتشف قائمة الكافيه</span><span data-en>Discover the café menu</span><svg class="oz-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+    <div class="oz-cafe__visual oz-rv oz-rv--zoom">
+      <div class="oz-media oz-cafe__main" data-img="cafe" data-parallax="-0.04" data-label-ar="جلسات كافيه الواحة" data-label-en="Oasis Café seating"><img data-static loading="lazy" decoding="async" alt="جلسات كافيه الواحة" sizes="(max-width: 640px) 50vw, 25vw" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_240/oasis-plaza/venue/cafe-interior 240w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/venue/cafe-interior 480w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/venue/cafe-interior"></div>
+      <div class="oz-media oz-float f1" data-img="icedLatte" data-label-ar="آيس سبانيش لاتيه" data-label-en="Iced Spanish Latte"><img data-static loading="lazy" decoding="async" alt="آيس سبانيش لاتيه" sizes="(max-width: 640px) 50vw, 25vw" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_240/oasis-plaza/cafe/iced-spanish-latte 240w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/cafe/iced-spanish-latte 480w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/cafe/iced-spanish-latte"></div>
+      <div class="oz-media oz-float f2" data-img="spanishLatte" data-label-ar="سبانيش لاتيه" data-label-en="Spanish Latte"><img data-static loading="lazy" decoding="async" alt="سبانيش لاتيه" sizes="(max-width: 640px) 50vw, 25vw" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_240/oasis-plaza/cafe/spanish-latte 240w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/cafe/spanish-latte 480w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/cafe/spanish-latte"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 · OASIS MARKET ================= -->
+<section class="oz-sec" aria-labelledby="oz-market-title">
+  <div class="oz-wrap">
+    <div class="oz-market__grid">
+      <div class="oz-mk-main oz-dark oz-rv">
+        <div class="oz-media oz-media--dark" data-img="market" data-parallax="0.06" data-label-ar="ماركت الواحة" data-label-en="Oasis Market"><img data-static loading="lazy" decoding="async" alt="ماركت الواحة" sizes="(max-width: 640px) 50vw, 25vw" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_240/oasis-plaza/venue/market-interior 240w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/venue/market-interior 480w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/venue/market-interior"></div>
+        <div class="oz-mk-main__body">
+          <span class="oz-eyebrow" style="color:var(--gold-l)"><span data-ar>ماركت الواحة</span><span data-en>Oasis Market</span></span>
+          <h2 class="oz-h2" id="oz-market-title"><span data-ar>تسوق براحتك، وكل اللي تحتاجه تلقاه</span><span data-en>Shop at your ease and find everything you need</span></h2>
+          <p class="oz-lead"><span data-ar>كل ما تحتاجه يوميًا، من المشروبات والمستلزمات اليومية إلى مقتنيات البازار الفريدة بلمسة محلية.</span><span data-en>Everyday essentials, from drinks and daily needs to unique bazaar finds with a local touch.</span></p>
+          <ul class="oz-services">
+            <li><svg aria-hidden="true"><use href="#i-bag"/></svg><span data-ar>احتياجات يومية</span><span data-en>Everyday essentials</span></li>
+            <li><svg aria-hidden="true"><use href="#i-gift"/></svg><span data-ar>هدايا ومقتنيات</span><span data-en>Gifts &amp; souvenirs</span></li>
+          </ul>
+          <div style="margin-top:26px"><a class="oz-btn oz-btn--gold" href="/market"><span data-ar>استكشف الماركت</span><span data-en>Explore the market</span><svg class="oz-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+        </div>
+      </div>
+      <a class="oz-mk-tile oz-rv" style="--i:1" href="/market">
+        <div class="oz-media" data-img="bazaar" data-label-ar="البازار" data-label-en="The Bazaar"><img data-static loading="lazy" decoding="async" alt="البازار" sizes="(max-width: 640px) 50vw, 25vw" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_240/oasis-plaza/venue/bazaar 240w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/venue/bazaar 480w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/venue/bazaar"></div>
+        <div class="oz-mk-tile__b"><b><span data-ar>البازار</span><span data-en>The Bazaar</span></b><p><span data-ar>مقتنيات فريدة بلمسة محلية.</span><span data-en>Unique finds with a local touch.</span></p></div>
+      </a>
+      <div class="oz-mk-tile oz-rv" style="--i:2">
+        <div class="oz-media" data-img="outdoor" data-label-ar="الجلسات الخارجية" data-label-en="Outdoor seating"><img data-static loading="lazy" decoding="async" alt="الجلسات الخارجية" sizes="(max-width: 640px) 50vw, 25vw" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_240/oasis-plaza/venue/outdoor-seating 240w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/venue/outdoor-seating 480w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_480/oasis-plaza/venue/outdoor-seating"></div>
+        <div class="oz-mk-tile__b"><b><span data-ar>خدمات تحت سقف واحد</span><span data-en>Services under one roof</span></b><p><span data-ar>حلاق، خياطة وتطريز، هدايا ومقتنيات، وجلسات خارجية مريحة.</span><span data-en>Barber, tailoring &amp; embroidery, gifts &amp; souvenirs, and relaxed outdoor seating.</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 · THE OASIS EXPERIENCE (gallery) ================= -->
+<section class="oz-sec oz-gal" aria-labelledby="oz-gal-title">
+  <div class="oz-wrap">
+    <div class="oz-head">
+      <div>
+        <span class="oz-eyebrow oz-rv"><span data-ar>تجربة الواحة</span><span data-en>The Oasis experience</span></span>
+        <h2 class="oz-h2 oz-rv" style="--i:1" id="oz-gal-title"><span data-ar>أكثر من مجرد مكان... تجربة متكاملة</span><span data-en>More than a place, a complete experience</span></h2>
+      </div>
+      <a class="oz-link oz-rv" style="--i:2" href="/about"><span data-ar>اكتشف الواحة</span><span data-en>Discover Oasis</span><svg class="oz-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+    <div class="oz-gal__grid" data-gallery></div>
+    <div class="oz-center" style="margin-top:40px"><a class="oz-btn oz-btn--dark" href="/about"><span data-ar>اكتشف الواحة</span><span data-en>Discover Oasis</span><svg class="oz-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ================= PRICE LIST + QUICK ANSWERS (generated by tools/src/seo.py) ================= -->
+<section class="oz-sec oz-facts" id="facts" aria-labelledby="oz-facts-title">
+  <div class="oz-wrap">
+    <h2 class="oz-h2" id="oz-facts-title"><span data-ar>أواسيس بلازا في الخرج: مطعم وكافيه وسوبر ماركت</span><span data-en>Oasis Plaza in Al Kharj: restaurant, café and market</span></h2>
+    <p class="oz-lead"><span data-ar>أواسيس بلازا (Oasis Plaza) وجهة واحدة في الخرج تجمع مطعم الواحة وكافيه الواحة وسوبر ماركت، ومعها بازار وهدايا وحلاق وخياطة وتطريز وجلسات خارجية. المنيو كامل بالأسعار موجود في الموقع.</span><span data-en>Oasis Plaza is one destination in Al Kharj, Saudi Arabia, with Oasis Restaurant, Oasis Café and a market, plus a bazaar, gifts, a barber, tailoring and embroidery, and outdoor seating. The full menus with prices are on this website.</span></p>
+    <p class="oz-lead"><a href="/restaurant"><span data-ar>منيو المطعم</span><span data-en>Restaurant menu</span></a> · <a href="/cafe"><span data-ar>منيو الكافيه</span><span data-en>Café menu</span></a> · <a href="/market"><span data-ar>منتجات السوبر ماركت</span><span data-en>Market products</span></a> · <a href="/about"><span data-ar>العنوان والتواصل</span><span data-en>Location and contact</span></a></p>
+    <h3 class="oz-facts__sub"><span data-ar>أسئلة سريعة</span><span data-en>Quick answers</span></h3>
+<div class="oz-facts__cols">
+<details><summary><h3><span data-ar>وين موقع أواسيس بلازا في الخرج؟</span><span data-en>Where is Oasis Plaza in Al Kharj?</span></h3></summary><p><span data-ar>4087 شارع جرير، حي قاعدة الأمير سلطان الجوية، الخرج 16462. العنوان المختصر OAPA4087.</span><span data-en>4087 Jarir St, Prince Sultan Air Base district, Al Kharj 16462. Short address OAPA4087.</span></p></details>
+<details><summary><h3><span data-ar>وش مواعيد عمل أواسيس بلازا؟</span><span data-en>What are the Oasis Plaza opening hours?</span></h3></summary><p><span data-ar>يوميًا من 10 صباحًا إلى 12 منتصف الليل.</span><span data-en>Daily, 10 AM to 12 midnight.</span></p></details>
+<details><summary><h3><span data-ar>كم أسعار المطعم والكافيه؟</span><span data-en>How much do the restaurant and café cost?</span></h3></summary><p><span data-ar>أطباق المطعم من 21 إلى 90 ر.س، ومشروبات الكافيه من 7 إلى 27 ر.س.</span><span data-en>Restaurant dishes cost 21 to 90 SAR and café drinks cost 7 to 27 SAR.</span></p></details>
+<details><summary><h3><span data-ar>كيف أتواصل مع أواسيس بلازا؟</span><span data-en>How do I contact Oasis Plaza?</span></h3></summary><p><span data-ar>اتصل على <a href="tel:+966500088700"><bdi dir="ltr">+966 50 008 8700</bdi></a> أو راسلنا على <a href="mailto:info@zndco.com"><bdi dir="ltr">info@zndco.com</bdi></a>.</span><span data-en>Call <a href="tel:+966500088700"><bdi dir="ltr">+966 50 008 8700</bdi></a> or email <a href="mailto:info@zndco.com"><bdi dir="ltr">info@zndco.com</bdi></a>.</span></p></details>
+<details><summary><h3><span data-ar>هل فيه توصيل؟</span><span data-en>Is there delivery?</span></h3></summary><p><span data-ar>التوصيل غير متاح من الموقع حاليًا، والطلب للاستلام من الفرع.</span><span data-en>Delivery isn't available through the website yet. Orders are for pickup at the branch.</span></p></details>
+</div>
+  </div>
+</section>
+
+<!-- ================= 09 · AI ASSISTANT ================= -->
+<section class="oz-sec oz-ai" aria-labelledby="oz-ai-title">
+  <div class="oz-wrap oz-ai__in">
+    <div>
+      <span class="oz-eyebrow oz-rv"><span data-ar>مساعد الواحة</span><span data-en>Oasis Assistant</span></span>
+      <h2 class="oz-h2 oz-rv" style="--i:1" id="oz-ai-title"><span data-ar>محتار وش تطلب؟</span><span data-en>Not sure what to order?</span></h2>
+      <p class="oz-lead oz-rv" style="--i:2"><span data-ar>خل مساعد الواحة يساعدك تختار من القائمة وتلقى الطلب اللي يناسب ذوقك وميزانيتك.</span><span data-en>Let the Oasis Assistant help you choose from the menu and find the order that suits your taste and budget.</span></p>
+      <div class="oz-ai__chips oz-rv" style="--i:3" data-ai-chips></div>
+      <div style="margin-top:28px" class="oz-rv" ><button type="button" class="oz-btn oz-btn--gold" data-open-chat><svg aria-hidden="true"><use href="#i-spark"/></svg><span data-ar>اسأل مساعد الواحة</span><span data-en>Ask the Oasis Assistant</span></button></div>
+    </div>
+    <div class="oz-ai__demo oz-rv oz-rv--zoom" aria-hidden="true">
+      <div class="oz-ai__bubble a"><span data-ar>هلا والله! أنا مساعد الواحة، كيف أقدر أساعدك اليوم؟</span><span data-en>Hello and welcome! I'm the Oasis Assistant. How can I help you today?</span></div>
+      <div class="oz-ai__bubble u"><span data-ar>كم سعر أواسيس برجر؟</span><span data-en>How much is the Oasis Burger?</span></div>
+      <div class="oz-ai__bubble a"><span data-ar>أواسيس برجر بـ 42 ر.س: لحم بقري مشوي متبل مع بصل مكرمل، جبن، وصوص خاص في خبز البريوش المحمص.</span><span data-en>The Oasis Burger is 42 SAR: a seasoned grilled beef patty with caramelized onions, cheese and special sauce in a toasted brioche bun.</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= 10 · FOOTER ================= -->
+<footer class="oz-foot oz-dark">
+  <div class="oz-wrap">
+    <div class="oz-foot__grid">
+      <div>
+        <a class="oz-brand" href="/">OASIS<svg aria-hidden="true"><use href="#i-palm"/></svg><b>PLAZA</b></a>
+        <p class="oz-foot__intro"><span data-ar>مجمع واحد... كل احتياجاتكم. مطعم الواحة، كافيه الواحة، وماركت الواحة في وجهة واحدة: مذاق مميز، تسوق متكامل، وأوقات أجمل.</span><span data-en>A complete experience in one place. Oasis Restaurant, Oasis Café and Oasis Market under one roof: good food, great shopping and good times.</span></p>
+        <p class="oz-foot__loc"><svg aria-hidden="true"><use href="#i-pin"/></svg><span><span data-ar>4087 شارع جرير، حي قاعدة الأمير سلطان الجوية، الخرج 16462، المملكة العربية السعودية<br><small style="opacity:.7">العنوان المختصر: OAPA4087</small></span><span data-en>4087 Jarir St, Prince Sultan Air Base, Al Kharj 16462, Saudi Arabia<br><small style="opacity:.7">Short address: OAPA4087</small></span></span></p>
+        <ul data-contact style="margin-top:12px"><li><a href="tel:+966500088700" dir="ltr">+966 50 008 8700</a></li><li><a href="https://wa.me/966500088700" rel="noopener" target="_blank">WhatsApp</a></li><li><a href="mailto:info@zndco.com">info@zndco.com</a></li><li><span data-ar>ساعات العمل: يوميًا من 10 صباحًا إلى 12 منتصف الليل</span><span data-en>Opening hours: daily, 10 AM to 12 midnight</span></li></ul>
+      </div>
+      <div>
+        <h4><span data-ar>تصفّح</span><span data-en>Explore</span></h4>
+        <ul>
+          <li><a href="/"><span data-ar>الرئيسية</span><span data-en>Home</span></a></li>
+          <li><a href="/restaurant"><span data-ar>المطعم</span><span data-en>Restaurant</span></a></li>
+          <li><a href="/cafe"><span data-ar>الكافيه</span><span data-en>Café</span></a></li>
+          <li><a href="/market"><span data-ar>الماركت</span><span data-en>Market</span></a></li>
+          <li><a href="/about"><span data-ar>اكتشف الواحة</span><span data-en>Discover Oasis</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span data-ar>خدماتنا</span><span data-en>Our services</span></h4>
+        <ul>
+          <li><span data-ar>مطاعم</span><span data-en>Food</span></li>
+          <li><span data-ar>كافيه</span><span data-en>Café</span></li>
+          <li><span data-ar>تسوق</span><span data-en>Shopping</span></li>
+          <li><span data-ar>حلاق</span><span data-en>Barber</span></li>
+          <li><span data-ar>خياطة وتطريز</span><span data-en>Tailoring &amp; embroidery</span></li>
+          <li><span data-ar>هدايا ومقتنيات</span><span data-en>Gifts &amp; souvenirs</span></li>
+        </ul>
+      </div>
+      <div class="oz-foot__ctrl">
+        <h4><span data-ar>الإعدادات</span><span data-en>Preferences</span></h4>
+        <div class="oz-pillsel" role="group" aria-label="Language">
+          <button type="button" data-set-lang="ar" aria-pressed="true">العربية</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+        </div>
+        <label class="oz-cur"><span class="oz-sr">Currency</span>
+          <select data-currency-select>
+            <option value="SAR">SAR · ر.س</option>
+            <option value="USD">USD · $</option>
+            <option value="EGP">EGP · ج.م</option>
+          </select>
+        </label>
+        <h4 style="margin:14px 0 4px"><span data-ar>طرق الدفع</span><span data-en>Payment methods</span></h4>
+        <div class="oz-pay" data-pay-methods></div>
+      </div>
+    </div>
+    <div class="oz-foot__bottom">
+      <span>© <span data-year></span> Oasis Plaza · <span data-ar>جميع الحقوق محفوظة</span><span data-en>All rights reserved</span></span>
+      <span data-legal></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= CART DRAWER ================= -->
+<div class="oz-scrim" data-scrim></div>
+<aside class="oz-drawer" id="oz-drawer" role="dialog" aria-modal="true" aria-labelledby="oz-cart-title" aria-hidden="true">
+  <div class="oz-drawer__head">
+    <h2 id="oz-cart-title"><span data-ar>سلتك</span><span data-en>Your cart</span></h2>
+    <button type="button" class="oz-icon-btn" data-close-cart><svg aria-hidden="true"><use href="#i-x"/></svg><span class="oz-sr"><span data-ar>إغلاق السلة</span><span data-en>Close cart</span></span></button>
+  </div>
+  <div class="oz-drawer__body" data-cart-body></div>
+  <div class="oz-drawer__foot" data-cart-foot>
+    <div class="oz-sum"><span><span data-ar>المجموع</span><span data-en>Subtotal</span></span><strong data-cart-total>—</strong></div>
+    <p class="oz-fine" data-cart-fine></p>
+    <button type="button" class="oz-btn oz-btn--block" data-open-checkout><span data-ar>مراجعة الطلب</span><span data-en>Review order</span><svg class="oz-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </div>
+</aside>
+
+<!-- ================= PRODUCT DETAILS MODAL ================= -->
+<div class="oz-modal" id="oz-pd" role="dialog" aria-modal="true" aria-labelledby="oz-pd-title" aria-hidden="true">
+  <div class="oz-modal__bg" data-close-modal></div>
+  <div class="oz-modal__box">
+    <button type="button" class="oz-icon-btn oz-modal__x" data-close-modal><svg aria-hidden="true"><use href="#i-x"/></svg><span class="oz-sr"><span data-ar>إغلاق</span><span data-en>Close</span></span></button>
+    <div data-pd-content></div>
+  </div>
+</div>
+
+<!-- ================= CHECKOUT MODAL ================= -->
+<div class="oz-modal" id="oz-ck" role="dialog" aria-modal="true" aria-labelledby="oz-ck-title" aria-hidden="true">
+  <div class="oz-modal__bg" data-close-modal></div>
+  <div class="oz-modal__box">
+    <button type="button" class="oz-icon-btn oz-modal__x" data-close-modal><svg aria-hidden="true"><use href="#i-x"/></svg><span class="oz-sr"><span data-ar>إغلاق</span><span data-en>Close</span></span></button>
+    <div class="oz-ck" data-ck-content></div>
+  </div>
+</div>
+
+<!-- ================= GALLERY LIGHTBOX ================= -->
+<div class="oz-lb" id="oz-lb" role="dialog" aria-modal="true" aria-label="Gallery" aria-hidden="true">
+  <button type="button" class="oz-lb__btn oz-lb__close" data-lb-close><svg aria-hidden="true"><use href="#i-x"/></svg><span class="oz-sr"><span data-ar>إغلاق</span><span data-en>Close</span></span></button>
+  <button type="button" class="oz-lb__btn oz-lb__prev" data-lb-prev><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-chev"/></svg><span class="oz-sr"><span data-ar>السابق</span><span data-en>Previous</span></span></button>
+  <figure><div class="oz-media oz-media--dark" data-lb-media></div><figcaption data-lb-cap></figcaption></figure>
+  <button type="button" class="oz-lb__btn oz-lb__next" data-lb-next><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="oz-sr"><span data-ar>التالي</span><span data-en>Next</span></span></button>
+</div>
+
+<!-- ================= CHATBOT ================= -->
+<button type="button" class="oz-fab" data-open-chat aria-controls="oz-chat"><svg aria-hidden="true"><use href="#i-chat"/></svg><span class="oz-sr"><span data-ar>افتح مساعد الواحة</span><span data-en>Open the Oasis Assistant</span></span></button>
+<section class="oz-chat" id="oz-chat" role="dialog" aria-modal="false" aria-labelledby="oz-chat-title" aria-hidden="true">
+  <div class="oz-chat__head">
+    <span class="oz-chat__av"><svg aria-hidden="true"><use href="#i-spark"/></svg></span>
+    <div><b id="oz-chat-title"><span data-ar>مساعد الواحة</span><span data-en>Oasis Assistant</span></b><small><span data-ar>يساعدك تختار من قائمة الواحة</span><span data-en>Helps you choose from the Oasis menu</span></small></div>
+    <button type="button" class="oz-icon-btn" data-close-chat><svg aria-hidden="true"><use href="#i-x"/></svg><span class="oz-sr"><span data-ar>إغلاق المحادثة</span><span data-en>Close chat</span></span></button>
+  </div>
+  <div class="oz-chat__log" data-chat-log role="log" aria-live="polite"></div>
+  <div class="oz-chat__gate" data-chat-gate hidden>
+    <span><span data-ar>سجّل دخولك برقم جوالك عشان تقدر تسأل مساعد الواحة.</span><span data-en>Please sign in with your phone number to chat with the Oasis Assistant.</span></span>
+    <button type="button" class="oz-btn oz-btn--sm" data-login-btn><span data-ar>تسجيل الدخول</span><span data-en>Sign in</span></button>
+  </div>
+  <div class="oz-chat__sugs" data-chat-sugs></div>
+  <form class="oz-chat__form" data-chat-form>
+    <label class="oz-sr" for="oz-chat-input"><span data-ar>اكتب سؤالك</span><span data-en>Type your question</span></label>
+    <textarea id="oz-chat-input" rows="1" maxlength="500" data-chat-input></textarea>
+    <button type="submit" class="oz-chat__send" data-chat-send><svg aria-hidden="true"><use href="#i-send"/></svg><span class="oz-sr"><span data-ar>إرسال</span><span data-en>Send</span></span></button>
+  </form>
+</section>
+
+<div class="oz-toasts" data-toasts aria-live="polite"></div>
+
+</div><!-- /#oz -->
+
+<!-- ============================================================
+     IMAGE ASSIGNMENT GUIDE (which original material goes where)
+     Set the URLs in the IMAGES object at the top of the FOOTER CODE.
+     ------------------------------------------------------------
+     hero           ← "2.png", bottom half (close façade: ZNDCO / Oasis Plaza entrance + Oasis Café sign)
+     heroWide       ← "2.png", top half (full façade with parking)        [reserved for other pages]
+     restaurant     ← ".png" (unnamed file): restaurant dining hall with green pennants
+     restaurantLounge ← "OASIS PLAZA.png", right middle panel "OASIS RESTAURANT" (crop above caption)
+     cafe           ← "1.png": Oasis Café lounge interior
+     cafeCounter    ← "OASIS PLAZA.png", left middle panel "OASIS CAFÉ" (counter)
+     outdoor        ← "OASIS PLAZA.png", centre middle panel "OUTDOOR SEATING"
+     market         ← "OASIS PLAZA.png", bottom panel "الماركت / EVERYDAY ESSENTIALS"
+     bazaar         ← "OASIS PLAZA.png", bottom-right panel "البازار / UNIQUE FINDS"
+     burger         ← product photo  rst-bgr-oasis.webp           (BurgerMenuSARUSD.pdf, item 2)
+     mixedGrill     ← product photo  rst-grl-mixed-grill.webp     (GrillMenuSARUSD.pdf, item 1)
+     steak          ← product photo  rst-main-ribeye.webp         (MainDishesGrillsMenuSARUSD.pdf, item 1)
+     pasta          ← product photo  rst-pst-shrimp.webp          (Pasta_Menu_SAR_USD.pdf, item 1)
+     spanishLatte   ← product photo  cafe-hot-spanish-latte.webp  (HotDrinksCoffeeMenuSARUSD.pdf, item 6)
+     icedLatte      ← product photo  cafe-iced-spanish-latte.webp (IcedCoffeeColdDrinksMenuSARUSD.pdf, item 4)
+     pizza          ← product photo  rst-pz-margherita.webp       (PizzaMenuSARUSD.pdf, item 2)
+     mojito         ← product photo  cafe-cold-mojito-peach.webp (MojitoIcedTeaMenuSARUSD.pdf, item 2)
+     frappe         ← product photo  cafe-frappe-caramel.webp     (Frappe & Milkshakes Menu 1.pdf, item 2)
+     smoothie       ← product photo  cafe-smoothie-strawberry-pineapple.webp (Smoothies PDF, item 1)
+     pistachio      ← product photo  cafe-iced-pistachio-latte.webp (IcedCoffee PDF, item 7)
+     gallery1..8    ← hero, restaurant, cafe, outdoor, cafeCounter, restaurantLounge, market, bazaar (same files as above)
+     All product photos are in the project files: oasis-plaza/product-images/<product-id>.webp
+     ============================================================ -->

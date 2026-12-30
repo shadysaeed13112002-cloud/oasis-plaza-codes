@@ -1,0 +1,1257 @@
+<!-- ============================================================
+     OASIS PLAZA — HOME PAGE — FOOTER CODE
+     Paste into the MeNooN "Footer code" field.
+     1) Official Gammal Tech SDK (loaded once, before the site script)
+     2) Site script: config, catalog, language, currency, cart,
+        checkout, auth, AI assistant, animations.
+     ============================================================ -->
+<script src="https://api.gammal.tech/sdk-web.js"></script>
+<script>
+(function () {
+'use strict';
+
+/* =============================================================
+   1. CENTRAL CONFIGURATION  (edit here only)
+   ============================================================= */
+
+/* 1a. Images — paste the direct image URLs (WebP recommended).
+   Any value that is not an https:// URL shows an elegant fallback.
+   See the IMAGE ASSIGNMENT GUIDE at the end of the BODY CODE. */
+var IMAGES = {
+  hero: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/oasis-exterior-close",
+  restaurant: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/restaurant-interior",
+  cafe: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/cafe-interior",
+  market: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/market-interior",
+  burger: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/restaurant/oasis-burger",
+  mixedGrill: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/restaurant/mixed-grill",
+  steak: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/restaurant/ribeye-steak",
+  pasta: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/restaurant/shrimp-pasta",
+  spanishLatte: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/cafe/spanish-latte",
+  icedLatte: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/cafe/iced-spanish-latte",
+  gallery1: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/oasis-exterior-close",
+  gallery2: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/restaurant-interior",
+  /* additional identifiers used on this page */
+  heroWide: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/oasis-exterior",
+  restaurantLounge: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/restaurant-seating",
+  cafeCounter: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/cafe-counter",
+  outdoor: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/outdoor-seating",
+  bazaar: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/bazaar",
+  pizza: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/restaurant/margherita-pizza",
+  mojito: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/cafe/peach-mojito",
+  frappe: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/cafe/caramel-frappe",
+  smoothie: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/cafe/strawberry-pineapple-smoothie",
+  pistachio: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/cafe/iced-pistachio-latte",
+  gallery3: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/cafe-interior",
+  gallery4: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/outdoor-seating",
+  gallery5: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/cafe-counter",
+  gallery6: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/restaurant-seating",
+  gallery7: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/market-interior",
+  gallery8: "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/venue/bazaar"
+};
+
+/* 1b. Routes (MeNooN slugs) */
+var ROUTES = { home: "/", restaurant: "/restaurant", cafe: "/cafe", market: "/market", about: "/about" };
+
+/* 1c. Shared storage keys (same on all five pages) */
+var KEYS = { lang: "oasis_language_v1", currency: "oasis_currency_v1", cart: "oasis_cart_v1" };
+
+/* 1d. Business settings — ONLY the owner fills these. Empty = hidden. */
+var CONFIG = {
+  /* Merchant-approved exchange rates: how many units of the currency equal 1 SAR.
+     Leave null until the business owner approves a rate. With null, prices that
+     the menus do not list in that currency are shown in SAR instead. */
+  rates: { USD: null, EGP: null },
+  ratesApprovedOn: "",              /* e.g. "2027-01-05" once the owner approves */
+  /* Owner decision (2026-12-23): the SAR→EGP rate is read live on every visit (cached 30 min per tab)
+     from free public rate feeds that follow the official Egyptian pound rate. It is used for the
+     Gammal Tech Wallet (paid in EGP) and for EGP display. If no feed answers, EGP stays off. */
+  liveRates: {
+    EGP: [
+      ["https://open.er-api.com/v6/latest/SAR", "ExchangeRate-API (open.er-api.com)"],
+      ["https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/sar.json", "Currency API (jsDelivr)"]
+    ]
+  },
+
+  fulfilment: { pickup: true, delivery: false },   /* delivery only once confirmed */
+
+  /* Orders reach the branch in two ways (owner decision 2026-12-23):
+     1) Email straight to the company inbox through Web3Forms (https://web3forms.com).
+        INTEGRATION POINT: paste the Access Key that Web3Forms emails to the company inbox.
+        The key is public by design (it only lets this site send to that one inbox).
+        Empty = no order email is sent. (GammalTech.notify is NOT used: it can only email
+        the Gammal Tech account owner, which is not the company inbox.)
+     2) A WhatsApp button with the order prefilled (the customer presses Send). */
+  orders: {
+    submitByEmail: true,
+    web3formsKey: "",
+    /* Branch WhatsApp: after every order the customer gets a button that opens WhatsApp
+       with the full order prefilled; the customer presses Send in WhatsApp. */
+    whatsapp: "+966 50 008 8700",
+    /* INTEGRATION POINT: HTTPS address of the Oasis order service (your own backend) that
+       receives guest orders as JSON, re-checks every product ID, price, quantity and total
+       against the menu, and answers {"ok":true,"orderId":"..."} only after it accepts the order.
+       Leave "" until that service exists: cash orders are then NOT sent anywhere. */
+    endpoint: ""
+  },
+
+  /* Customer sign-in: phone number + WhatsApp code. dial = country code already filled in (the customer can change it). */
+  login: { dial: "966" },
+
+  payments: {
+    enabled: true,                  /* turned ON by the owner (2026-12-23). Also needs "Payments ON" + Payment Callback URL in the Gammal Tech dashboard */
+    /* Card checkout mode:
+       "link"  = Gammal Tech hosted Payment Link (guest checkout, no account needed).
+                 Docs: https://api.gammal.tech/doc/articles/create-payment-link.html
+                 Needs projectId below, "Enable Payments" and a Payment Callback URL in the dashboard.
+       "sdk"   = GammalTech.payCard() (customer signs in first). */
+    cardMode: "link",
+    projectId: "417",               /* Gammal Tech Project ID (public, not a secret). Payments stay off until "enabled" is true. */
+    cardFeeOnCustomer: true,        /* true = /sdk/pay/link/ (service fee added on top, shown on the payment page); false = /sdk/pay/link-no-fees/ */
+    cardCurrencies: ["SAR", "USD"], /* SAR and USD are listed in the Payment Link guide */
+    cardServiceFeePercent: 8,       /* fee Gammal Tech adds on top for payCard (sdk mode) */
+    walletCurrency: "EGP"
+  },
+
+  /* Drinks hidden on every page until the owner confirms the syrup is non-alcoholic
+     (Irish cream, blue curaçao). Remove an id from this list after confirmation. */
+  unconfirmed: ["cafe-iced-irish-latte", "cafe-cold-mojito-blue-ocean",
+    /* Market: beer-brand drinks stay hidden until the owner confirms each one is the 0.0% alcohol-free version */
+    "mkt-corona-cero-330ml", "mkt-corona-high-mountain", "mkt-heineken-330ml-nrb", "mkt-budweiser-zero-can-330ml", "mkt-budweiser-apple-can", "mkt-holsten-strwbry", "mkt-budweiser-zero-bottle", "mkt-heineken-250m", "mkt-holsten-apple", "mkt-holsten-pomegrante", "mkt-budweiser-zero-apple-bottle", "mkt-holsten-mojito", "mkt-holsten-classic", "mkt-holsten-black-grape", "mkt-holsten-cranbery", "mkt-guinness-draught-440m", "mkt-heineken-btl-500-ml", "mkt-corona-can-330ml", "mkt-estrella-damn-250m"],
+
+  contact: { phone: "+966 50 008 8700", whatsapp: "+966 50 008 8700", email: "info@zndco.com", hours_ar: "ساعات العمل: يوميًا من 10 صباحًا إلى 12 منتصف الليل", hours_en: "Opening hours: daily, 10 AM to 12 midnight", mapUrl: "" },
+  legal: { privacyUrl: "", termsUrl: "" }
+};
+
+/* =============================================================
+   2. VERIFIED PRODUCT CATALOG (from the Oasis menus)
+   id = stable product ID shared by every page. p = SAR prices per size,
+   u = USD prices exactly as printed on the menus (omitted where the menu
+   USD figure is wrong or missing).
+   ============================================================= */
+var CATALOG = [{"id":"rst-bgr-hawaii-beef","d":"r","c":"beef-burgers","ar":"هاواي بيف برجر","en":"Hawaii Beef Burger","p":{"single":34},"u":{"single":9.1},"da":"شريحة لحم بقري مشوية مع شريحة أناناس مشوية، جبن ذائب، شرائح بصل أحمر، خس طازج، وصوص الباربكيو الخاص داخل خبز البريوش الطري.","de":"Grilled beef patty with grilled pineapple slice, melted cheese, red onion rings, fresh lettuce, and special BBQ sauce in a soft brioche bun."},{"id":"rst-bgr-oasis","d":"r","c":"beef-burgers","ar":"أواسيس برجر","en":"Oasis Burger","p":{"single":42},"u":{"single":11.2},"da":"لحم بقري مشوي متبل مع بصل مكرمل، شرائح طماطم ومخلل، جبن، خس مقطع، وصوص خاص غني في خبز البريوش المحمص.","de":"Seasoned grilled beef patty with caramelized onions, tomato and pickle slices, cheese, shredded lettuce, and rich special sauce in a toasted brioche bun.","img":"burger"},{"id":"rst-bgr-ny-triple-beef","d":"r","c":"beef-burgers","ar":"نيويورك تريبل بيف","en":"New York Triple Beef","p":{"single":35},"u":{"single":9.35},"da":"ثلاث طبقات سخية من اللحم البقري المشوي مع ثلاث شرائح من جبن الشيدر، هالبينو، مخلل مقرمش، خس، وصوص خاص.","de":"Three generous layers of grilled beef patties with three slices of cheddar cheese, jalapeños, crunchy pickles, lettuce, and signature sauce."},{"id":"rst-bgr-tasty-beef","d":"r","c":"beef-burgers","ar":"تيستي بيف برجر","en":"Tasty Beef Burger","p":{"single":37},"u":{"single":9.9},"da":"شريحتان من اللحم البقري مع جبن الشيدر، شرائح لحم مقدد مقرمشة، ومغطى بطبقة غنية من صوص الجبن الساخن.","de":"Double beef patties with cheddar cheese, crispy bacon strips, topped with a rich layer of melted warm cheese sauce."},{"id":"rst-bgr-san-francisco-beef","d":"r","c":"beef-burgers","ar":"سان فرانسيسكو لحم","en":"San Francisco Beef","p":{"single":30},"u":{"single":8.0}},{"id":"rst-bgr-fried-chicken","d":"r","c":"chicken-burgers","ar":"فرايد تشيكن برجر","en":"Fried Chicken Burger","p":{"single":25},"u":{"single":6.7},"da":"صدر دجاج مقلي مقرمش بخلطة التوابل الخاصة مع شريحة جبن، مخلل، سلطة كول سلو، خس، وصوص كريمي داخل خبز بالسمسم.","de":"Crispy fried chicken breast in special spices with a cheese slice, pickles, coleslaw, lettuce, and creamy sauce in a sesame bun."},{"id":"rst-bgr-grilled-chicken","d":"r","c":"chicken-burgers","ar":"جريلد تشيكن برجر","en":"Grilled Chicken Burger","p":{"single":26},"u":{"single":7.0},"da":"صدر دجاج مشوي على اللهب بتتبيلة الأعشاب، يقدم مع شرائح طماطم طازجة، بصل أحمر، خس، وصوص متبل داخل خبز البريوش.","de":"Flame-grilled herb-marinated chicken breast served with fresh tomato slices, red onion, lettuce, and seasoned sauce in a brioche bun."},{"id":"rst-snd-philly-cheese-steak","d":"r","c":"sandwiches","ar":"فيليه تشيز ستيك","en":"Philly Cheese Steak","p":{"single":39},"u":{"single":10.4}},{"id":"rst-snd-beef-tasty-kebab-wrap","d":"r","c":"sandwiches","ar":"راب تيستي لحم","en":"Beef Tasty Kebab Wrap","p":{"single":39},"u":{"single":10.13}},{"id":"rst-snd-lamb-kebab-wrap","d":"r","c":"sandwiches","ar":"راب ضاني","en":"Lamb Kebab Wrap","p":{"single":39},"u":{"single":10.4}},{"id":"rst-snd-beef-awsal-wrap","d":"r","c":"sandwiches","ar":"راب أوصال لحم","en":"Beef Awsal Wrap","p":{"single":39},"u":{"single":10.4}},{"id":"rst-snd-chicken-wrap","d":"r","c":"sandwiches","ar":"راب دجاج","en":"Chicken Wrap","p":{"single":30},"u":{"single":8.0}},{"id":"rst-snd-shrimp-sandwich","d":"r","c":"sandwiches","ar":"جمبري ساندويتش","en":"Shrimp Sandwich","p":{"single":42},"u":{"single":11.2}},{"id":"rst-grl-mixed-grill","d":"r","c":"charcoal-grills","ar":"مشويات مشكلة","en":"Mixed Grill","p":{"single":60},"u":{"single":16.0},"da":"تشكيلة فاخرة من الكباب المشوي، شيش طاووق، وريش الغنم المتبلة، تقدم مع الطماطم والبصل المشوي، سلطة البقدونس بالسماق، وشرائح الليمون.","de":"A deluxe assortment of grilled kebab, shish tawook, and marinated lamb chops, served with grilled tomatoes and onions, sumac parsley salad, and lemon wedges.","img":"mixedGrill"},{"id":"rst-grl-shish-tawook","d":"r","c":"charcoal-grills","ar":"شيش طاووق دجاج","en":"Shish Tawook Chicken","p":{"single":39},"u":{"single":10.4},"da":"مكعبات صدور الدجاج الطرية المتبلة بالزبادي والثوم والتوابل الشرقية، مشوية بعناية على الفحم ومزينة بالبقدونس الطازج.","de":"Tender chicken breast cubes marinated in yogurt, garlic, and oriental spices, carefully charcoal-grilled and garnished with fresh parsley."},{"id":"rst-grl-lamb-ribs","d":"r","c":"charcoal-grills","ar":"ريش غنم مشوية","en":"Lamb Ribs","p":{"single":64},"u":{"single":17.0},"da":"ريش لحم الضأن الطازجة المتبلة بالأعشاب العطرية وإكليل الجبل، مشوية على الفحم وتقدم مع الثوم المشوي والطماطم الكرزية.","de":"Fresh lamb ribs marinated with aromatic herbs and rosemary, charcoal-grilled and served with roasted garlic and cherry tomatoes."},{"id":"rst-grl-lamb-awsal","d":"r","c":"charcoal-grills","ar":"أوصال لحم غنم","en":"Lamb Awsal","p":{"single":56},"u":{"single":15.0},"da":"قطع لحم الغنم الطرية المتبلة بالبهارات الخاصة، مشوية على الفحم وتقدم على الخبز المحمص مع سلطة البقدونس، الطماطم والبصل المشوي، الفلفل الحار والليمون.","de":"Tender lamb cubes marinated in signature spices, charcoal-grilled and served over toasted bread with parsley salad, grilled tomato and onion, chili pepper, and lemon."},{"id":"rst-fc-spicy-strips","d":"r","c":"fried-chicken","ar":"ستربس دجاج حار","en":"Spicy Chicken Strips","p":{"single":23},"da":"شرائح فيليه دجاج مقرمشة متبلة بخلطة البهارات الحارة، تقدم مع شرائح المخلل وصوص الثوم والصوص الحار الكريمي.","de":"Crispy chicken tender strips marinated in a fiery spice blend, served with pickle slices, garlic dip, and creamy spicy sauce."},{"id":"rst-fc-strips","d":"r","c":"fried-chicken","ar":"ستربس دجاج","en":"Chicken Strips","p":{"single":23},"da":"أصابع صدور الدجاج الذهبية المقرمشة بتتبيلة الأعشاب والتوابل الخاصة، تقدم مع صوص الثوم الكريمي وشرائح الليمون.","de":"Golden crispy chicken breast tenders seasoned with special herbs and spices, served with creamy garlic sauce and lemon wedges."},{"id":"rst-fc-broasted-spicy","d":"r","c":"fried-chicken","ar":"بروستد دجاج حار","en":"Broasted Chicken Spicy","p":{"single":23},"da":"قطع دجاج طازجة مقلية بخلطة البروستد المقرمشة والتوابل الحارة، طرية من الداخل ومقرمشة من الخارج.","de":"Fresh chicken pieces fried in a crunchy spicy broasted coating, tender and juicy on the inside with a crispy fiery crust."},{"id":"rst-fc-broasted-classic","d":"r","c":"fried-chicken","ar":"بروستد دجاج كلاسيك","en":"Broasted Chicken Classic","p":{"single":23},"da":"قطع دجاج طازجة متبلة بالخلطة الكلاسيكية الخاصة ومقلية حتى تكتسب لونًا ذهبيًا وقرمشة شهية.","de":"Fresh chicken pieces marinated in our signature classic blend and fried to a delicious golden-brown crunch."},{"id":"rst-wng-mixed","d":"r","c":"chicken-wings","ar":"أجنحة دجاج مشكلة","en":"Mixed Chicken Wings","p":{"single":45},"u":{"single":12.0},"da":"تشكيلة متنوعة من أجنحة الدجاج بنكهات متعددة (المتبلة، الحارة، والباربكيو) تُقدّم مع ثلاث صلصات للتغميس (الرانش، الجبنة الزرقاء، وصلصة الباربكيو) وأعواد الجزر والكرفس الطازجة.","de":"Assorted platter of seasoned, spicy, and BBQ chicken wings served with three dipping sauces (ranch, blue cheese, and BBQ) alongside fresh carrot and celery sticks."},{"id":"rst-wng-buffalo","d":"r","c":"chicken-wings","ar":"أجنحة بافلو حارة","en":"Spicy Buffalo Wings","p":{"single":45},"u":{"single":12.0},"da":"أجنحة دجاج مقرمشة مغطاة بصلصة البافلو الحارة الغنية، تُقدّم إلى جانب صلصة الرانش الكريمية وأعواد الكرفس الطازجة.","de":"Crispy chicken wings tossed in rich spicy buffalo sauce, served with creamy ranch dressing and fresh celery sticks."},{"id":"rst-wng-bbq","d":"r","c":"chicken-wings","ar":"أجنحة باربكيو","en":"BBQ Wings","p":{"single":45},"u":{"single":12.0},"da":"أجنحة دجاج مطهوة ومغطاة بصلصة الباربكيو المدخنة واللامعة مع رشة أعشاب طازجة، وتُقدّم مع وعاء إضافي من صلصة الباربكيو.","de":"Glazed chicken wings coated in smoky barbecue sauce and garnished with fresh herbs, served with an extra side of BBQ dipping sauce."},{"id":"rst-wng-lemon-pepper","d":"r","c":"chicken-wings","ar":"أجنحة دجاج ليمون بالفلفل","en":"Lemon Pepper Wings","p":{"single":45},"u":{"single":12.0}},{"id":"rst-main-ribeye","d":"r","c":"signature-dishes","ar":"ستيك ريب آي","en":"Ribeye Steak","p":{"single":68},"u":{"single":18.13},"da":"شريحة لحم ريب آي طرية ومشوية على اللهب، متبلة بإكليل الجبل الطازج وحبوب الفلفل الملون، وتُقدّم مقطعة على لوح خشبي مع ملح البحر الخشن.","de":"Tender flame-grilled ribeye steak seasoned with fresh rosemary and cracked peppercorns, served sliced on a wooden board with coarse sea salt.","img":"steak"},{"id":"rst-main-grilled-salmon","d":"r","c":"signature-dishes","ar":"سلمون مشوي","en":"Grilled Salmon","p":{"single":90},"u":{"single":24.0},"da":"فيليه سلمون طازج مشوي ومتبل بالأعشاب العطرية، يُقدّم مع شرائح الليمون الطازجة وتشكيلة من الخضار المطهوة على البخار (البروكلي وكرنب بروكسل).","de":"Fresh herb-seasoned grilled salmon fillet served with fresh lemon slices and a medley of steamed vegetables including broccoli and Brussels sprouts."},{"id":"rst-pst-shrimp","d":"r","c":"pasta","ar":"باستا الروبيان","en":"Shrimp Pasta","p":{"single":48.75},"u":{"single":13.0},"da":"معكرونة فيتوتشيني مطهوة مع قطع الروبيان الطازج وصلصة الطماطم الكريمية الغنية، مزينة بأوراق الريحان الطازجة ورشة أعشاب عطرية.","de":"Fettuccine pasta tossed with succulent shrimp in a rich creamy tomato sauce, garnished with fresh basil leaves and aromatic herbs.","img":"pasta"},{"id":"rst-pst-alfredo","d":"r","c":"pasta","ar":"فيتوتشيني ألفريدو","en":"Fettuccine Alfredo","p":{"single":39.5},"u":{"single":10.53},"da":"شرائط معكرونة الفيتوتشيني مغطاة بصلصة ألفريدو الكريمية البيضاء وجبنة البارميزان المبشورة، مع رشة من الفلفل الأسود والأعشاب الطازجة.","de":"Classic fettuccine ribbons coated in a velvety white Alfredo cream sauce and grated Parmesan cheese, finished with cracked black pepper and fresh herbs."},{"id":"rst-pz-hawaiian","d":"r","c":"pizza","ar":"بيتزا هاوايان","en":"Hawaiian Pizza","p":{"M":32,"L":38},"u":{"M":8.6,"L":10.0},"da":"صلصة طماطم غنية، جبن موزاريلا ذائب، قطع أناناس طازجة، وشرائح لحم مدخن على عجينة مخبوزة بعناية.","de":"Rich tomato sauce, melted mozzarella cheese, sweet pineapple chunks, and smoked meat slices on a freshly baked crust."},{"id":"rst-pz-margherita","d":"r","c":"pizza","ar":"بيتزا مارجريتا","en":"Margherita Pizza","p":{"M":21,"L":27},"u":{"M":5.6,"L":7.2},"da":"صلصة الطماطم الإيطالية الأصيلة، جبن موزاريلا طازج، وأوراق الريحان العطرية على عجينة مقرمشة الأطراف.","de":"Authentic Italian tomato sauce, fresh mozzarella cheese, and aromatic basil leaves on a crispy-edged crust."},{"id":"rst-pz-honey-cheese","d":"r","c":"pizza","ar":"بيتزا الجبن بالعسل","en":"Honey Cheese Pizza","p":{"M":24,"L":31},"u":{"M":6.4,"L":8.3},"da":"مزيج فاخر من أجبان الموزاريلا والجبن الأزرق والبارميزان الذائبة مع رشة من العسل الطبيعي الصافي.","de":"A gourmet blend of melted mozzarella, blue cheese, and parmesan drizzled with pure natural honey."},{"id":"rst-pz-garden-supreme","d":"r","c":"pizza","ar":"بيتزا جاردن سوبريم (خضار)","en":"Garden Supreme Pizza","p":{"M":21,"L":29},"u":{"M":5.6,"L":7.8},"da":"تشكيلة غنية من الفلفل الرومي الملون، شرائح الفطر الطازج، الزيتون الأسود، البصل الأحمر، والطماطم مع جبن الموزاريلا.","de":"A colorful medley of bell peppers, fresh mushrooms, black olives, red onions, and tomatoes over melted mozzarella."},{"id":"rst-pz-bbq-chicken","d":"r","c":"pizza","ar":"بيتزا دجاج باربكيو","en":"BBQ Chicken Pizza","p":{"M":26,"L":36},"u":{"M":6.9},"da":"قطع دجاج مشوية متبلة مع شرائح البصل الأحمر، جبن موزاريلا، وخطوط غنية من صوص الباربكيو المدخن.","de":"Seasoned grilled chicken pieces, red onion slices, mozzarella cheese, topped with generous drizzles of smoky BBQ sauce."},{"id":"rst-pz-classic-chicken","d":"r","c":"pizza","ar":"بيتزا دجاج كلاسيك","en":"Classic Chicken Pizza","p":{"M":24,"L":31},"u":{"M":6.4,"L":8.3},"da":"قطع دجاج متبلة، شرائح فلفل أخضر طازج، بصل أبيض، صلصة طماطم، وجبن موزاريلا ذائب.","de":"Marinated chicken pieces, fresh green pepper strips, white onions, tomato sauce, and melted mozzarella cheese."},{"id":"rst-pz-chicken-ranch","d":"r","c":"pizza","ar":"بيتزا دجاج رانش","en":"Chicken Ranch Pizza","p":{"M":28,"L":35},"u":{"M":7.5,"L":9.3},"da":"شرائح دجاج مشوية، بصل طازج، جبن موزاريلا، ومغطاة بخطوط كريمية من صوص الرانش الغني بالأعشاب.","de":"Grilled chicken strips, fresh onions, and mozzarella cheese finished with creamy herb ranch sauce drizzles."},{"id":"rst-pz-chicken-beef","d":"r","c":"pizza","ar":"بيتزا دجاج ولحم (نصفين)","en":"Chicken & Beef Pizza (Half & Half)","p":{"M":25,"L":32},"u":{"M":6.7,"L":8.6},"da":"نصف بقطع الدجاج المتبلة والفلفل الأخضر، ونصف باللحم البقري المفروم المتبل مع البصل والطماطم وجبن الموزاريلا.","de":"Half topped with seasoned chicken and green peppers, and half with spiced shredded beef, onions, tomatoes, and mozzarella."},{"id":"rst-pz-meat-lovers","d":"r","c":"pizza","ar":"بيتزا عشاق اللحوم","en":"Meat Lovers Pizza","p":{"M":28,"L":36},"u":{"M":7.5},"da":"توليفة غنية من شرائح البيبروني، اللحم البقري المتبل، واللحم المدخن مع صلصة الطماطم وجبن الموزاريلا والشيدر.","de":"A hearty combination of pepperoni slices, seasoned beef, and smoked meats with tomato sauce, mozzarella, and cheddar."},{"id":"rst-pz-beef","d":"r","c":"pizza","ar":"بيتزا اللحم البقري","en":"Beef Pizza","p":{"M":26,"L":33},"u":{"M":6.9,"L":8.8},"da":"لحم بقري مفروم متبل بالتوابل الخاصة مع صلصة الطماطم الغنية ومزيج جبن الموزاريلا والشيدر الذائب.","de":"Specially seasoned minced beef with rich tomato sauce and a melted blend of mozzarella and cheddar cheeses."},{"id":"rst-pz-pepperoni","d":"r","c":"pizza","ar":"بيتزا بيبروني","en":"Pepperoni Pizza","p":{"M":26,"L":33},"u":{"M":6.9,"L":8.8}},{"id":"rst-side-french-fries","d":"r","c":"side-dishes","ar":"بطاطس مقلية","en":"French Fries","p":null},{"id":"rst-side-potato-wedges","d":"r","c":"side-dishes","ar":"ويجز البطاطس","en":"Potato Wedges","p":null},{"id":"rst-side-classic-nachos","d":"r","c":"side-dishes","ar":"ناشوز كلاسيك","en":"Classic Nachos","p":null},{"id":"cafe-hot-green-lemon-tea","d":"c","c":"hot-drinks","ar":"شاي أخضر بالليمون","en":"Green Lemon Tea","p":{"M":7,"L":11},"u":{"M":2.0,"L":3.0},"da":"أوراق الشاي الأخضر الطبيعية المنقوعة تُقدّم ساخنة مع شريحة ليمون طازجة لمذاق منعش وخفيف.","de":"Steeped natural green tea leaves served hot with a fresh lemon slice for a crisp, refreshing finish."},{"id":"cafe-hot-red-tea","d":"c","c":"hot-drinks","ar":"شاي أحمر","en":"Red Tea","p":{"M":7,"L":11},"u":{"M":2.0,"L":3.0},"da":"شاي أحمر كلاسيكي مخمّر بعناية، يُقدّم ساخنًا في كوب زجاجي تقليدي بنكهة غنية وأصيلة.","de":"Classic freshly brewed black red tea served hot in a traditional glass cup with a rich, full-bodied flavor."},{"id":"cafe-hot-caramel-macchiato","d":"c","c":"hot-drinks","ar":"كراميل ماكياتو","en":"Caramel Macchiato","p":{"M":19,"L":23},"u":{"M":5.25,"L":5.95},"da":"طبقات من الحليب المبخر والإسبريسو الغني تعلوها رغوة كريمية ناعمة مزينة بخطوط صوص الكراميل.","de":"Layered steamed milk and rich espresso topped with velvety milk foam and a sweet caramel drizzle."},{"id":"cafe-hot-hot-mocha","d":"c","c":"hot-drinks","ar":"هوت موكا","en":"Hot Mocha","p":{"M":19,"L":23},"u":{"M":5.25,"L":5.95},"da":"مزيج دافئ من الإسبريسو والشوكولاتة الداكنة والحليب المبخر، مغطى بالكريمة المخفوقة ورشة كاكاو وصوص الشوكولاتة.","de":"Rich espresso blended with dark chocolate and steamed milk, topped with whipped cream, cocoa powder, and chocolate drizzle."},{"id":"cafe-hot-white-chocolate-mocha","d":"c","c":"hot-drinks","ar":"وايت شوكليت موكا","en":"White Chocolate Mocha","p":{"M":19,"L":23},"u":{"M":5.25,"L":5.95},"da":"إسبريسو ممزوج بصوص الشوكولاتة البيضاء الكريمية والحليب الساخن، يُقدّم مع طبقة سخية من الكريمة المخفوقة.","de":"Espresso combined with creamy white chocolate sauce and steamed milk, finished with a generous swirl of whipped cream."},{"id":"cafe-hot-spanish-latte","d":"c","c":"hot-drinks","ar":"سبانيش لاتيه","en":"Spanish Latte","p":{"M":19,"L":23},"u":{"M":5.25,"L":5.95},"da":"إسبريسو محضّر مع الحليب المبخر والحليب المكثف المحلى لمذاق كريمي متوازن وحلاوة ناعمة.","de":"Rich espresso poured over steamed milk and sweetened condensed milk for a smooth, creamy sweetness.","img":"spanishLatte"},{"id":"cafe-hot-vanilla-latte","d":"c","c":"hot-drinks","ar":"فانيلا لاتيه","en":"Vanilla Latte","p":{"M":19,"L":23},"u":{"M":5.25,"L":5.95},"da":"قهوة إسبريسو مع الحليب المبخر ونكهة الفانيلا الطبيعية العطرية، تعلوها طبقة رغوة حليب خفيفة.","de":"Smooth espresso with steamed milk and aromatic natural vanilla flavor, topped with a delicate layer of milk foam."},{"id":"cafe-hot-latte","d":"c","c":"hot-drinks","ar":"لاتيه","en":"Latte","p":{"M":18,"L":22},"u":{"M":4.75,"L":5.75},"da":"جرعة إسبريسو متوازنة ممزوجة بالحليب المبخر الناعم ومزينة برسمة لاتيه فنية على السطح.","de":"Balanced espresso shot blended with silky steamed milk and finished with classic latte art."},{"id":"cafe-hot-cappuccino","d":"c","c":"hot-drinks","ar":"كابتشينو","en":"Cappuccino","p":{"M":18,"L":22},"u":{"M":4.75,"L":5.75},"da":"إسبريسو غني مع كميات متساوية من الحليب المبخر ورغوة الحليب الكثيفة والمخملية.","de":"Rich espresso topped with equal parts steamed milk and thick, velvety microfoam."},{"id":"cafe-hot-americano","d":"c","c":"hot-drinks","ar":"أمريكانو","en":"Americano","p":{"M":16,"L":20},"u":{"M":4.5,"L":5.5},"da":"جرعات إسبريسو مركزة مخففة بالماء الساخن لتمنحك قهوة سوداء صافية بنكهة غنية ومتوازنة.","de":"Rich espresso shots topped with hot water for a smooth, bold, and clean black coffee experience."},{"id":"cafe-hot-espresso","d":"c","c":"hot-drinks","ar":"إسبريسو","en":"Espresso","p":{"single":11},"u":{"single":3.0}},{"id":"cafe-hot-v60","d":"c","c":"hot-drinks","ar":"V60","en":"V60","p":{"single":12},"u":{"single":3.25}},{"id":"cafe-iced-caramel-macchiato","d":"c","c":"iced-coffee","ar":"آيس كراميل ماكياتو","en":"Iced Caramel Macchiato","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"طبقات من الحليب البارد والثلج مع جرعة إسبريسو غنية تعلوها رغوة كريمية وصوص الكراميل المكرمل.","de":"Chilled milk and ice layered with rich espresso, topped with velvety foam and sweet caramel drizzle."},{"id":"cafe-iced-white-mocha","d":"c","c":"iced-coffee","ar":"آيس وايت موكا","en":"Iced White Mocha","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"إسبريسو بارد ممزوج بصوص الشوكولاتة البيضاء الكريمية والحليب المثلج، مغطى بالكريمة المخفوقة ورقائق الشوكولاتة البيضاء.","de":"Iced espresso blended with creamy white chocolate sauce and cold milk, topped with whipped cream and white chocolate curls."},{"id":"cafe-iced-lotus-latte","d":"c","c":"iced-coffee","ar":"آيس لوتس لاتيه","en":"Iced Lotus Latte","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"قهوة إسبريسو باردة مع الحليب وزبدة بسكويت اللوتس المكرمل، تُقدّم مع بسكويت اللوتس المقرمش والمفتت على السطح.","de":"Chilled espresso latte infused with caramelized Lotus Biscoff spread, garnished with crushed biscuit and a whole Lotus cookie."},{"id":"cafe-iced-spanish-latte","d":"c","c":"iced-coffee","ar":"آيس سبانيش لاتيه","en":"Iced Spanish Latte","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"جرعة إسبريسو مركزة تُسكب فوق الحليب البارد والحليب المكثف المحلى ومكعبات الثلج لمذاق كريمي منعش.","de":"Rich espresso poured over chilled milk, sweetened condensed milk, and ice for a smooth, creamy sweetness.","img":"icedLatte"},{"id":"cafe-iced-v60","d":"c","c":"iced-coffee","ar":"آيس V60","en":"Iced V60","p":{"M":14},"u":{"M":3.75},"da":"قهوة مختصة مقطرة يدويًا بالتنقيط البطيء مباشرة فوق مكعبات الثلج لإبراز الإيحاءات العطرية الفاكهية والصفاء العالي.","de":"Hand-poured specialty filter coffee brewed directly over crystal ice cubes to highlight crisp floral and fruity notes."},{"id":"cafe-iced-irish-latte","d":"c","c":"iced-coffee","ar":"آيس آيرش لاتيه","en":"Iced Irish Latte","p":{"M":22,"L":25},"u":{"M":5.75,"L":6.75},"da":"لاتيه مثلج بنكهة الكريمة الأيرلندية الغنية مع الحليب البارد والثلج، تعلوه طبقة من الكريمة المخفوقة ورشة كاكاو.","de":"Iced latte flavored with rich Irish cream syrup and cold milk over ice, topped with whipped cream and a dusting of cocoa."},{"id":"cafe-iced-pistachio-latte","d":"c","c":"iced-coffee","ar":"آيس بستاشيو لاتيه","en":"Iced Pistachio Latte","p":{"M":25,"L":27},"u":{"M":6.5,"L":6.95},"da":"مزيج كريمي من كريمة الفستق الحلبي الفاخرة والحليب البارد مع الإسبريسو، مزين بالكريمة المخفوقة والفستق المجروش.","de":"Creamy pistachio sauce blended with cold milk and espresso over ice, finished with whipped cream and crushed pistachios."},{"id":"cafe-iced-vanilla-latte","d":"c","c":"iced-coffee","ar":"آيس فانيلا لاتيه","en":"Iced Vanilla Latte","p":{"M":21,"L":25},"u":{"M":5.5,"L":6.5},"da":"قهوة إسبريسو مثلجة مع الحليب البارد ونكهة الفانيلا الطبيعية العطرية لمذاق ناعم ومنعش.","de":"Chilled espresso combined with cold milk and aromatic natural vanilla flavor over ice for a smooth, refreshing taste."},{"id":"cafe-iced-americano","d":"c","c":"iced-coffee","ar":"آيس أمريكانو","en":"Iced Americano","p":{"M":18,"L":21},"u":{"M":4.75,"L":5.5},"da":"جرعات إسبريسو مركزة تُقدّم مع الماء البارد ومكعبات الثلج لتمنحك قهوة سوداء مثلجة منعشة ونقية.","de":"Bold espresso shots topped with chilled water and ice cubes for a crisp, clean, and invigorating black iced coffee."},{"id":"cafe-cold-mojito-blue-ocean","d":"c","c":"mojito-iced-tea","ar":"موهيتو بلو أوشن","en":"Blue Ocean Mojito","p":{"M":23,"L":25},"u":{"M":5.95,"L":6.5},"da":"مشروب موهيتو غازي منعش بنكهة بلو كوراساو الاستوائية مع شرائح الليمون الأخضر وأوراق النعناع الطازجة والثلج المجروش.","de":"Refreshing sparkling mojito infused with tropical blue curaçao syrup, fresh lime slices, mint leaves, and crushed ice."},{"id":"cafe-cold-mojito-peach","d":"c","c":"mojito-iced-tea","ar":"موهيتو خوخ","en":"Peach Mojito","p":{"M":23,"L":25},"u":{"M":5.95,"L":6.5},"da":"مزيج فوار من نكهة الخوخ الطبيعي وشرائح الخوخ الطازجة مع أوراق النعناع ومكعبات الثلج لمذاق صيفي منعش.","de":"Sparkling blend of natural peach flavor and fresh peach slices with garden mint leaves over crystal ice."},{"id":"cafe-cold-mojito-passion","d":"c","c":"mojito-iced-tea","ar":"موهيتو باشن فروت","en":"Passion Mojito","p":{"M":23,"L":25},"u":{"M":5.95,"L":6.5},"da":"موهيتو استوائي محضّر من فاكهة الباشن فروت الطازجة وبذورها مع المياه الغازية وأوراق النعناع المنعشة.","de":"Tropical mojito crafted with fresh passion fruit pulp and seeds, sparkling soda, and fragrant mint leaves."},{"id":"cafe-cold-mojito-strawberry","d":"c","c":"mojito-iced-tea","ar":"موهيتو فراولة","en":"Strawberry Mojito","p":{"M":23,"L":25},"u":{"M":5.95,"L":6.5},"da":"قطع الفراولة الطازجة وشرائح الليمون الأخضر ممزوجة بأوراق النعناع والمياه الغازية الباردة والثلج.","de":"Fresh strawberry slices and lime wedges muddled with crisp mint leaves, chilled sparkling water, and ice."},{"id":"cafe-cold-tea-sunrise","d":"c","c":"mojito-iced-tea","ar":"شاي صن رايز","en":"Sunrise Tea","p":{"M":21,"L":25},"u":{"M":5.5,"L":6.5},"da":"طبقات متدرجة من الشاي المثلج مع عصير البرتقال وشراب الرمان الأحمر، مزين بشريحة برتقال طازجة ومكعبات الثلج.","de":"Layered iced tea blended with bright orange juice and deep pomegranate grenadine, garnished with a fresh orange slice over ice."},{"id":"cafe-cold-tea-passion","d":"c","c":"mojito-iced-tea","ar":"شاي باشن فروت مثلج","en":"Passion Iced Tea","p":{"M":21,"L":25},"u":{"M":5.5,"L":6.5},"da":"شاي مثلج مخمّر ممزوج بلب وبذور فاكهة الباشن فروت الاستوائية، يُقدّم باردًا مع أوراق النعناع الطازجة.","de":"Chilled brewed tea infused with tropical passion fruit pulp and seeds, served over ice with a sprig of fresh mint."},{"id":"cafe-cold-tea-peach","d":"c","c":"mojito-iced-tea","ar":"شاي خوخ مثلج","en":"Peach Iced Tea","p":{"M":21,"L":25},"u":{"M":5.5,"L":6.5},"da":"شاي بارد بنكهة الخوخ الغنية مع شرائح الخوخ الطازجة ومكعبات الثلج وأوراق النعناع.","de":"Refreshing cold-brewed tea infused with sweet peach flavor, fresh peach slices, ice cubes, and mint leaves."},{"id":"cafe-cold-hibiscus","d":"c","c":"mojito-iced-tea","ar":"كركديه مثلج","en":"Iced Hibiscus","p":{"M":21,"L":25},"u":{"M":5.5,"L":6.5},"da":"منقوع أزهار الكركديه الطبيعية الباردة بمذاقها المنعش المتوازن بين الحموضة والحلاوة الخفيفة، يُقدّم مع مكعبات الثلج.","de":"Chilled infusion of natural crimson hibiscus petals offering a crisp, tangy-sweet floral refreshment served over ice."},{"id":"cafe-frappe-chocolate","d":"c","c":"frappes","ar":"فرابيه شوكولاتة","en":"Chocolate Frappe","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"مزيج مثلج غني بالشوكولاتة الداكنة والحليب البارد، مزين بالكريمة المخفوقة وصوص الشوكولاتة الفاخر.","de":"Rich iced blend of dark chocolate and chilled milk, topped with whipped cream and decadent chocolate drizzle."},{"id":"cafe-frappe-caramel","d":"c","c":"frappes","ar":"فرابيه كراميل","en":"Caramel Frappe","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"قهوة مثلجة مخفوقة مع الكراميل الغني والحليب، مغطاة بالكريمة المخفوقة وخطوط صوص الكراميل الذهبي.","de":"Blended iced coffee with rich caramel and milk, crowned with whipped cream and golden caramel sauce."},{"id":"cafe-frappe-coffee","d":"c","c":"frappes","ar":"فرابيه قهوة كلاسيك","en":"Frappe Coffee","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"قهوة الإسبريسو المثلجة المخفوقة مع الحليب الطازج، مزينة بالكريمة المخفوقة ورشة من رقائق الشوكولاتة.","de":"Chilled espresso blended with fresh milk, finished with whipped cream and dark chocolate sprinkles."},{"id":"cafe-shake-banana-peanut-butter","d":"c","c":"milkshakes","ar":"ميلك شيك موز وزبدة الفول السوداني","en":"Banana Peanut Butter Milkshake","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"مزيج كريمي من الموز الطازج وزبدة الفول السوداني مع الآيس كريم، مزين بالكريمة المخفوقة، شرائح الموز، والفول السوداني المجروش.","de":"Creamy blend of fresh banana, peanut butter, and ice cream, topped with whipped cream, banana slices, and crushed peanuts."},{"id":"cafe-shake-vanilla","d":"c","c":"milkshakes","ar":"ميلك شيك فانيليا","en":"Vanilla Milkshake","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"آيس كريم الفانيليا الفاخر مخفوق مع الحليب الطازج البارد ومغطى بطبقة غنية من الكريمة المخفوقة.","de":"Classic vanilla ice cream blended with cold fresh milk and topped with a generous swirl of whipped cream."},{"id":"cafe-shake-mango","d":"c","c":"milkshakes","ar":"ميلك شيك مانجو","en":"Mango Milkshake","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"مشروب منعش من المانجو الطبيعية الطازجة والحليب مع الآيس كريم، مزين بمكعبات المانجو الطازجة.","de":"Refreshing blend of ripe mangoes, chilled milk, and ice cream, garnished with fresh diced mango cubes."},{"id":"cafe-shake-lotus","d":"c","c":"milkshakes","ar":"ميلك شيك لوتس","en":"Lotus Milkshake","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"مزيج كريمي من بسكويت وزبدة اللوتس المكرملة مع الآيس كريم، مزين بالكريمة وبسكويت اللوتس المقرمش.","de":"Creamy blend of Lotus Biscoff spread, caramelized biscuit crumbs, and ice cream, topped with whipped cream and a Lotus biscuit."},{"id":"cafe-shake-oreo","d":"c","c":"milkshakes","ar":"ميلك شيك أوريو","en":"Oreo Milkshake","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"آيس كريم الفانيليا والشوكولاتة مخفوق مع قطع بسكويت الأوريو، مزين بالكريمة المخفوقة وصوص الشوكولاتة وبسكويت الأوريو.","de":"Vanilla and chocolate ice cream blended with crushed Oreo cookies, topped with whipped cream, chocolate drizzle, and an Oreo cookie."},{"id":"cafe-shake-reeses","d":"c","c":"milkshakes","ar":"ميلك شيك ريسز","en":"Reese's Milkshake","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"مزيج الشوكولاتة وزبدة الفول السوداني مع قطع شوكولاتة ريسز الشهيرة، مزين بالكريمة المخفوقة وقطع ريسز.","de":"Rich chocolate and peanut butter milkshake blended with Reese's cups, topped with whipped cream and Reese's pieces."},{"id":"cafe-smoothie-strawberry-pineapple","d":"c","c":"smoothies-juices","ar":"سموذي فراولة وأناناس","en":"Strawberry Pineapple Smoothie","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"مزيج منعش من طبقات الفراولة الطازجة والأناناس الاستوائي المثلج، مزين بقطع الفواكه وأوراق النعناع.","de":"Refreshing layered blend of fresh strawberries and tropical chilled pineapple, garnished with fruit pieces and mint leaves."},{"id":"cafe-smoothie-pineapple-mango","d":"c","c":"smoothies-juices","ar":"سموذي أناناس ومانجو","en":"Pineapple Mango Smoothie","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"كوكتيل استوائي بارد يجمع بين حلاوة المانجو الناضجة وانتعاش الأناناس الطازج، مزين بمكعبات الفاكهة.","de":"Chilled tropical smoothie combining sweet ripe mango and zesty fresh pineapple, topped with fresh fruit cubes."},{"id":"cafe-smoothie-pineapple-banana","d":"c","c":"smoothies-juices","ar":"سموذي أناناس وموز","en":"Pineapple Banana Smoothie","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"مزيج كريمي ناعم من الموز الطازج والأناناس البارد، مزين بشرائح الموز وقطعة أناناس طازجة.","de":"Smooth creamy blend of fresh banana and chilled pineapple, garnished with banana slices and a fresh pineapple wedge."},{"id":"cafe-smoothie-strawberry-banana","d":"c","c":"smoothies-juices","ar":"سموذي فراولة وموز","en":"Strawberry Banana Smoothie","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"سموذي كلاسيكي غني بالفراولة الطازجة والموز الناضج المخفوق بالثلج، مزين بأوراق النعناع الطازجة.","de":"Classic rich smoothie of fresh strawberries and ripe banana blended with ice, topped with fresh mint leaves."},{"id":"cafe-smoothie-strawberry","d":"c","c":"smoothies-juices","ar":"عصير وسموذي فراولة","en":"Strawberry Juice & Smoothie","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"فراولة طبيعية طازجة مخفوقة بالثلج لنكهة فاكهية منعشة، مزينة بشرائح الفراولة وأوراق النعناع.","de":"Fresh natural strawberries blended with ice for a crisp fruity flavor, garnished with sliced strawberries and mint."},{"id":"cafe-smoothie-mango","d":"c","c":"smoothies-juices","ar":"عصير وسموذي مانجو","en":"Mango Juice & Smoothie","p":{"M":22,"L":26},"u":{"M":5.75,"L":6.75},"da":"مانجو طبيعية طازجة كثيفة القوام وغنية بالنكهة، تقدم باردة ومزينة بمكعبات المانجو الطازجة.","de":"Thick, flavorful fresh natural mango blended to perfection, served chilled and topped with diced mango cubes."},{"id":"cafe-addon-whey-strawberry","d":"c","c":"protein-add-ons","ar":"واي بروتين فراولة","en":"Whey Protein Strawberry","p":{"single":6},"u":{"single":1.6},"da":"إضافة واي بروتين بنكهة الفراولة الغنية، مثالية لتعزيز القيمة الغذائية لمشروبك المفضل بعد التمرين.","de":"Rich strawberry-flavored whey protein scoop add-on, ideal for boosting nutrition in your favorite post-workout drink."},{"id":"cafe-addon-whey-vanilla","d":"c","c":"protein-add-ons","ar":"واي بروتين فانيليا","en":"Whey Protein Vanilla","p":{"single":6},"u":{"single":1.6},"da":"إضافة واي بروتين بنكهة الفانيليا الكريمية الناعمة، تمنح مشروبك طعمًا متوازنًا وبروتينًا عالي الجودة.","de":"Smooth creamy vanilla whey protein scoop add-on, giving your drink a balanced flavor and high-quality protein boost."},{"id":"cafe-addon-whey-chocolate","d":"c","c":"protein-add-ons","ar":"واي بروتين شوكولاتة","en":"Whey Protein Chocolate","p":{"single":6},"u":{"single":1.6},"da":"إضافة واي بروتين بنكهة الشوكولاتة الغنية، تمتزج بسلاسة مع الحليب أو الميلك شيك لدعم بناء العضلات.","de":"Decadent chocolate-flavored whey protein scoop add-on, blending smoothly with milk or shakes to support muscle recovery."}];
+
+/* =============================================================
+   2a. OASIS MARKET CATALOG (from the market best-sellers sheet; SAR prices incl. VAT)
+   One row per product: [id after "mkt-", aisle, English name, Arabic name, SAR price,
+   brand, package size as written on the sheet, Cloudinary photo ID ("" = no photo), 1 = Open Food Facts photo].
+   To add a product: add one row here. Nothing else needs to change.
+   ============================================================= */
+var MARKET = [["calypso-473-ml","juice","Calypso 473 ml","كاليبسو 473 مل",17.99,"Calypso","473 ml","calypso-original-lemonade-16oz-800x800",0],["monster-energy-zero-500ml","energy","Monster Energy Zero 500 ml","مونستر طاقة زيرو 500 مل",17.95,"Monster","500 ml","front_fr.29.full_cae5jl",1],["red-bull","energy","Red Bull","ريد بُل",12.94,"Red Bull","","RED-BULL-ORIGINAL-CAN-250ML",0],["corona-cero-330ml","malt","Corona Cero 330 ml","Corona Cero 330 ml",12.93,"","330 ml","MAT_1374808_PCE_LT",0],["red-bull-the-apple-250ml","energy","Red Bull The Apple 250 ml","ريد بُل تفاح 250 مل",18.65,"Red Bull","250 ml","",0],["red-bull-peach-250ml","energy","Red Bull Peach 250 ml","ريد بُل خوخ 250 مل",18.57,"Red Bull","250 ml","Red-Bull-Peach-Edition-Energy-Drink-Peach-Nectarine-80mg-Caffeine-8-4-fl-oz-Can_f7c81c5a-f109-4ea5-87f2-6d566bfb38e5.0cabfd55e8fa70ca13ee24f69578c1bb",0],["water-btl-330-ml","water","Water Bottle 330 ml","مياه 330 مل",0.75,"","330 ml","",0],["red-bull-coconut-beryy-250ml","energy","Red Bull Coconut & Berry 250 ml","ريد بُل جوز الهند والتوت 250 مل",18.71,"Red Bull","250 ml","",0],["corona-high-mountain","malt","Corona High Mountain","Corona High Mountain",12.76,"","","",0],["red-bull-ice-vanilla-berry-250ml","energy","Red Bull Ice Vanilla Berry 250 ml","ريد بُل آيس فانيلا بيري 250 مل",18.8,"Red Bull","250 ml","2893d78e-4ccf-4591-8dd7-4352db7400cb_998374165",0],["red-bull-mix","energy","Red Bull (Mix)","ريد بُل مشكّل",18.66,"Red Bull","","front_en.104.full_e1as9z",1],["farms-select-pineapple-1lt","juice","Farms Select Pineapple 1 L","المراعي فارمز سلكت أناناس 1 لتر",18.99,"Almarai Farm's Select","1 L","6281007051095",0],["ghost-watermelon-473g","energy","Ghost Watermelon 473 ml","غوست بطيخ 473 مل",25.2,"Ghost","473 ml","ghost-energy-drink-wareheads-watermelon_1_-min",0],["heineken-330ml-nrb","malt","Heineken 330 ml NRB","Heineken 330 ml NRB",11.93,"","330 ml","",0],["budweiser-zero-can-330ml","malt","Budweiser Zero Can 330 ml","Budweiser Zero Can 330 ml",11.44,"","330 ml","front_en.3.full_gxomlf",1],["monster-500-mix","energy","Monster 500 (Mix)","مونستر 500 مشكّل",24.89,"Monster","","front_en.5.full_l7iprm",1],["red-bull-watermelon-250ml","energy","Red Bull Watermelon 250 ml","ريد بُل بطيخ 250 مل",18.77,"Red Bull","250 ml","red-bull-energy-drink-red-edition-250ml-8180479-20925",0],["c4-energy","energy","C4 Energy","C4 طاقة",19.99,"C4","","c4-ripped-30-serviri-cellucor-pre-antrenament-grasimi-copie-457599",0],["redbull-lilac-250ml","energy","Red Bull Lilac 250 ml","ريد بُل ليلك 250 مل",17.97,"Red Bull","250 ml","front_en.32.full_lx4hvl",1],["monster-green-500ml","energy","Monster Green 500 ml","مونستر أخضر 500 مل",18,"Monster","500 ml","",0],["sprite-citrus-mint-can-250ml","soft","Sprite Citrus & Mint Can 250 ml","سبرايت حمضيات ونعناع علبة 250 مل",3,"Sprite","250 ml","b928db1a-fb16-4445-8058-2b80a664b97b-1000x1000-48PVqO5O6vli1aHYiDe39qLFjh569r6dqmH1t1P9",0],["fiji-water-1-l","water","Fiji Water 1 L","فيجي 1 لتر",21.92,"Fiji","1 L","fiji_water_11390092_1_1024x1024",0],["red-bull-sugarfree","energy","Red Bull Sugarfree","ريد بُل خالي من السكر",12.95,"Red Bull","","front_en.269.full_etl3o6",1],["coca-cola-zero-sugar-245ml","soft","Coca-Cola Zero Sugar 245 ml","كوكاكولا زيرو سكر 245 مل",1.5,"Coca-Cola","245 ml","R500x500",0],["coco-cola-250g","soft","Coca-Cola 250 ml","كوكاكولا 250 مل",2,"Coca-Cola","250 ml","52ee962496083ab7092fbe48a68d06be",0],["dr-pepper-330ml-mix","soft","Dr Pepper (Mix) 330 ml","دكتور بيبر مشكّل 330 مل",8.99,"Dr Pepper","330 ml","1_org",0],["red-bull-cherry-250-ml","energy","Red Bull Cherry 250 ml","ريد بُل كرز 250 مل",17.93,"Red Bull","250 ml","",0],["budweiser-apple-can","malt","Budweiser Apple Can","Budweiser Apple Can",11.49,"","","",0],["takis-200-g","chips","Takis 200 g","تاكيس 200 غ",30.07,"Takis","200 g","c34b3d02-403d-4698-8733-25adde53edbd.68246f16ff8932f51646d4ee93294a09",0],["sour-patch-mix-105g","candy","Sour Patch Kids (Mix) 105 g","سور باتش مشكّل 105 غ",16.77,"Sour Patch Kids","105 g","front_en.37.full_moc6oh",1],["snickers-hi-protein-55g","protein","Snickers Hi Protein 55 g","سنكرز عالي البروتين 55 غ",17.96,"Snickers","55 g","13605_390022db9639",0],["galypso-ocean-blue-473m","juice","Calypso Ocean Blue 473 ml","كاليبسو أوشن بلو 473 مل",18,"Calypso","473 ml","calypso-lemonade-ocean-blue-473ml-308600",0],["red-bull-zero-250ml","energy","Red Bull Zero 250 ml","ريد بُل زيرو 250 مل",18.52,"Red Bull","250 ml","8264299-hero",0],["red-bull-the-yellow-edition-250ml","energy","Red Bull The Yellow Edition 250 ml","ريد بُل الإصدار الأصفر 250 مل",17.71,"Red Bull","250 ml","red-bull-red-bull-yellow-edition-energy-drink-trop",0],["kool-aid-soda-mix-355m","soft","Kool Aid Soda Mix 355 ml","كول إيد صودا مشكّل 355 مل",19.93,"Kool-Aid","355 ml","",0],["red-bull-blue-edition-250ml","energy","Red Bull Blue Edition 250 ml","ريد بُل الإصدار الأزرق 250 مل",18.7,"Red Bull","250 ml","91753894014688a4c7e13fa38_98886547",0],["zol-ice-tea-mango-320ml","juice","Zol Ice Tea Mango 320 ml","زول آيس تي مانجو 320 مل",5.99,"Zol","320 ml","",0],["zol-ice-tea-lime-mint-320m","juice","Zol Ice Tea Lime Mint 320 ml","زول آيس تي لايم ونعناع 320 مل",4.99,"Zol","320 ml","",0],["arizona-tropical-650ml","juice","AriZona Tropical 650 ml","أريزونا استوائي 650 مل",20.8,"AriZona","650 ml","front_en.16.full_prfzzr",1],["zol-ice-tea-peach","juice","Zol Ice Tea Peach","زول آيس تي خوخ",5,"Zol","","",0],["arizona-frost-chillzicle-650ml","juice","AriZona Frost Chillzicle 650 ml","أريزونا فروست تشيلزيكل 650 مل",20.76,"AriZona","650 ml","arizona-frost-chillzicle-can-650ml-301219",0],["ghost-cherry-limeade-473ml","energy","Ghost Cherry Limeade 473 ml","غوست ليموناضة الكرز 473 مل",25.29,"Ghost","473 ml","ghost-energy-drink-cherry-lime_1_-min",0],["fiji-water-700m","water","Fiji Water 700 ml","فيجي 700 مل",17.12,"Fiji","700 ml","971364519-C1N1",0],["arizona-energy-watermelon-650ml","juice","AriZona Energy Watermelon 650 ml","أريزونا إنرجي بطيخ 650 مل",20.95,"AriZona","650 ml","b9539826-bd98-449f-b662-33b7cbcdf515_252919097",0],["snickers-hi-protein-low-sugar-57g","protein","Snickers Hi Protein Low Sugar 57 g","سنكرز عالي البروتين قليل السكر 57 غ",17.55,"Snickers","57 g","bb609f90-4acd-48b6-8218-3bf52bb587c4_size3840_cropCenter",0],["holsten-strwbry","malt","Holsten Strawberry","Holsten Strawberry",7.97,"","","screenshot_2025-05-14_160012",0],["takis-fuego-113-4g","chips","Takis Fuego 113.4 g","تاكيس فويغو 113.4 غ",24,"Takis","113.4 g","9b3a6043-7219-49ce-8bfb-903a85d7b348_75752800879",0],["budweiser-zero-bottle","malt","Budweiser Zero Bottle","Budweiser Zero Bottle",11.97,"","","004203530-4",0],["kitkat-double-chocolate-99g-mix","choc","KitKat Double Chocolate (Mix) 99 g","كيت كات دبل شوكولاتة مشكّل 99 غ",14.95,"KitKat","99 g","front_en.19.full_r2mvzp",1],["heineken-250m","malt","Heineken 250 ml","Heineken 250 ml",10,"","250 ml","Heineken_0.0_0_2C25-l-Mehrweg-Flasche.jpg",0],["samyang-hot-chicken-cup-pink-cup-120g","noodles","Samyang Hot Chicken Cup Pink Cup 120 g","ساميانغ دجاج حار الكوب الوردي 120 غ",13,"Samyang","120 g","C2246",0],["cola-light-250m","soft","Cola Light 250 ml","كولا لايت 250 مل",2,"","250 ml","",0],["lipton-peach-315-ml","juice","Lipton Peach 315 ml","ليبتون خوخ 315 مل",4.49,"Lipton","315 ml","80338be1-22f3-4a34-92a2-77f78825ade0",0],["monster-mix","energy","Monster (Mix)","مونستر مشكّل",19.98,"Monster","","front_en.5.full_l7iprm",1],["samyang-hot-chicken-flavor-black-bowl-105g","noodles","Samyang Hot Chicken Flavor Black Bowl 105 g","ساميانغ بنكهة الدجاج الحار الوعاء الأسود 105 غ",12.92,"Samyang","105 g","063530162ca7900aed4a8b0970a50668_large",0],["holsten-apple","malt","Holsten Apple","Holsten Apple",8.96,"","","3080216032566_1",0],["dr-pepper-vanilla-275m","soft","Dr Pepper Vanilla 275 ml","دكتور بيبر فانيلا 275 مل",18.19,"Dr Pepper","275 ml","front_de.19.full_vvihb1",1],["figi-500ml","water","Fiji 500 ml","فيجي 500 مل",10.01,"Fiji","500 ml","fiji-natural-artesian-spring-water-500ml-fiji-natu",0],["holsten-pomegrante","malt","Holsten Pomegranate","Holsten Pomegranate",7.94,"","","",0],["red-bull-apricot-strawberry-250ml","energy","Red Bull Apricot Strawberry 250 ml","ريد بُل مشمش وفراولة 250 مل",18.51,"Red Bull","250 ml","978a3562-7356-4c16-b053-fda1f8daa542",0],["budweiser-zero-apple-bottle","malt","Budweiser Zero Apple Bottle","Budweiser Zero Apple Bottle",11.93,"","","5d1f233d-ca80-48e6-bcaa-c9743df1b1e5",0],["snickers-almond-berry-whip-butterscotch-45g","choc","Snickers (Almond, Berry Whip, Butterscotch) 45 g","سنكرز لوز وتوت وبترسكوتش 45 غ",4.83,"Snickers","45 g","FullSizeRender_6290394e-6571-45ce-a614-817dbba66f77",0],["snickers-hi-protein-low-sugar-hazelnut-57g","protein","Snickers Hi Protein Low Sugar Hazelnut 57 g","سنكرز عالي البروتين قليل السكر بندق 57 غ",18,"Snickers","57 g","5056357999523",0],["voss-lime-mint-375-ml","water","VOSS Lime Mint 375 ml","فوس لايم ونعناع 375 مل",12,"VOSS","375 ml","front_fr.3.full_putrju",1],["taxis-280g","chips","Takis 280 g","تاكيس 280 غ",37.02,"Takis","280 g","00075752802704L1",0],["holsten-mojito","malt","Holsten Mojito","Holsten Mojito",7.98,"","","screenshot_2025-05-14_152830_1",0],["takis-35g","chips","Takis 35 g","تاكيس 35 غ",5.51,"Takis","35 g","380bcc65-b984-4240-8529-a78ab82eccd4.f41b34b8bd7a67953c4ef6a2a3b187d3",0],["arizona-arnold-palmer-650ml","juice","AriZona Arnold Palmer 650 ml","أريزونا أرنولد بالمر 650 مل",20.9,"AriZona","650 ml","Arizona-Lite-Arnold-Palmer-Half-Half-Iced-Tea-Lemonade-22Fl-oz_7345699e-f9bc-4d2f-95f7-9b715440d4f2.fa725778e862236c0683fc9eac31995d",0],["nutella-biscuits193g","choc","Nutella Biscuits 193 g","نوتيلا بسكويت 193 غ",26,"Nutella","193 g","FERRERO-NUTELLA-BISCUITS-CIASTKA-Z-KREMEM-ORZECHOWYM-193g",0],["nutella-buiscuits-13-8g","choc","Nutella Biscuits 13.8 g","نوتيلا بسكويت 13.8 غ",16,"Nutella","13.8 g","nut_biscuits_t3",0],["redbull-winter-cherry-250ml","energy","Red Bull Winter Cherry 250 ml","ريد بُل كرز شتوي 250 مل",18.84,"Red Bull","250 ml","front_en.3.full_ipaxix",1],["samyang-creamcarbonara-cup-pink-cup-120g","noodles","Samyang Creamcarbonara Cup Pink Cup 120 g","ساميانغ كريم كاربونارا الكوب الوردي 120 غ",12.99,"Samyang","120 g","4169.970",0],["skittles-crazy-sour-136g","candy","Skittles Crazy Sour 136 g","سكيتلز كريزي سور 136 غ",15,"Skittles","136 g","SKI546102N",0],["takis-stix-113-4g","chips","Takis Stix 113.4 g","تاكيس ستيكس 113.4 غ",24,"Takis","113.4 g","clt0002",0],["schweppes-mojito-250m","soft","Schweppes Mojito 250 ml","شويبس موهيتو 250 مل",5,"Schweppes","250 ml","32d917a7-c5fc-47b9-878d-9b3286b7d1ee_Schweppes",0],["monster-mango-500ml","energy","Monster Mango 500 ml","مونستر مانجو 500 مل",17.62,"Monster","500 ml","00-770108-1791768512-l_asCkDN",0],["voss-still-375-ml","water","VOSS Still 375 ml","فوس طبيعية 375 مل",10,"VOSS","375 ml","69915b1d51087f06eb068dfa",0],["redbull-whaye-free","energy","Red Bull White Free","ريد بُل وايت خالي",17,"Red Bull","","90435270",0],["schweppes-ginger-ale-250ml","soft","Schweppes Ginger Ale 250 ml","شويبس جنجر إيل 250 مل",5,"Schweppes","250 ml","58d27f81-bcb2-47a6-8f60-ee865113be76",0],["trolli-sour-glowworms-100g","candy","Trolli Sour Glowworms 100 g","ترولي جلو ورمز حامض 100 غ",6.98,"Trolli","100 g","trolli-sour-glowworms-100g-trolli-7118838",0],["arizona-green-tea-cucumber-650ml","juice","AriZona Green Tea Cucumber 650 ml","أريزونا شاي أخضر خيار 650 مل",20.96,"AriZona","650 ml","22oz_GRTCUC_300_1000x",0],["snickers-50ge","choc","Snickers 50 g","سنكرز 50 غ",6.95,"Snickers","50 g","61iexUywTML._SL1500_",0],["holsten-classic","malt","Holsten Classic","Holsten Classic",7.93,"","","3080216032542_1",0],["ryse-fuel-sour-green-apple-473ml","energy","RYSE Fuel Sour Green Apple 473 ml","رايز فيول حامض تفاح أخضر 473 مل",19.9,"RYSE","473 ml","sga_1_1445x",0],["abe-energy-drink-mix","energy","ABE Energy Drink (Mix)","أبلايد نيوتريشن ABE مشروب طاقة مشكّل",16,"Applied Nutrition ABE","","front_en.11.full_hkv3td",1],["holsten-black-grape","malt","Holsten Black Grape","Holsten Black Grape",7.91,"","","front_fr.7.full_wjnlyv",1],["arizona-grapeade-650ml","juice","AriZona Grapeade 650 ml","أريزونا عنب 650 مل",20.8,"AriZona","650 ml","f70d728b482bbe913f32cbca2bfd",0],["red-bull-acai-purple-edition","energy","Red Bull Acai Purple Edition","ريد بُل آساي الإصدار البنفسجي",18.58,"Red Bull","","40225403_1-red-bull-energy-drink-acai-berry-purple-edition",0],["arizona-iced-tea-with-raspberry-flavour-340ml","juice","AriZona Iced Tea With Raspberry Flavour 340 ml","أريزونا شاي مثلج بنكهة توت العليق 340 مل",17,"AriZona","340 ml","Raspberryicedtea",0],["farms-select-orange-1lt","juice","Farms Select Orange 1 L","المراعي فارمز سلكت برتقال 1 لتر",19,"Almarai Farm's Select","1 L","95cd904e-baa5-43f2-a17b-a48ddec1d1b0_size3840_cropCenter",0],["schweppes-pomegranate-250ml","soft","Schweppes Pomegranate 250 ml","شويبس رمان 250 مل",5,"Schweppes","250 ml","6827c879-73a3-4d3c-a4fa-918dee33e9b9",0],["arizona-lemon-iced-tea-650ml","juice","AriZona Lemon Iced Tea 650 ml","أريزونا شاي مثلج بالليمون 650 مل",20.91,"AriZona","650 ml","front_en.49.full_bolhqw",1],["ferrero-rocher-37-5-g","choc","Ferrero Rocher 37.5 g","فيريرو روشيه 37.5 غ",8,"Ferrero Rocher","37.5 g","ferr0497_ferrero_rocher_t3_02_af01_side",0],["c4-energy-performance-orange-slice-473-ml","energy","C4 Energy Performance Orange Slice 473 ml","C4 طاقة بيرفورمانس شرائح البرتقال 473 مل",20,"C4","473 ml","C4_20Performance_20Orange_20Slice_2016oz",0],["c4-strawberry-blast-473mh","energy","C4 Strawberry Blast 473 ml","C4 فراولة بلاست 473 مل",18.02,"C4","473 ml","",0],["arizona-arnold-palmer-diet-half-half-iced-tea-le","juice","AriZona Arnold Palmer Diet Half & Half Iced Tea Lemonade 650 ml","أريزونا أرنولد بالمر دايت شاي مثلج وليموناضة 650 مل",21,"AriZona","650 ml","b20ba549-798d-49bf-800c-85be7db728b8_1000_m",0],["c4-energy-drink-cosmic-rainbow-473ml","energy","C4 Energy Drink Cosmic Rainbow 473 ml","C4 مشروب طاقة كوزميك رينبو 473 مل",20,"C4","473 ml","67d552_a4a8d8222c7f4f3d9f3d222072cf668a_mv2",0],["arizona-diet-green-tea-650-ml","juice","AriZona Diet Green Tea 650 ml","أريزونا شاي أخضر دايت 650 مل",20.84,"AriZona","650 ml","00613008720711_1",0],["c4-cherry-limade-drink-473ml","energy","C4 Cherry Limeade Drink 473 ml","C4 ليموناضة الكرز 473 مل",20,"C4","473 ml","CPrPZ01vlqgkdOdJJrBcrfA2MMdOZBiZUCX8S76F",0],["c4-strawberry-watermelon-ice-473ml","energy","C4 Strawberry Watermelon Ice 473 ml","C4 فراولة وبطيخ آيس 473 مل",19.95,"C4","473 ml","6008784",0],["farms-select-pmgrnt-1lt","juice","Farms Select Pomegranate 1 L","المراعي فارمز سلكت رمان 1 لتر",19,"Almarai Farm's Select","1 L","961659",0],["arizona-kiwi-strawberrie-650-ml","juice","AriZona Kiwi Strawberry 650 ml","أريزونا كيوي وفراولة 650 مل",20.9,"AriZona","650 ml","e6f841_bfa024ae9def4d7fa09cca508b9043d2_mv2",0],["dubai-pure-chocolet","choc","Dubai Pure Chocolate","شوكولاتة دبي بيور",34.97,"","","front_de.14.full_nsu6ma",1],["cheetos-flaming-hot-lime-210g","chips","Cheetos Flaming Hot Lime 210 g","شيتوس فليمن هوت لايم 210 غ",10.5,"Cheetos","210 g","7edb7af2-041e-4692-885f-fdce1ef63fe5_size3840_cropCenter",0],["holsten-cranbery","malt","Holsten Cranberry","Holsten Cranberry",7.96,"","","screenshot_2025-05-14_161453_4",0],["cheetos-flaming-hot-210g","chips","Cheetos Flaming Hot 210 g","شيتوس فليمن هوت 210 غ",10.93,"Cheetos","210 g","13196659_XL1_20230714",0],["c4-performance-energy-drink-zero-sugar-sour-gumm","energy","C4 Performance Zero Sugar Sour Gummy 473 ml","C4 بيرفورمانس زيرو سكر سور جمي 473 مل",20,"C4","473 ml","",0],["farms-select-grapes-1lt","juice","Farms Select Grapes 1 L","المراعي فارمز سلكت عنب 1 لتر",19,"Almarai Farm's Select","1 L","",0],["cola-botle-355ml","soft","Cola Bottle 355 ml","كولا قارورة 355 مل",15.97,"","355 ml","resize__34539.1753301142",0],["applied-nutrition-abe-can-american-grape-330ml","energy","Applied Nutrition ABE Can American Grape 330 ml","أبلايد نيوتريشن ABE علبة عنب أمريكي 330 مل",17.94,"Applied Nutrition ABE","330 ml","67d552_b470ab438402439aa62362e65a823e94_mv2",0],["fanta-citrus-250ml","soft","Fanta Citrus 250 ml","فانتا حمضيات 250 مل",2,"Fanta","250 ml","c714f0b0-7a95-4690-b4bd-3931fdc84853",0],["power-crunch-40g","protein","Power Crunch 40 g","باور كرانش 40 غ",13,"Power Crunch","40 g","gnva006-1",0],["ryse-fuel-energy-drink-blue-raspberry-473ml","energy","RYSE Fuel Blue Raspberry 473 ml","رايز فيول مشروب طاقة توت أزرق 473 مل",20,"RYSE","473 ml","c32abc98-0d14-4a50-ad02-79bbc6b3c08e_large",0],["patiswiss-white-chocolate-80g","choc","Patiswiss White Chocolate 80 g","باتيسويس شوكولاتة بيضاء 80 غ",23.97,"Patiswiss","80 g","front_en.6.full_ct9amw",1],["sprite-250ml","soft","Sprite 250 ml","سبرايت 250 مل",2,"Sprite","250 ml","front_en.48.full_cj7yoh",1],["applied-nutrition-abe-syrup-red-bull-300-ml","energy","Applied Nutrition ABE Syrup 300 ml","أبلايد نيوتريشن سيروب 300 مل",17.96,"Applied Nutrition","300 ml","",0],["funyuns-minis-81-5g-mix","chips","Funyuns Minis (Mix) 81.5 g","فن يونز ميني مشكّل 81.5 غ",26.96,"Funyuns","81.5 g","L2801699",0],["oreo-sandwech","biscuits","Oreo Sandwich","أوريو ساندويتش",10.98,"Oreo","","front_en.6.full_ycg3lt",1],["lipton-red-fruits-315ml","juice","Lipton Red Fruits 315 ml","ليبتون فواكه حمراء 315 مل",5,"Lipton","315 ml","front_fr.3.full_idh0da",1],["takis-fuego-56g","chips","Takis Fuego 56 g","تاكيس فويغو 56 غ",10.01,"Takis","56 g","00750103042453L",0],["lipton-red-fruits-zero","juice","Lipton Red Fruits Zero","ليبتون فواكه حمراء زيرو",4.99,"Lipton","","859b0478-f03a-4525-b62f-415668d045ad",0],["buldak-cheese-105","noodles","Buldak Cheese 105","ساميانغ بولداك جبنة 105",13,"Samyang","","14_Buldak-Ramen-Cheese_105g-1-1024x957",0],["ghost-electric-limeade-473-ml","energy","Ghost Electric Limeade 473 ml","غوست إلكتريك ليموناضة 473 مل",30.81,"Ghost","473 ml","ghost-energy-electric-limeade-473ml-273788_1200x1200",0],["arizona-mucho-mango-650ml","juice","AriZona Mucho Mango 650 ml","أريزونا موتشو مانجو 650 مل",21.68,"AriZona","650 ml","arizona-mucho-mango-650ml",0],["voss-water-375ml","water","VOSS Water 375 ml","فوس 375 مل",15.92,"VOSS","375 ml","163339404__76074.1726853067",0],["dr-pepper-cherry-330ml","soft","Dr Pepper Cherry 330 ml","دكتور بيبر كرز 330 مل",10.99,"Dr Pepper","330 ml","front_fr.16.full_o8qufp",1],["lipton-peach-zero","juice","Lipton Peach Zero","ليبتون خوخ زيرو",5,"Lipton","","front_fr.3.full_tb0okv",1],["red-bull-sugarfree-drink-250-ml","energy","Red Bull Sugarfree Drink 250 ml","ريد بُل خالي من السكر 250 مل",12.5,"Red Bull","250 ml","energizante-red-bull-free-sin-azucar-lata-250ml-energizante-red-bull-free-sin-azucar-lata-250ml",0],["c4-cosmicc-rainbow","energy","C4 Cosmic Rainbow","C4 كوزميك رينبو",19.95,"C4","","c4-energy-crb-cellucor",0],["cheetos-flamin-hot-crunchy-226-8g","chips","Cheetos Flamin' Hot Crunchy 226.8 g","شيتوس فليمن هوت مقرمش 226.8 غ",25.93,"Cheetos","226.8 g","028400069601",0],["lipton-lemon-315ml","juice","Lipton Lemon 315 ml","ليبتون ليمون 315 مل",4.98,"Lipton","315 ml","background-editor_output_556a718a-b202-41b2-baed-b0acf0de53f2",0],["zan-abe-can-fruit-candy-330ml","energy","Zan ABE Can Fruit Candy 330 ml","أبلايد نيوتريشن ABE علبة حلوى الفواكه 330 مل",17.99,"Applied Nutrition ABE","330 ml","634158939341_1",0],["applied-nutrition-can-blue-lagoon-330ml","energy","Applied Nutrition ABE Blue Lagoon 330 ml","أبلايد نيوتريشن ABE علبة بلو لاقون 330 مل",17.93,"Applied Nutrition ABE","330 ml","3eb55d32-3b6f-49b8-831c-adb74117e014-1000x1000-pukLhyku839yo6fGx2AnPTxZofAya4mxwHA8K2yb",0],["schweppes-pink-250ml","soft","Schweppes Pink 250 ml","شويبس وردي 250 مل",4.53,"Schweppes","250 ml","front_en.20.full_dauv7y",1],["chupa-chups-belts","candy","Chupa Chups Belts","تشوبا تشبس أحزمة",10.31,"Chupa Chups","","c78b491c68267ec52af4cb9df37204f9318fac4a-1024x1024",0],["arizona-iced-tea-raspberry-650ml","juice","AriZona Iced Tea Raspberry 650 ml","أريزونا شاي مثلج توت العليق 650 مل",20.9,"AriZona","650 ml","00613008756505_1",0],["patiswiss-dark-80g","choc","Patiswiss Dark 80 g","باتيسويس داكنة 80 غ",24,"Patiswiss","80 g","front_en.6.full_as4ytx",1],["kinder-bueno","choc","Kinder Bueno","كندر بوينو",3.97,"Kinder","","kb-t2",0],["zol-ice-tea-tropical-320ml","juice","Zol Ice Tea Tropical 320 ml","زول آيس تي استوائي 320 مل",4.99,"Zol","320 ml","",0],["chost-500ml-mix","energy","Ghost (Mix) 500 ml","غوست مشكّل 500 مل",23,"Ghost","500 ml","front_en.75.full_dj0jqh",1],["rita-lemon-mint-275-m","soft","Rita Lemon Mint 275 ml","ريتا ليمون ونعناع 275 مل",5.88,"Rita","275 ml","68de11ba-62d1-49ee-8918-5bfc9f4d47a2",0],["mams-92-7g-mix","choc","M&M's (Mix) 92.7 g","إم آند إمز مشكّل 92.7 غ",21,"M&M's","92.7 g","front_fr.70.full_rzodru",1],["doritos-spicy-sweet-92-1-g","chips","Doritos Spicy Sweet 92.1 g","دوريتوس حار وحلو 92.1 غ",13.44,"Doritos","92.1 g","4f51ba31-e150-45a4-bb45-ab7e584a4460_size3840_cropCenter",0],["samyang-buldak-carb-pink-sauce-110g","noodles","Samyang Buldak Carb Pink Sauce 110 g","صوص ساميانغ بولداك كاربونارا الوردي 110 غ",13,"Samyang","110 g","",0],["skittles-45g","candy","Skittles 45 g","سكيتلز 45 غ",3.94,"Skittles","45 g","1012418002_517",0],["dr-pepper-vanilla-float-355ml-can-us","soft","Dr Pepper Vanilla Float 355 ml Can (US)","دكتور بيبر فانيلا فلوت علبة أمريكية 355 مل",10.95,"Dr Pepper","355 ml","f2d4dd85ea08d58e00fd5a55f928",0],["codered-250ml","energy","CodeRed 250 ml","كود ريد 250 مل",7.94,"Code Red","250 ml","cjmz8rofbzlpztyyd11rhz9pwz8ax1v2p2pwrxtq",0],["ruffles-mix-184-2g","chips","Ruffles (Mix) 184.2 g","رافلز مشكّل 184.2 غ",28.2,"Ruffles","184.2 g","8a58e2cdbd008e3e34d06fc3b78e244d",0],["arizona-orangeade-650ml","juice","AriZona Orangeade 650 ml","أريزونا برتقال 650 مل",20.85,"AriZona","650 ml","Arizona-Orangeade_f901ba0e-d327-4ecd-91c6-c901420c1da0",0],["guinness-draught-440m","malt","Guinness Draught 440 ml","Guinness Draught 440 ml",21,"","440 ml","front_en.21.full_ic53vp",1],["samyang-red","noodles","Samyang Red","ساميانغ أحمر",13,"Samyang","","20250311_044555",0],["heineken-btl-500-ml","malt","Heineken Btl 500 ml","Heineken Btl 500 ml",16,"","500 ml","",0],["lays-max-hot-wings-160g","chips","Lay's Max Hot Wings 160 g","ليز ماكس أجنحة حارة 160 غ",7.99,"Lay's","160 g","",0],["arizona-mucho-mango-340-ml","juice","AriZona Mucho Mango 340 ml","أريزونا موتشو مانجو 340 مل",16.76,"AriZona","340 ml","72c393bc-afd1-4ca2-acdc-d953153cfc46-1000x1000-CoFCm5p0fUxzgYyTFtrje9SV70VkJ2ARIVR7st7N",0],["skittles-wild-berry-136g","candy","Skittles Wild Berry 136 g","سكيتلز توت بري 136 غ",15,"Skittles","136 g","skt09",0],["lotus-biscoff-cream-110-g","biscuits","Lotus Biscoff Cream 110 g","لوتس بيسكوف كريمة 110 غ",9.34,"Lotus Biscoff","110 g","372129-biscoff-sandwich-original-110g",0],["funyuns-flamin-hot-onion-163g","chips","Funyuns Flamin Hot Onion 163 g","فن يونز فليمن هوت بصل 163 غ",26.34,"Funyuns","163 g","front_en.4.full_sh67r1",1],["beef-xp-500ml","energy","Beef XP 500 ml","XP 500 مل",20,"XP","500 ml","",0],["oreo-stick-90-ml","icecream","Oreo Stick 90 ml","أوريو ستيك 90 مل",10,"Oreo","90 ml","8436575298672_1",0],["snickers-40g","choc","Snickers 40 g","سنكرز 40 غ",2.85,"Snickers","40 g","24d25053-78e9-490e-bb37-621c70c75cfd_1798557015",0],["sour-strips-blue-raspberry-96g","candy","Sour Strips Blue Raspberry 96 g","سور ستريبس توت أزرق 96 غ",26,"Sour Strips","96 g","860001800500_1",0],["skittles-desserts-152g","candy","Skittles Desserts 152 g","سكيتلز حلويات 152 غ",15,"Skittles","152 g","81xIfwkzv2L",0],["almarai-farm-s-select-super-beetroot-1l","juice","Almarai Farm's Select Super Beetroot 1 L","المراعي فارمز سلكت سوبر شمندر 1 لتر",19,"Almarai Farm's Select","1 L","f70bae25-74c1-4135-a791-84fa19781568",0],["arizona-strawberry-limonade-500-ml","juice","AriZona Strawberry Lemonade 500 ml","أريزونا ليموناضة الفراولة 500 مل",20.96,"AriZona","500 ml","arizona-strawberry-lemonade-500ml",0],["cola-cheery-355m","soft","Cola Cherry 355 ml","كولا كرز 355 مل",9,"","355 ml","front_fr.74.full_h21xv4",1],["fanta-orange-250m","soft","Fanta Orange 250 ml","فانتا برتقال 250 مل",2,"Fanta","250 ml","front_en.376.full_axutxl",1],["skittles-citrus-136g","candy","Skittles Citrus 136 g","سكيتلز حمضيات 136 غ",15,"Skittles","136 g","oasis-plaza/market/mkt-skittles-citrus-136g",0],["arizona-watermelon-650m","juice","AriZona Watermelon 650 ml","أريزونا بطيخ 650 مل",20.83,"AriZona","650 ml","be50dbbb-6b81-47ca-a76f-c2f8e38bc8a7_size3840_cropCenter",0],["lotus-biscoff-vanilla-110g","biscuits","Lotus Biscoff Vanilla 110 g","لوتس بيسكوف فانيلا 110 غ",9.34,"Lotus Biscoff","110 g","biscoff_sandwich_vanilla_cream_110g_87395_T1",0],["pringles-165-mix","chips","Pringles 165 (Mix)","برينجلز 165 مشكّل",18,"Pringles","","c6938644-2795-427c-80ce-1f0deb02ed90",0],["voss-lmgrass","water","VOSS Lemongrass","فوس عشبة الليمون",11.89,"VOSS","","VOSS-Bottle-2019-375ml-Flavored-Sparkling-Tangerine-Lemongrass",0],["red-bull-candies-100g","candy","Red Bull Candies 100 g","ريد بُل حلوى 100 غ",34.98,"Red Bull","100 g","",0],["dr-pepper-bestway-recycle-me-330ml","soft","Dr Pepper 330 ml","دكتور بيبر 330 مل",10.99,"Dr Pepper","330 ml","12DP6",0],["lay-s-kettle-184-2g-mix","chips","Lay's Kettle (Mix) 184.2 g","ليز كيتل مشكّل 184.2 غ",37.85,"Lay's","184.2 g","",0],["lays-chili-and-lime","chips","Lay's Chili And Lime","ليز فلفل حار وليمون",10.01,"Lay's","","8c96e666-5bc0-40bf-979a-e915553c7a22_size3840_cropCenter",0],["maxx-chili-160g","chips","Maxx Chili 160 g","ليز ماكس فلفل حار 160 غ",9.49,"Lay's","160 g","5Di6wRbwgAFFwxsegvZzCISkAeLRQ2bl1eQx2Ikk",0],["coca-cola-vanilla-330ml","soft","Coca-Cola Vanilla 330 ml","كوكاكولا فانيلا 330 مل",10.01,"Coca-Cola","330 ml","00-770238-1845541957-jYJBcnQH",0],["arizona-watermelon-500ml","juice","AriZona Watermelon 500 ml","أريزونا بطيخ 500 مل",21,"AriZona","500 ml","613008765484",0],["kinder-bueno-x2","choc","Kinder Bueno ×2","كندر بوينو ×٢",3.89,"Kinder","","571_7",0],["rip-rolls-40g-mix","candy","Rip Rolls (Mix) 40 g","ريب رولز مشكّل 40 غ",7.5,"Rip Rolls","40 g","rip_rolls_rainbow_reaction_1.4oz_1012663_a",0],["pringles-hot-spicy-mex-165g","chips","Pringles Hot & Spicy Mex 165 g","برينجلز حار مكسيكي 165 غ",12.01,"Pringles","165 g","pringles_hot_mexican_chilli_lime_flavour_160g_101564_T1",0],["biscoff-chocolate-110g-lotus","biscuits","Lotus Biscoff Chocolate 110 g","لوتس بيسكوف شوكولاتة 110 غ",9.34,"Lotus Biscoff","110 g","32987088",0],["coco-cola-original-taste-300ml","soft","Coca-Cola Original Taste 300 ml","كوكاكولا المذاق الأصلي 300 مل",16.44,"Coca-Cola","300 ml","889964-1-a-Coca-Cola-PET-300ml-33aae3",0],["kinder-happy-hippo-103g","choc","Kinder Happy Hippo 103 g","كندر هابي هيبو 103 غ",13.49,"Kinder","103 g","front_es.68.full_jgixqu",1],["kinder-bons-crispy-89g","choc","Kinder Bons Crispy 89 g","كندر بونز كريسبي 89 غ",14,"Kinder","89 g","abkc277-1_2_1",0],["noug-camel-230m","soft","Noug Camel 230 ml","نوغ كامل 230 مل",12.01,"","230 ml","",0],["twix-46","choc","Twix 46","تويكس 46",2.45,"Twix","","front_en.9.full_exyzsp",1],["fanta-peach-300ml","soft","Fanta Peach 300 ml","فانتا خوخ 300 مل",19.89,"Fanta","300 ml","front_en.55.full_slozl2",1],["fex-dubai-chcolate-200g","choc","Fex Dubai Chocolate 200 g","فيكس شوكولاتة دبي 200 غ",40.16,"","200 g","f2ad3642a4f34928258b6e950061bc28",0],["doritos-nacho-cheese-175-g","chips","Doritos Nacho Cheese 175 g","دوريتوس ناتشو جبنة 175 غ",10.93,"Doritos","175 g","front_en.108.full_hdea87",1],["chick-fil-sauce-473m","noodles","Chick Fil Sauce 473 ml","صوص تشيك فيل إيه 473 مل",46.49,"Chick-fil-A","473 ml","PROD_887421208524",0],["oreo-mini-bites-105ml","icecream","Oreo Mini Bites 105 ml","أوريو ميني بايتس 105 مل",18,"Oreo","105 ml","eyJpZCI6IjI2NTRhZjk5ZTdkNjlhNzYxMjFmN2I4ZjBlOTcwY2Y2Iiwic3RvcmFnZSI6InB1YmxpY19zdG9yZSJ9",0],["oreo-sandwich-choco","biscuits","Oreo Sandwich Choco","أوريو ساندويتش شوكو",11.01,"Oreo","","front_en.3.full_pog6nq",1],["ferrero-rocher-chocolat-original-90g","choc","Ferrero Rocher Chocolat Original 90 g","فيريرو روشيه الأصلي 90 غ",15.88,"Ferrero Rocher","90 g","8000500359488",0],["nutella-biscuits-41g","choc","Nutella Biscuits 41 g","نوتيلا بسكويت 41 غ",5,"Nutella","41 g","8000500359358_19_1024x1024_20250624",0],["skittlestropical-136g","candy","Skittles Tropical 136 g","سكيتلز استوائي 136 غ",14.49,"Skittles","136 g","81m2M8Q_BlL",0],["arizona-iced-tea-peach-500ml","juice","AriZona Iced Tea Peach 500 ml","أريزونا شاي مثلج خوخ 500 مل",21,"AriZona","500 ml","3220053_613008773595-111_01_ma37mb",0],["wedel-mix-80g","choc","E. Wedel (Mix) 80 g","إي ويدل مشكّل 80 غ",11.96,"E. Wedel","80 g","front_en.47.full_jx2f0q",1],["kinder-cereals","choc","Kinder Cereals","كندر سيريالز",2.84,"Kinder","","51b9f66b4886d932abc7f01eaec39d2f",0],["doritos-sweet-chili-pepper195g","chips","Doritos Sweet Chili Pepper 195 g","دوريتوس فلفل حلو حار 195 غ",10.88,"Doritos","195 g","93c51dd8-2290-48d1-a7ad-a9ee4b341082_size3840_cropCenter",0],["oreo-enrobed-mix","biscuits","Oreo Enrobed Mix","أوريو مغطّى بالشوكولاتة مشكّل",4,"Oreo","","a5d592e5-b9f1-4c30-954a-9b85be8a2881",0],["nerds-grape-46-7g","candy","Nerds Grape 46.7 g","نيردز عنب 46.7 غ",9.5,"Nerds","46.7 g","Nerds-Candy-Sweets-Box-Grape-Strawberry-46-7g-Imported-from-Britain_f53600dc-b961-42ec-a073-7fe867fc25b3.acfa602172cd4429f0b8d76275d82503",0],["schweppes-bottle-275ml-mix","soft","Schweppes Bottle (Mix) 275 ml","شويبس قارورة مشكّل 275 مل",14.13,"Schweppes","275 ml","l-5b343794f25744c4a010f440b71173df",0],["phd-smart-dark-choc-raspberry-64g","protein","PHD Smart Dark Choc Raspberry 64 g","بي إتش دي سمارت شوكولاتة داكنة وتوت 64 غ",13.01,"PhD","64 g","2006226649171016541911032024",0],["funuuns-onion-flavored-rings-163g","chips","Funyuns Onion Flavored Rings 163 g","فن يونز حلقات بنكهة البصل 163 غ",32.01,"Funyuns","163 g","front_en.23.full_cd4pv0",1],["hersheys-mix-102g","choc","Hershey's (Mix) 102 g","هيرشيز مشكّل 102 غ",13.97,"Hershey's","102 g","front_en.102.full_z1azd3",1],["sweetarts-original-141g","candy","Sweetarts Original 141 g","سويت تارتس أصلي 141 غ",20.98,"SweeTARTS","141 g","Sweetarts_Original-1000x1000",0],["141g-runts-candy","candy","Runts Candy 141 g","رنتس حلوى 141 غ",23.95,"Runts","141 g","184e1069-e7a3-4d1c-9b51-2c1c887b0eda_size3840_cropCenter",0],["skittles-fruits-136g","candy","Skittles Fruits 136 g","سكيتلز فواكه 136 غ",15,"Skittles","136 g","front_en.132.full_blgxln",1],["phd-smart-peanut-butter","protein","PHD Smart Peanut Butter","بي إتش دي سمارت زبدة الفول السوداني",13.01,"PhD","","1892054037171016555611032024",0],["tasali-cumin-lemon-155-g","chips","Tasali Cumin & Lemon 155 g","تسالي كمون وليمون 155 غ",8,"Tasali","155 g","6281036004345",0],["godiva-dark-chocolate-32g","choc","Godiva Dark Chocolate 32 g","جوديفا شوكولاتة داكنة 32 غ",6.66,"Godiva","32 g","fc65cd31-9213-4826-bca9-5d469f6161c3",0],["m-ms-peanut-150g","choc","M&M's Peanut 150 g","إم آند إمز فول سوداني 150 غ",15,"M&M's","150 g","ac5fdfac-0d88-4248-89b0-c6ed80fd0700",0],["power-horse-energy-250m","energy","Power Horse Energy 250 ml","باور هورس طاقة 250 مل",12.08,"Power Horse","250 ml","front_fr.17.full_ut436t",1],["hostess-twinkiees","biscuits","Hostess Twinkies","هوستس توينكيز",5,"Hostess","","67cbd808a7b821192b470e2a-hostess-twinkies-snack-cakes-golden",0],["jolly-rancher","candy","Jolly Rancher","جولي رانشر",17,"Jolly Rancher","","large_9c48ea0a-47a3-4a69-b38f-a36bc2565f51",0],["mirinda-plus-mango-peach-300ml","soft","Mirinda Plus Mango Peach 300 ml","ميرندا بلس مانجو وخوخ 300 مل",6.91,"Mirinda","300 ml","front_en.5.full_eh72lp",1],["rita-mixed-beries-275m","soft","Rita Mixed Berries 275 ml","ريتا توت مشكّل 275 مل",5.96,"Rita","275 ml","erpn015-e",0],["sour-strips-watermelon-96g","candy","Sour Strips Watermelon 96 g","سور ستريبس بطيخ 96 غ",26,"Sour Strips","96 g","860004712510_1",0],["boost-energy-mix-250ml","energy","Boost Energy (Mix) 250 ml","بوست طاقة مشكّل 250 مل",8,"Boost","250 ml","",0],["mike-and-ike-mega-mix-120g","candy","Mike And Ike Mega Mix 120 g","مايك آند آيك ميجا مكس 120 غ",14.95,"Mike and Ike","120 g","front_en.23.full_ypxiry",1],["c4-frozen-bombsicle-473ml","energy","C4 Frozen Bombsicle 473 ml","C4 فروزن بومبسكل 473 مل",20,"C4","473 ml","6008619",0],["phd-smart-chocolate-brownie-64g","protein","PHD Smart Chocolate Brownie 64 g","بي إتش دي سمارت براوني الشوكولاتة 64 غ",13,"PhD","64 g","a112f5b5-61d4-46ee-ae38-59f6862e4ac4_2054714054",0],["sour-strips-doubleberry-96g","candy","Sour Strips Doubleberry 96 g","سور ستريبس دبل بيري 96 غ",26,"Sour Strips","96 g","860001800586_1",0],["sour-strips-cotton-candy-96g","candy","Sour Strips Cotton Candy 96 g","سور ستريبس غزل البنات 96 غ",26,"Sour Strips","96 g","AF7770AE-DB9F-4427-9021-61AC9D9C0505",0],["phd-smart-cookies","protein","PHD Smart Cookies","بي إتش دي سمارت كوكيز",13.01,"PhD","","phd-ckcr-min_2",0],["snickers-peanut-caramel-93-3g","choc","Snickers Peanut Caramel 93.3 g","سنكرز فول سوداني وكراميل 93.3 غ",23.98,"Snickers","93.3 g","100610884",0],["takis-crisps-hot-chill-pepper-lime-155g","chips","Takis Crisps Hot Chill Pepper Lime 155 g","تاكيس كريسبس فلفل حار وليمون 155 غ",36.8,"Takis","155 g","f16c0634-43ed-4fa1-ab1b-6c1a879b73ea-1000x1000-gOvWuBeu3ZDiRW8WFguo56yi5C0RyW5WEtNzDGT0",0],["patiswiss-strawberry-150g","choc","Patiswiss Strawberry 150 g","باتيسويس فراولة 150 غ",42,"Patiswiss","150 g","07034923-9dcfc9-1650x1650",0],["snickers-creamy-36-5g","choc","Snickers Creamy 36.5 g","سنكرز كريمي 36.5 غ",5.7,"Snickers","36.5 g","front_en.12.full_u8r0df",1],["phd-smart-caramel-crunch-64g","protein","PHD Smart Caramel Crunch 64 g","بي إتش دي سمارت كراميل كرانش 64 غ",13,"PhD","64 g","phd-smart-bar-caramel-crunch-64-gm-1_1",0],["dr-pepper-cherry-355g","soft","Dr Pepper Cherry 355 ml","دكتور بيبر كرز 355 مل",10.01,"Dr Pepper","355 ml","c7c7e2f1-ec56-47c4-9834-e52691ec1731.42f8239cdc8742c933e1fe7593461cb2_ac09b61c-9437-4802-a8d0-f6abfec6dc3a",0],["twix-biscuits-132g","biscuits","Twix Biscuits 132 g","تويكس بسكويت 132 غ",20,"Twix","132 g","Twix-Secret-Centre-Biscuits-132g",0],["cheetos-jalapeno-226-8g","chips","Cheetos Jalapeno 226.8 g","شيتوس هالبينو 226.8 غ",26,"Cheetos","226.8 g","",0],["cheetos-minis","chips","Cheetos Minis","شيتوس ميني",26,"Cheetos","","front_en.33.full_vzizkr",1],["skittle-51gm","candy","Skittle 51 g","سكيتلز 51 غ",13,"Skittles","51 g","front_en.132.full_ql6tuj",1],["caprice-250g","biscuits","Caprice 250 g","كابريس 250 غ",23.72,"Caprice","250 g","7_1664196400",0],["ptiswiss-milk-chocolate-80g","choc","Patiswiss Milk Chocolate 80 g","باتيسويس شوكولاتة بالحليب 80 غ",20,"Patiswiss","80 g","front_fr.3.full_nuwupf",1],["ulker-chocolate-bites-21g","choc","Ulker Chocolate Bites 21 g","أولكر قطع شوكولاتة 21 غ",4,"Ülker","21 g","",0],["monster-tauurune-ginseng-250ml","energy","Monster Taurine & Ginseng 250 ml","مونستر تورين جينسنغ 250 مل",12.53,"Monster","250 ml","02073434-1000x1000h",0],["hype-energy-drink","energy","Hype Energy Drink","هايب مشروب طاقة",18.94,"Hype","","1728201778_202984_XL",0],["kinder-cards-12-8g","choc","Kinder Cards 12.8 g","كندر كاردز 12.8 غ",3.32,"Kinder","12.8 g","kinder-chocolate-cards-12-8-g",0],["red-bull-pink-edition-250ml","energy","Red Bull Pink Edition 250 ml","ريد بُل الإصدار الوردي 250 مل",20.39,"Red Bull","250 ml","Red-Bull-Wildberries-8z-SS_fce0f16b-294e-42e1-9027-d913683ab940.4de090ae540d2d80e1f1ff5d4ef21f60",0],["sweet-tarts-roll-51g","candy","Sweet Tarts Roll 51 g","سويت تارتس رول 51 غ",11.5,"SweeTARTS","51 g","00079200001643_A1C1",0],["hype-xtreme-pre-workout-wild-blackcurrant-330ml","energy","Hype Xtreme Pre-workout Wild Blackcurrant 330 ml","هايب إكستريم بري وورك أوت كشمش أسود 330 مل",18.83,"Hype","330 ml","5032085009994_3",0],["melting-forest-355-ml","energy","Melting Forest 355 ml","ميلتنج فورست 355 مل",32,"Melting Forest","355 ml","MF_VAR_ENERGY_2048",0],["caprice-53g","biscuits","Caprice 53 g","كابريس 53 غ",7.96,"Caprice","53 g","front_en.34.full_jzcrgf",1],["kinder-happy-hippo-cocoa-20-7g","choc","Kinder Happy Hippo Cocoa 20.7 g","كندر هابي هيبو كاكاو 20.7 غ",3.31,"Kinder","20.7 g","",0],["oreo-original-biscuits-92g","biscuits","Oreo Original Biscuits 92 g","أوريو البسكويت الأصلي 92 غ",4.89,"Oreo","92 g","front_en.6.full_wjjqt2",1],["samyang-120gm","noodles","Samyang 120 g","ساميانغ 120 غ",13,"Samyang","120 g","sing338-8_3_1",0],["kitkat-sticks-60-ml","icecream","KitKat Sticks 60 ml","كيت كات ستيكس 60 مل",10.01,"KitKat","60 ml","193efee5e29f70581a03e02556f427a5_large",0],["zol-ice-tea-berry-320ml","juice","Zol Ice Tea Berry 320 ml","زول آيس تي توت 320 مل",5.98,"Zol","320 ml","",0],["chupa-chups-sour-belt-cola-flavour","candy","Chupa Chups Sour Belt Cola Flavour","تشوبا تشبس حزام حامض بنكهة الكولا",2.46,"Chupa Chups","","c5fb143c-4f1d-4e3f-be82-a74664c14f98",0],["fanta-strawberry-250ml","soft","Fanta Strawberry 250 ml","فانتا فراولة 250 مل",2.15,"Fanta","250 ml","b0df1392-4b5c-4a6e-8dd0-1a82422bc579_5449000064493FantaStrawberry250MLcan",0],["flash-drink-250m","soft","Flash Drink 250 ml","فلاش مشروب 250 مل",10.01,"Flash","250 ml","",0],["lays-chips-forno-blk-pep160g","chips","Lay's Forno Black Pepper 160 g","ليز شيبس فورنو فلفل أسود 160 غ",9,"Lay's","160 g","",0],["miranda-apple-cocktail-300ml","soft","Mirinda Apple Cocktail 300 ml","ميرندا كوكتيل تفاح 300 مل",6.89,"Mirinda","300 ml","12eb2233-7500-4034-9379-b060fb5c5e5f",0],["nutella-b-ready-22g","choc","Nutella B-ready 22 g","نوتيلا بي ريدي 22 غ",2.49,"Nutella","22 g","8000500224281",0],["hype-xtreme-mix-330ml","energy","Hype Xtreme (Mix) 330 ml","هايب إكستريم مشكّل 330 مل",16.79,"Hype","330 ml","front_en.9.full_lenmiv",1],["lays-salt-180g","chips","Lay's Salt 180 g","ليز ملح 180 غ",9.91,"Lay's","180 g","lays-chipsy-ziemniaczane-solone-180-g-n1kdk2",0],["takis-waves-71g","chips","Takis Waves 71 g","تاكيس ويفز 71 غ",24,"Takis","71 g","e965af380ec8c09f575eec265f167383",0],["cheetos-crunchy-cheese-snacks-226g","chips","Cheetos Crunchy Cheese Snacks 226 g","شيتوس سناك الجبنة المقرمش 226 غ",23.94,"Cheetos","226 g","front_en.49.full_vb3gwn",1],["ketkat-ball-white-chocolate","choc","KitKat Ball White Chocolate","كيت كات بول شوكولاتة بيضاء",19,"KitKat","","kitkat_ball_nl_whitechocolate_0_1",0],["pringles-original-165gh","chips","Pringles Original 165 g","برينجلز أصلي 165 غ",12.01,"Pringles","165 g","05053990127726_H1N1",0],["milka-oreo-100g","choc","Milka Oreo 100 g","ميلكا أوريو 100 غ",13,"Milka","100 g","14745962_14745962_20240514152610",0],["milka-wafer-30g","choc","Milka Wafer 30 g","ميلكا ويفر 30 غ",3.08,"Milka","30 g","front_nl.160.full_aoobmf",1],["almarai-chocolate-protein400m","protein","Almarai Chocolate Protein 400 ml","المراعي بروتين الشوكولاتة 400 مل",9.98,"Almarai","400 ml","1be70c98-24e3-42bc-a1b0-db3dd276b44e_size1080_cropCenter",0],["cookies-sensation-oreo-milka-156g","biscuits","Cookies Sensation Oreo Milka 156 g","ميلكا كوكيز سنسيشن أوريو 156 غ",17.25,"Milka","156 g","7245935-frente",0],["kitkat-stic-90-ml","icecream","KitKat Stick 90 ml","كيت كات ستيك 90 مل",8,"KitKat","90 ml","6222020800444",0],["sprite-250m","soft","Sprite 250 ml","سبرايت 250 مل",2,"Sprite","250 ml","1623568320517_Sprite-Lemonade-14400-ml-SDL127529583-1-89807",0],["oreo-milka-37g","choc","Oreo Milka 37 g","ميلكا أوريو 37 غ",2.67,"Milka","37 g","front_es.99.full_nkskqu",1],["lindt-excellence-70-cocoa","choc","Lindt Excellence 70% Cocoa","لينت إكسلنس كاكاو 70%",24,"Lindt","","10125670514718",0],["phd-smart-plant-salted-caramel","protein","PHD Smart Plant Salted Caramel","بي إتش دي سمارت نباتي كراميل مملح",13.7,"PhD","","",0],["dubai-chocolate-200gm","choc","Dubai Chocolate 200 g","شوكولاتة دبي 200 غ",24.8,"","200 g","front_en.45.full_wsfhhf",1],["hot-sticks-hot-crispy-50g","chips","Crown Hot Sticks 50 g","كراون هوت ستيكس 50 غ",4.65,"Crown","50 g","223abe56-1f1f-48e6-acb0-5e4a1c32e286-1000x1000-sLrvOKiD0dIodN1hUemOLm8p483ckC7eobbLutpp",0],["kratingdaeng-e-d-1000m","energy","Krating Daeng Energy Drink 1000 ml","كراتينج دانج 1000 مل",13,"Krating Daeng","1000 ml","98f0b7_84b0f74b415e4ef881572699ea650cca_mv2",0],["arizona-raspberry-glass-500ml","juice","AriZona Raspberry Glass 500 ml","أريزونا توت العليق زجاج 500 مل",18,"AriZona","500 ml","front_it.3.full_znnai1",1],["basil-ssed-strawberry-290ml","juice","Basil Seed Strawberry 290 ml","بذور الريحان فراولة 290 مل",7.92,"Basil Seed","290 ml","basil-ok-fragola",0],["caprice-400g","biscuits","Caprice 400 g","كابريس 400 غ",37,"Caprice","400 g","oasis-plaza/market/mkt-caprice-400g",0],["cheetos-minis-42gm","chips","Cheetos Minis 42 g","شيتوس ميني 42 غ",20,"Cheetos","42 g","front_en.33.full_vzizkr",1],["corona-can-330ml","malt","Corona Can 330 ml","Corona Can 330 ml",10,"","330 ml","",0],["lays-mango-150g","chips","Lay's Mango 150 g","ليز مانجو 150 غ",11.01,"Lay's","150 g","bfeb942d-c39e-4041-a166-48ac1089bbed",0],["pickle-hot-spicy-261g","noodles","Pickle Hot Spicy 261 g","مخلل حار 261 غ",27.6,"","261 g","",0],["protein-water-sparkling-applied-330ml","protein","Protein Water Sparkling Applied 330 ml","أبلايد نيوتريشن مياه بروتين فوارة 330 مل",20.7,"Applied Nutrition","330 ml","front_en.3.full_nzb1t7",1],["abe-cherry-slushie-330m","energy","ABE Cherry Slushie 330 ml","أبلايد نيوتريشن ABE سلاشي الكرز 330 مل",17.98,"Applied Nutrition ABE","330 ml","078685_A",0],["arizona-watermelon-glass-500ml","juice","AriZona Watermelon Glass 500 ml","أريزونا بطيخ زجاج 500 مل",18,"AriZona","500 ml","front_en.140.full_rvnqhy",1],["chupa-chups-90g","candy","Chupa Chups 90 g","تشوبا تشبس 90 غ",9,"Chupa Chups","90 g","front_en.28.full_ypql0n",1],["kitkat-neapoltan-160g","choc","KitKat Neapolitan 160 g","كيت كات نابوليتان 160 غ",34,"KitKat","160 g","kit-kat-neopolitan-aus-160g-candy-funhouse-US",0],["lays-chili-190g","chips","Lay's Chili 190 g","ليز فلفل حار 190 غ",9.98,"Lay's","190 g","front_en.39.full_rkfxp6",1],["mega-vanilla","icecream","Mega Vanilla","ميجا فانيلا",6,"Mega","","",0],["mexican-cola-370ml","soft","Mexican Cola 370 ml","كولا مكسيكي 370 مل",15,"","370 ml","JARGlass_Cola_International",0],["reeses-oreo-peanut-butter-cup-39g","choc","Reese's Oreo Peanut Butter Cup 39 g","ريسيز أوريو كوب زبدة الفول السوداني 39 غ",13,"Reese's","39 g","reeses-peanut-butter-cups-with-oreo-39g",0],["nutella-b-ready-132g","choc","Nutella B-ready 132 g","نوتيلا بي ريدي 132 غ",14,"Nutella","132 g","R2737722_30__56178.1666350669",0],["arizona-sweet-tea-650ml","juice","AriZona Sweet Tea 650 ml","أريزونا شاي حلو 650 مل",21,"AriZona","650 ml","front_en.3.full_mm9jjg",1],["flash-soft-drink-250ml","soft","Flash Soft Drink 250 ml","فلاش مشروب غازي 250 مل",9.99,"Flash","250 ml","593733_0_F",0],["monster-mango-250ml","energy","Monster Mango 250 ml","مونستر مانجو 250 مل",12.23,"Monster","250 ml","front_es.23.full_wr88hd",1],["basil-seed-black-grape-290-ml","juice","Basil Seed Black Grape 290 ml","بذور الريحان عنب أسود 290 مل",7.97,"Basil Seed","290 ml","40117542_2-americano-basil-seed-drinks-black-grape",0],["pringles-cheesy-cheese-165gg","chips","Pringles Cheesy Cheese 165 g","برينجلز بالجبنة 165 غ",12.01,"Pringles","165 g","230346",0],["protein-water-tropical-burst-sparkling-330ml","protein","Protein Water Tropical Burst Sparkling 330 ml","أبلايد نيوتريشن مياه بروتين تروبيكال بيرست 330 مل",20.7,"Applied Nutrition","330 ml","127960",0],["almarai-milk-protein-strawberry-banana-400m","protein","Almarai Milk Protein Strawberry & Banana 400 ml","المراعي بروتين الحليب فراولة وموز 400 مل",9.96,"Almarai","400 ml","216809d8-188a-4f2d-8344-e50414216d07",0],["estrella-damn-250m","malt","Estrella Damn 250 ml","Estrella Damn 250 ml",11.99,"","250 ml","310220100103-1",0],["nandos-sauce","noodles","Nando's Sauce","صوص ناندوز",20,"Nando's","","front_en.37.full_r20rtm",1],["sour-strips-rainbow-96g","candy","Sour Strips Rainbow 96 g","سور ستريبس قوس قزح 96 غ",25.96,"Sour Strips","96 g","front_en.3.full_hired0",1],["basil-seed-rose-290-ml","juice","Basil Seed Rose 290 ml","بذور الريحان ورد 290 مل",8,"Basil Seed","290 ml","05fdbe9b-d3bf-46f2-8b8c-14a49b0ddef0_size3840_cropCenter",0],["collagen-protein-bar-mix-50g","protein","Collagen Protein Bar (Mix) 50 g","كولاجين لوح بروتين مشكّل 50 غ",15,"","50 g","front_en.6.full_i1v58p",1],["skittles-38g","candy","Skittles 38 g","سكيتلز 38 غ",4,"Skittles","38 g","ce72c2c1-cb91-46f1-b38e-0e9c587a114c_size3840_cropCenter",0],["sour-strips-pink-lemonade-96g","candy","Sour Strips Pink Lemonade 96 g","سور ستريبس ليموناضة وردية 96 غ",26,"Sour Strips","96 g","860001800562_1",0],["airheads-watermelon-15-6g","candy","Airheads Watermelon 15.6 g","إيرهيدز بطيخ 15.6 غ",2,"Airheads","15.6 g","41dca2a77707382b85968dd16cb9",0],["born-winner-protein-85g","protein","Born Winner Protein 85 g","بورن وينر بروتين 85 غ",22,"Born Winner","85 g","",0],["lindt-cocoa-90","choc","Lindt Cocoa 90%","لينت كاكاو 90%",24,"Lindt","","71_2BTP7GLIGL._SL1000_",0],["mega-choco","icecream","Mega Choco","ميجا شوكو",6,"Mega","","558418_0_F",0],["takis-waves-fuego","chips","Takis Waves Fuego","تاكيس ويفز فويغو",29,"Takis","","DWD6C",0],["coca-cola-250ml","soft","Coca-Cola 250 ml","كوكاكولا 250 مل",2,"Coca-Cola","250 ml","1200_04017926_90338243_00",0],["mr-brownie-mex-200-g","biscuits","Mr. Brownie Mex 200 g","مستر براوني مكسيكي 200 غ",15,"Mr. Brownie","200 g","6011393-zm",0],["power-horse-330ml","energy","Power Horse 330 ml","باور هورس 330 مل",13.36,"Power Horse","330 ml","19346034-5624-4a3f-a64a-219f9ad3e3fa",0],["kitkat-ball-milk-chocolate","choc","KitKat Ball Milk Chocolate","كيت كات بول شوكولاتة بالحليب",19,"KitKat","","front_en.9.full_mnk46n",1],["oreo-con","icecream","Oreo Cone","أوريو كون",7.97,"Oreo","","NESTLE_IC_OREO_CONE_110ML_1200x1200",0],["takis-popcorn-170g","chips","Takis Popcorn 170 g","تاكيس فشار 170 غ",38.1,"Takis","170 g","34161c0f-439f-4f1d-9f49-6443714d64f5-1000x1000-uLRzTYvGKK4iwl4SHklr78O3K1mEy6N21JAbwvxW",0],["bhd-smart-milk-choc-hazelnut-64-g","protein","PhD Smart Milk Choc Hazelnut 64 g","بي إتش دي سمارت شوكولاتة بالحليب والبندق 64 غ",13,"PhD","64 g","",0],["alpella-wafer-chocolate-mix","choc","Alpella Chocolate Wafer (Mix)","ألبيلا ويفر شوكولاتة مشكّل",0.99,"Alpella","","front_en.19.full_eyvk83",1],["lays-forno-authentic-cheese-160-gm","chips","Lay's Forno Authentic Cheese 160 g","ليز فورنو أصلي جبنة 160 غ",9,"Lay's","160 g","b407ee8c-4659-45ab-9fa0-1e901c1584d3_size3840_cropCenter",0],["lotus-biscoff-vanilla-150g","biscuits","Lotus Biscoff Vanilla 150 g","لوتس بيسكوف فانيلا 150 غ",13.31,"Lotus Biscoff","150 g","lotus-biscoff-vanilla-150g-2",0],["mars-secret-centre-132g","choc","Mars Secret Centre 132 g","مارس سيكرت سنتر 132 غ",15.62,"Mars","132 g","Mars-Secret-Centre-Biscuits-132g",0]];
+MARKET.forEach(function (r) {
+  CATALOG.push({ id: "mkt-" + r[0], d: "m", c: "m-" + r[1], en: r[2], ar: r[3], p: typeof r[4] === "number" && r[4] > 0 ? { single: r[4] } : null, b: r[5], sz: r[6], im: r[7], off: r[8] === 1 });
+});
+
+var BY_ID = {};
+CATALOG = CATALOG.filter(function (p) { return CONFIG.unconfirmed.indexOf(p.id) < 0; });
+CATALOG.forEach(function (p) { BY_ID[p.id] = p; });
+
+var CATS = {
+  "beef-burgers": ["برجر لحم", "Beef burgers"], "chicken-burgers": ["برجر دجاج", "Chicken burgers"],
+  "sandwiches": ["ساندويتشات وراب", "Sandwiches & wraps"], "charcoal-grills": ["مشويات على الفحم", "Charcoal grills"],
+  "fried-chicken": ["بروستد وستربس", "Broasted & strips"], "chicken-wings": ["أجنحة الدجاج", "Chicken wings"],
+  "signature-dishes": ["أطباق رئيسية", "Signature dishes"], "pasta": ["باستا", "Pasta"], "pizza": ["بيتزا", "Pizza"],
+  "side-dishes": ["أطباق جانبية", "Side dishes"], "hot-drinks": ["المشروبات الساخنة", "Hot drinks"],
+  "iced-coffee": ["القهوة المثلجة", "Iced coffee"], "mojito-iced-tea": ["موهيتو وشاي مثلج", "Mojitos & iced tea"],
+  "frappes": ["فرابيه", "Frappés"], "milkshakes": ["ميلك شيك", "Milkshakes"],
+  "smoothies-juices": ["سموذي وعصائر", "Smoothies & juices"], "protein-add-ons": ["إضافات بروتين", "Protein add-ons"],
+  "m-water": ["المياه", "Water"], "m-soft": ["المشروبات الغازية", "Soft drinks"], "m-juice": ["العصائر والشاي المثلج", "Juices & iced tea"],
+  "m-energy": ["مشروبات الطاقة", "Energy drinks"], "m-protein": ["منتجات البروتين", "Protein snacks & drinks"],
+  "m-chips": ["الشيبس والسناكات", "Chips & snacks"], "m-choc": ["الشوكولاتة", "Chocolate"], "m-biscuits": ["البسكويت والكيك", "Biscuits & cakes"],
+  "m-candy": ["الحلوى والجيلي", "Candy & gummies"], "m-icecream": ["الآيس كريم", "Ice cream"], "m-noodles": ["النودلز والصوصات", "Noodles & sauces"]
+};
+var SIZE = { single: ["", ""], M: ["وسط", "Medium"], L: ["كبير", "Large"] };
+/* 2b. Page settings (Home) */
+var PAGE = {
+  id: "home",
+  picks: ["rst-bgr-oasis", "rst-grl-mixed-grill", "rst-main-ribeye", "rst-pst-shrimp", "cafe-hot-spanish-latte", "cafe-iced-spanish-latte"],
+  suggestions: [
+    ["وش تنصحني أطلب؟", "What do you recommend?"],
+    ["أبي وجبة بميزانية 50 ريال.", "I'd like a meal for a 50 SAR budget."],
+    ["وش عندكم من القهوة الباردة؟", "What iced coffees do you have?"],
+    ["كم سعر أواسيس برجر؟", "How much is the Oasis Burger?"]
+  ]
+};
+
+var PICKS = PAGE.picks || [];
+var PAGE_RENDERERS = [], PAGE_CLICKS = [], PAGE_CHANGES = [], PAGE_CART = [], PAGE_AUTH = [];
+/* Cloudinary public IDs of every product photo, so cart thumbnails work for items added on other pages */
+var CLD_BASE = "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/oasis-plaza/";
+var PRODUCT_IMG = {"cafe-addon-whey-chocolate":"cafe/whey-chocolate","cafe-addon-whey-strawberry":"cafe/whey-strawberry","cafe-addon-whey-vanilla":"cafe/whey-vanilla","cafe-cold-hibiscus":"cafe/hibiscus-iced-tea","cafe-cold-mojito-blue-ocean":"cafe/blue-ocean-mojito","cafe-cold-mojito-passion":"cafe/passion-mojito","cafe-cold-mojito-peach":"cafe/peach-mojito","cafe-cold-mojito-strawberry":"cafe/strawberry-mojito","cafe-cold-tea-passion":"cafe/passion-tea","cafe-cold-tea-peach":"cafe/peach-tea","cafe-cold-tea-sunrise":"cafe/sunrise-tea","cafe-frappe-caramel":"cafe/caramel-frappe","cafe-frappe-chocolate":"cafe/chocolate-frappe","cafe-frappe-coffee":"cafe/frappe-coffee","cafe-hot-americano":"cafe/americano","cafe-hot-cappuccino":"cafe/cappuccino","cafe-hot-caramel-macchiato":"cafe/caramel-macchiato","cafe-hot-espresso":"cafe/espresso","cafe-hot-green-lemon-tea":"cafe/green-lemon-tea","cafe-hot-hot-mocha":"cafe/hot-mocha","cafe-hot-latte":"cafe/latte","cafe-hot-red-tea":"cafe/red-tea","cafe-hot-spanish-latte":"cafe/spanish-latte","cafe-hot-v60":"cafe/hot-v60","cafe-hot-vanilla-latte":"cafe/vanilla-latte","cafe-hot-white-chocolate-mocha":"cafe/white-chocolate-mocha","cafe-iced-americano":"cafe/iced-americano","cafe-iced-caramel-macchiato":"cafe/iced-caramel-macchiato","cafe-iced-irish-latte":"cafe/iced-irish-latte","cafe-iced-lotus-latte":"cafe/iced-lotus-latte","cafe-iced-pistachio-latte":"cafe/iced-pistachio-latte","cafe-iced-spanish-latte":"cafe/iced-spanish-latte","cafe-iced-v60":"cafe/iced-v60","cafe-iced-vanilla-latte":"cafe/iced-vanilla-latte","cafe-iced-white-mocha":"cafe/iced-white-mocha","cafe-shake-banana-peanut-butter":"cafe/banana-peanut-butter-milkshake","cafe-shake-lotus":"cafe/lotus-milkshake","cafe-shake-mango":"cafe/mango-milkshake","cafe-shake-oreo":"cafe/oreo-milkshake","cafe-shake-reeses":"cafe/reeses-milkshake","cafe-shake-vanilla":"cafe/vanilla-milkshake","cafe-smoothie-mango":"cafe/mango-smoothie","cafe-smoothie-pineapple-banana":"cafe/pineapple-banana-smoothie","cafe-smoothie-pineapple-mango":"cafe/pineapple-mango-smoothie","cafe-smoothie-strawberry":"cafe/strawberry-smoothie","cafe-smoothie-strawberry-banana":"cafe/strawberry-banana-smoothie","cafe-smoothie-strawberry-pineapple":"cafe/strawberry-pineapple-smoothie","rst-bgr-fried-chicken":"restaurant/fried-chicken-burger","rst-bgr-grilled-chicken":"restaurant/grilled-chicken-burger","rst-bgr-hawaii-beef":"restaurant/hawaii-beef-burger","rst-bgr-ny-triple-beef":"restaurant/new-york-triple-beef-burger","rst-bgr-oasis":"restaurant/oasis-burger","rst-bgr-san-francisco-beef":"restaurant/san-francisco-beef-burger","rst-bgr-tasty-beef":"restaurant/tasty-beef-burger","rst-fc-broasted-classic":"restaurant/classic-broasted-chicken","rst-fc-broasted-spicy":"restaurant/spicy-broasted-chicken","rst-fc-spicy-strips":"restaurant/spicy-chicken-strips","rst-fc-strips":"restaurant/chicken-strips","rst-grl-lamb-awsal":"restaurant/lamb-awsal","rst-grl-lamb-ribs":"restaurant/lamb-ribs","rst-grl-mixed-grill":"restaurant/mixed-grill","rst-grl-shish-tawook":"restaurant/shish-tawook-chicken","rst-main-grilled-salmon":"restaurant/grilled-salmon","rst-main-ribeye":"restaurant/ribeye-steak","rst-pst-alfredo":"restaurant/fettuccine-alfredo","rst-pst-shrimp":"restaurant/shrimp-pasta","rst-pz-bbq-chicken":"restaurant/bbq-chicken-pizza","rst-pz-beef":"restaurant/beef-pizza","rst-pz-chicken-beef":"restaurant/chicken-beef-pizza","rst-pz-chicken-ranch":"restaurant/chicken-ranch-pizza","rst-pz-classic-chicken":"restaurant/classic-chicken-pizza","rst-pz-garden-supreme":"restaurant/garden-supreme-pizza","rst-pz-hawaiian":"restaurant/hawaiian-pizza","rst-pz-honey-cheese":"restaurant/honey-cheese-pizza","rst-pz-margherita":"restaurant/margherita-pizza","rst-pz-meat-lovers":"restaurant/meat-lovers-pizza","rst-pz-pepperoni":"restaurant/pepperoni-pizza","rst-side-classic-nachos":"restaurant/classic-nachos","rst-side-french-fries":"restaurant/french-fries","rst-side-potato-wedges":"restaurant/potato-wedges","rst-snd-beef-awsal-wrap":"restaurant/beef-awsal-wrap","rst-snd-beef-tasty-kebab-wrap":"restaurant/beef-tasty-kebab-wrap","rst-snd-chicken-wrap":"restaurant/chicken-wrap","rst-snd-lamb-kebab-wrap":"restaurant/lamb-kebab-wrap","rst-snd-philly-cheese-steak":"restaurant/philly-cheese-steak","rst-snd-shrimp-sandwich":"restaurant/shrimp-sandwich","rst-wng-bbq":"restaurant/bbq-wings","rst-wng-buffalo":"restaurant/spicy-buffalo-wings","rst-wng-lemon-pepper":"restaurant/lemon-pepper-wings","rst-wng-mixed":"restaurant/mixed-chicken-wings"};
+function imgKey(p) { if (p && p.d === "m") return p.im ? "m:" + p.im : "m-none:" + p.c; return (p && PAGE.productImages && PAGE.productImages[p.id]) || (p && p.img && IMAGES[p.img] ? p.img : "") || (p ? "p:" + p.id : ""); }
+
+/* =============================================================
+   3. UTILITIES
+   ============================================================= */
+var root = document.getElementById("oz");
+if (!root) return;
+var $ = function (s, el) { return (el || root).querySelector(s); };
+var $$ = function (s, el) { return Array.prototype.slice.call((el || root).querySelectorAll(s)); };
+var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+function hasSDK() { return typeof window.GammalTech === "object" && window.GammalTech; }
+function isURL(v) { return typeof v === "string" && /^https:\/\//i.test(v); }
+function icon(id, cls) { return '<svg' + (cls ? ' class="' + cls + '"' : '') + ' aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+function bi(ar, en) { return '<span data-ar>' + esc(ar) + '</span><span data-en>' + esc(en) + '</span>'; }
+
+/* =============================================================
+   4. LANGUAGE
+   ============================================================= */
+var lang = store(KEYS.lang) === "en" ? "en" : "ar";
+function T(ar, en) { return lang === "ar" ? ar : en; }
+function applyLang(l, save) {
+  lang = l === "en" ? "en" : "ar";
+  if (save) store(KEYS.lang, lang);
+  var dir = lang === "ar" ? "rtl" : "ltr";
+  root.setAttribute("data-lang", lang); root.setAttribute("lang", lang); root.setAttribute("dir", dir);
+  document.documentElement.setAttribute("lang", lang); document.documentElement.setAttribute("dir", dir);
+  $$("[data-set-lang]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-set-lang") === lang)); });
+  $$("[data-label-" + lang + "]").forEach(function (el) {
+    var img = el.querySelector("img"); if (img) img.alt = el.getAttribute("data-label-" + lang) || "";
+    var fb = el.querySelector(".oz-fallback span"); if (fb) fb.textContent = el.getAttribute("data-label-" + lang) || "";
+  });
+  var input = $("[data-chat-input]"); if (input) input.placeholder = T("اكتب سؤالك هنا...", "Type your question...");
+  /* bilingual attributes: data-ph-ar/en (placeholder), data-al-ar/en (aria-label), data-ar-t/en-t (option text) */
+  $$("[data-ph-" + lang + "]").forEach(function (el) { el.placeholder = el.getAttribute("data-ph-" + lang); });
+  $$("[data-al-" + lang + "]").forEach(function (el) { el.setAttribute("aria-label", el.getAttribute("data-al-" + lang)); });
+  $$("[data-" + lang + "-t]").forEach(function (el) { el.textContent = el.getAttribute("data-" + lang + "-t"); });
+  renderAll();
+  saveRemotePrefs();
+}
+
+/* =============================================================
+   5. CURRENCY  (display currency ≠ payment currency)
+   ============================================================= */
+var CUR = {
+  SAR: { ar: "ر.س", en: "SAR", dec: 2 },
+  USD: { ar: "$", en: "$", dec: 2 },
+  EGP: { ar: "ج.م", en: "EGP", dec: 2 }
+};
+var currency = store(KEYS.currency);
+if (!CUR[currency]) currency = "SAR";
+
+/* Price of one unit in a currency, or null if no verified/approved figure exists. */
+function priceIn(p, size, cur) {
+  if (!p || !p.p || p.p[size] == null) return null;
+  var sar = p.p[size];
+  if (cur === "SAR") return sar;
+  if (cur === "USD" && p.u && p.u[size] != null) return p.u[size];
+  var r = CONFIG.rates[cur];
+  return (typeof r === "number" && r > 0) ? Math.round(sar * r * 100) / 100 : null;
+}
+function fmtNum(n) {
+  var whole = Math.abs(n % 1) < 0.001;
+  return n.toLocaleString(lang === "ar" ? "ar-SA-u-nu-latn" : "en-US", { minimumFractionDigits: whole ? 0 : 2, maximumFractionDigits: 2 });
+}
+function fmt(n, cur) {
+  var c = CUR[cur];
+  if (cur === "USD") return "$" + fmtNum(n);
+  return lang === "ar" ? fmtNum(n) + " " + c.ar : c.en + " " + fmtNum(n);
+}
+/* Display price: falls back to SAR (marked) when no figure exists in the chosen currency */
+function displayPrice(p, size) {
+  var v = priceIn(p, size, currency);
+  if (v != null) return { text: fmt(v, currency), fallback: false };
+  var s = priceIn(p, size, "SAR");
+  if (s == null) return { text: T("السعر غير متوفر", "Price unavailable"), fallback: true, none: true };
+  return { text: fmt(s, "SAR"), fallback: currency !== "SAR" };
+}
+function priceNoteHTML() {
+  if (currency === "SAR") return bi("الأسعار بالريال السعودي كما في قوائم الواحة.", "Prices in Saudi Riyals, as listed on the Oasis menus.");
+  if (currency === "USD") return bi("أسعار الدولار كما هي مطبوعة في قوائم الواحة. أي سعر غير مدرج بالدولار يظهر بالريال.", "USD prices as printed on the Oasis menus. Any item without a printed USD price is shown in SAR.");
+  if (RATE_INFO && CONFIG.rates.EGP) return bi("الأسعار بالجنيه المصري تقريبية بسعر صرف اليوم: 1 ر.س = " + CONFIG.rates.EGP + " ج.م (" + RATE_INFO.src + "، " + RATE_INFO.date + ").", "Egyptian pound prices are approximate at today's rate: 1 SAR = " + CONFIG.rates.EGP + " EGP (" + RATE_INFO.src + ", " + RATE_INFO.date + ").");
+  return bi("تعذر جلب سعر صرف الجنيه المصري الآن، لذلك تظهر الأسعار بالريال السعودي.", "The Egyptian pound rate couldn't be loaded right now, so prices are shown in Saudi Riyals.");
+}
+function applyCurrency(c, save) {
+  currency = CUR[c] ? c : "SAR";
+  if (save) store(KEYS.currency, currency);
+  $$("[data-currency-select]").forEach(function (s) { s.value = currency; });
+  renderAll(true);
+  saveRemotePrefs();
+}
+
+/* =============================================================
+   6. IMAGES (central config, lazy loading, fallbacks)
+   ============================================================= */
+var FALLBACK_SVG = '<svg viewBox="0 0 24 28" aria-hidden="true"><use href="#i-palm"/></svg>';
+function mountMedia(el) {
+  if (el.__mounted) return; el.__mounted = true;
+  var key = el.getAttribute("data-img") || "", url = IMAGES[key];
+  if (!url && key.indexOf("p:") === 0 && PRODUCT_IMG[key.slice(2)]) url = CLD_BASE + PRODUCT_IMG[key.slice(2)];
+  var label = el.getAttribute("data-label-" + lang) || "";
+  var fb = document.createElement("div"); fb.className = "oz-fallback";
+  var mk = key.indexOf("m:") === 0, mnone = key.indexOf("m-none:") === 0;
+  if (mk || mnone) el.classList.add("oz-media--pack");
+  fb.innerHTML = (mnone && MKT_FALLBACK_ICON[key.slice(7)] ? '<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#' + MKT_FALLBACK_ICON[key.slice(7)] + '"/></svg>' : FALLBACK_SVG) + "<span></span>"; fb.querySelector("span").textContent = label;
+  el.appendChild(fb);
+  if (mk) url = MKT_IMG_BASE + key.slice(2);
+  if (!isURL(url)) { el.classList.add("is-fallback"); return; }
+  var img = el.querySelector("img[data-static]") || new Image(); /* photos already written in the HTML are reused */
+  img.alt = label; img.decoding = "async";
+  if (!el.hasAttribute("data-eager")) img.loading = "lazy"; else img.setAttribute("fetchpriority", "high");
+  img.onload = function () { el.classList.add("is-loaded"); };
+  img.onerror = function () { el.classList.add("is-fallback"); };
+  var w = +(el.getAttribute("data-w") || 480);
+  if (mk) {
+    /* Market packshots: c_lpad pads to a white square and never upscales small photos */
+    img.width = w; img.height = w;
+    img.src = mktImg(key.slice(2), w);
+    img.srcset = mktImg(key.slice(2), Math.round(w / 2)) + " " + Math.round(w / 2) + "w, " + mktImg(key.slice(2), w) + " " + w + "w";
+    img.sizes = el.getAttribute("data-sizes") || "(max-width: 640px) 45vw, 220px";
+  } else if (/res\.cloudinary\.com\/[^/]+\/image\/upload\/f_auto,q_auto\//.test(url)) {
+    /* Cloudinary: c_limit never upscales; small photos stay at their own size */
+    img.src = cld(url, w);
+    img.srcset = cld(url, Math.round(w / 2)) + " " + Math.round(w / 2) + "w, " + cld(url, w) + " " + w + "w";
+    img.sizes = el.getAttribute("data-sizes") || "(max-width: 640px) 50vw, 25vw";
+  } else img.src = url;
+  el.insertBefore(img, fb);
+}
+var MKT_IMG_BASE = "https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto/";
+function mktImg(pid, w) { return "https://res.cloudinary.com/utjiont5/image/upload/c_lpad,b_white,w_" + w + ",h_" + w + ",f_auto,q_auto/" + pid; }
+/* Neutral aisle icon shown when a market product has no photo yet */
+var MKT_FALLBACK_ICON = { "m-water": "i-m-water", "m-soft": "i-m-can", "m-juice": "i-m-juice", "m-energy": "i-m-bolt", "m-protein": "i-m-protein", "m-chips": "i-m-chips", "m-choc": "i-m-choc", "m-biscuits": "i-m-cookie", "m-candy": "i-m-candy", "m-icecream": "i-m-ice", "m-noodles": "i-m-bowl" };
+function cld(url, w) { return url.replace("/upload/f_auto,q_auto/", "/upload/f_auto,q_auto,c_limit,w_" + w + "/"); }
+function mediaHTML(key, ar, en, extraCls, w) {
+  return '<div class="oz-media ' + (extraCls || "") + '"' + (w ? ' data-w="' + w + '" data-sizes="' + w + 'px"' : '') + ' data-img="' + esc(key) + '" data-label-ar="' + esc(ar) + '" data-label-en="' + esc(en) + '"></div>';
+}
+function mountAllMedia(scope) { $$("[data-img]", scope).forEach(mountMedia); }
+
+/* =============================================================
+   7. CART  (localStorage: oasis_cart_v1, shared by all pages)
+   { v:1, items:[{ id, size, addons:[], qty }], updatedAt }
+   Prices are never stored; they are read from CATALOG.
+   ============================================================= */
+function readCart() {
+  try {
+    var c = JSON.parse(store(KEYS.cart) || "null");
+    if (!c || !Array.isArray(c.items)) return { v: 1, items: [], updatedAt: 0 };
+    c.items = c.items.filter(function (i) { var p = BY_ID[i.id]; return p && p.p && p.p[i.size] != null && i.qty > 0; })
+      .map(function (i) { var o = { id: i.id, size: i.size, addons: Array.isArray(i.addons) ? i.addons : [], qty: Math.min(99, Math.floor(i.qty)) }; var n = cleanNote(i.note); if (n) o.note = n; return o; });
+    return c;
+  } catch (e) { return { v: 1, items: [], updatedAt: 0 }; }
+}
+var cart = readCart();
+function cleanNote(s) { return typeof s === "string" ? s.replace(/[\u0000-\u001f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 120) : ""; }
+function lineKey(i) { return i.id + "|" + i.size + "|" + (i.addons || []).join(",") + "|" + (i.note || ""); }
+function writeCart() { cart.updatedAt = Date.now(); store(KEYS.cart, JSON.stringify(cart)); renderCart(); PAGE_CART.forEach(function (fn) { fn(); }); scheduleRemoteCartSave(); }
+function cartCount() { return cart.items.reduce(function (n, i) { return n + i.qty; }, 0); }
+function addToCart(id, size, qty, note) {
+  var p = BY_ID[id]; if (!p || !p.p || p.p[size] == null) return false;
+  var item = { id: id, size: size, addons: [], qty: qty || 1 }, k;
+  note = cleanNote(note); if (note) item.note = note;
+  k = lineKey(item);
+  var found = cart.items.filter(function (i) { return lineKey(i) === k; })[0];
+  if (found) found.qty = Math.min(99, found.qty + item.qty); else cart.items.push(item);
+  writeCart(); bumpBadge(); return true;
+}
+function setQty(k, q) {
+  cart.items = cart.items.map(function (i) { if (lineKey(i) === k) i.qty = Math.max(0, Math.min(99, q)); return i; }).filter(function (i) { return i.qty > 0; });
+  writeCart();
+}
+/* Totals in a currency; null if any line has no verified/approved figure in it */
+function totalIn(cur) {
+  var t = 0;
+  for (var n = 0; n < cart.items.length; n++) {
+    var i = cart.items[n], v = priceIn(BY_ID[i.id], i.size, cur);
+    if (v == null) return null; t += v * i.qty;
+  }
+  return Math.round(t * 100) / 100;
+}
+function displayTotal() {
+  var t = totalIn(currency);
+  if (t != null) return { text: fmt(t, currency), cur: currency };
+  return { text: fmt(totalIn("SAR") || 0, "SAR"), cur: "SAR", fallback: true };
+}
+function bumpBadge() {
+  var b = $("[data-cart-count]"); if (!b) return;
+  b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
+}
+window.addEventListener("storage", function (e) { if (e.key === KEYS.cart) { cart = readCart(); renderCart(); PAGE_CART.forEach(function (fn) { fn(); }); } });
+
+/* =============================================================
+   8. RENDERING
+   ============================================================= */
+function sizeLabel(s) { return s === "single" ? "" : T(SIZE[s][0], SIZE[s][1]); }
+function firstSize(p) { return p && p.p ? Object.keys(p.p)[0] : "single"; }
+var pickSize = {};
+
+function renderPicks(swap) {
+  var wrap = $("[data-picks]"); if (!wrap) return;
+  if (!wrap.children.length) {
+    wrap.innerHTML = PICKS.map(function (id, n) {
+      var p = BY_ID[id], tag = p.d === "r" ? bi("مطعم الواحة", "Oasis Restaurant") : bi("كافيه الواحة", "Oasis Café");
+      return '<article class="oz-pcard oz-rv" style="--i:' + n + '" data-pid="' + id + '">' +
+        '<div class="oz-media" data-img="' + esc(imgKey(p)) + '" data-label-ar="' + esc(p.ar) + '" data-label-en="' + esc(p.en) + '"><span class="oz-pcard__tag">' + tag + '</span></div>' +
+        '<div class="oz-pcard__body">' +
+          '<h3>' + bi(p.ar, p.en) + '</h3>' +
+          '<p class="oz-pcard__alt">' + bi(p.en, p.ar) + '</p>' +
+          '<p class="oz-pcard__desc">' + bi(p.da, p.de) + '</p>' +
+          '<div class="oz-sizes" data-sizes></div>' +
+          '<div class="oz-pcard__foot"><span class="oz-price" data-price></span>' +
+          '<div class="oz-pcard__acts"><button type="button" class="oz-more" data-details="' + id + '">' + bi("التفاصيل", "Details") + '</button>' +
+          (PAGE.addLabel ? '<button type="button" class="oz-btn oz-btn--sm oz-addtxt" data-add="' + id + '">' + icon("i-plus") + bi(PAGE.addLabel[0], PAGE.addLabel[1]) + '</button>' : '<button type="button" class="oz-add" data-add="' + id + '">' + icon("i-plus") + '<span class="oz-sr">' + bi("أضف إلى السلة", "Add to cart") + '</span></button>') + '</div></div>' +
+        '</div></article>';
+    }).join("");
+    mountAllMedia(wrap); observeReveals(wrap);
+  }
+  PICKS.forEach(function (id) {
+    var p = BY_ID[id], card = wrap.querySelector('[data-pid="' + id + '"]'); if (!card) return;
+    var size = pickSize[id] || firstSize(p); pickSize[id] = size;
+    var sizes = Object.keys(p.p);
+    card.querySelector("[data-sizes]").innerHTML = sizes.length > 1 ? sizes.map(function (s) {
+      return '<button type="button" data-size="' + s + '" aria-pressed="' + (s === size) + '">' + esc(sizeLabel(s)) + '</button>';
+    }).join("") : "";
+    var dp = displayPrice(p, size), el = card.querySelector("[data-price]");
+    el.innerHTML = esc(dp.text) + (dp.fallback ? '<small title="' + esc(T("لا يوجد سعر معتمد بهذه العملة", "No approved price in this currency")) + '">*</small>' : "");
+    if (swap) { el.classList.remove("is-swap"); void el.offsetWidth; el.classList.add("is-swap"); }
+  });
+  var note = $("[data-price-note]"); if (note) note.innerHTML = priceNoteHTML();
+}
+
+function fromPrice(ids) {
+  var best = null;
+  ids.forEach(function (id) { var p = BY_ID[id]; if (!p.p) return; Object.keys(p.p).forEach(function (s) { var v = p.p[s]; if (best == null || v < best.v) best = { v: v, p: p, s: s }; }); });
+  return best ? displayPrice(best.p, best.s).text : "";
+}
+function idsIn(cats) { return CATALOG.filter(function (p) { return cats.indexOf(p.c) > -1 && p.p; }).map(function (p) { return p.id; }); }
+
+function renderRestCats() {
+  var el = $("[data-rest-cats]"); if (!el) return;
+  var list = [["beef-burgers", "chicken-burgers"], ["pizza"], ["charcoal-grills"], ["chicken-wings"], ["fried-chicken"], ["signature-dishes"], ["pasta"], ["sandwiches"]];
+  el.innerHTML = list.map(function (cs, n) {
+    var ids = idsIn(cs), name = cs[0] === "beef-burgers" ? ["برجر", "Burgers"] : CATS[cs[0]];
+    return '<a class="oz-cat oz-rv" style="--i:' + n + '" href="' + ROUTES.restaurant + '"><b>' + bi(name[0], name[1]) + '</b><span>' +
+      bi(ids.length + " أصناف · تبدأ من ", ids.length + " items · from ") + '<em>' + esc(fromPrice(ids)) + '</em></span></a>';
+  }).join("");
+  observeReveals(el);
+}
+
+function renderCafeList() {
+  var el = $("[data-cafe-list]"); if (!el) return;
+  var rows = [
+    ["hot-drinks", "spanishLatte", "قهوة مختصة، لاتيه، وشاي", "Specialty coffee, lattes and tea"],
+    ["iced-coffee", "pistachio", "سبانيش، لوتس، بستاشيو، وV60 مثلج", "Spanish, Lotus, pistachio and iced V60"],
+    ["mojito-iced-tea", "mojito", "موهيتو غازي وشاي مثلج بالفواكه", "Sparkling mojitos and fruit iced teas"],
+    ["frappes", "frappe", "فرابيه وميلك شيك", "Frappés and milkshakes", ["frappes", "milkshakes"]],
+    ["smoothies-juices", "smoothie", "فواكه طازجة مخفوقة بالثلج", "Fresh fruit blended with ice"]
+  ];
+  el.innerHTML = rows.map(function (r, n) {
+    var cats = r[4] || [r[0]], ids = idsIn(cats), nm = r[4] ? ["فرابيه وميلك شيك", "Frappés & milkshakes"] : CATS[r[0]];
+    return '<a class="oz-drink oz-rv" style="--i:' + n + '" href="' + ROUTES.cafe + '">' + mediaHTML(r[1], nm[0], nm[1]) +
+      '<div><b>' + bi(nm[0], nm[1]) + '</b><span>' + bi(r[2], r[3]) + '</span></div>' +
+      '<span class="oz-from">' + bi("تبدأ من", "From") + '<em>' + esc(fromPrice(ids)) + '</em></span></a>';
+  }).join("");
+  mountAllMedia(el); observeReveals(el);
+}
+
+var GALLERY = PAGE.gallery || [
+  ["gallery1", "g-big", "واجهة أواسيس بلازا", "The Oasis Plaza façade"],
+  ["gallery2", "g-tall", "صالة مطعم الواحة", "Oasis Restaurant dining hall"],
+  ["gallery3", "", "جلسات كافيه الواحة", "Oasis Café lounge"],
+  ["gallery4", "g-wide", "الجلسات الخارجية بين الخضرة", "Outdoor seating among the greenery"],
+  ["gallery5", "", "ركن القهوة في كافيه الواحة", "The Oasis Café counter"],
+  ["gallery6", "", "أجواء مطعم الواحة", "Oasis Restaurant ambience"],
+  ["gallery7", "g-wide", "ماركت الواحة", "Oasis Market"],
+  ["gallery8", "g-wide", "البازار: مقتنيات بلمسة محلية", "The bazaar: local finds"]
+];
+function renderGallery() {
+  var el = $("[data-gallery]"); if (!el || el.children.length) return;
+  el.innerHTML = GALLERY.map(function (g, n) {
+    return '<button type="button" class="oz-gal__item oz-rv oz-rv--zoom ' + g[1] + '" style="--i:' + (n % 4) + '" data-lb-open="' + n + '">' +
+      mediaHTML(g[0], g[2], g[3]) + '<span class="oz-gal__zoom">' + icon("i-zoom") + '</span><span class="oz-gal__cap">' + bi(g[2], g[3]) + '</span>' +
+      '<span class="oz-sr">' + bi("تكبير الصورة", "Enlarge photo") + '</span></button>';
+  }).join("");
+  mountAllMedia(el); observeReveals(el);
+}
+
+var SUGGESTIONS = PAGE.suggestions || [];
+function renderSuggestions() {
+  var html = SUGGESTIONS.map(function (s) { return '<button type="button" class="oz-chip" data-ask="' + esc(T(s[0], s[1])) + '">' + esc(T(s[0], s[1])) + '</button>'; }).join("");
+  var a = $("[data-ai-chips]"); if (a) a.innerHTML = html;
+  var b = $("[data-chat-sugs]"); if (b) b.innerHTML = html;
+}
+
+function renderPayMethods() {
+  var el = $("[data-pay-methods]"); if (!el) return;
+  var on = CONFIG.payments.enabled;
+  el.innerHTML = '<span>' + icon("i-cash") + bi("الدفع نقدًا", "Cash") + '</span>' +
+    '<span class="' + (on ? "" : "off") + '">' + icon("i-card") + bi("البطاقة البنكية", "Bank card") + (on ? "" : bi(" (غير مفعّل)", " (not active)")) + '</span>' +
+    '<span class="' + (on ? "" : "off") + '">' + icon("i-wallet") + bi("محفظة جمال تك", "Gammal Tech Wallet") + (on ? "" : bi(" (غير مفعّل)", " (not active)")) + '</span>';
+}
+
+function renderFooterInfo() {
+  var c = CONFIG.contact, ul = $("[data-contact]"), out = "";
+  if (c.phone) out += '<li><a href="tel:' + esc(c.phone.replace(/\s/g, "")) + '" dir="ltr">' + esc(c.phone) + '</a></li>';
+  if (c.whatsapp) out += '<li><a href="https://wa.me/' + esc(c.whatsapp.replace(/\D/g, "")) + '" rel="noopener" target="_blank">WhatsApp</a></li>';
+  if (c.email) out += '<li><a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a></li>';
+  if (c.hours_ar || c.hours_en) out += '<li>' + bi(c.hours_ar || c.hours_en, c.hours_en || c.hours_ar) + '</li>';
+  if (c.mapUrl) out += '<li><a href="' + esc(c.mapUrl) + '" rel="noopener" target="_blank">' + bi("الموقع على الخريطة", "View on map") + '</a></li>';
+  if (ul) ul.innerHTML = out;
+  var lg = $("[data-legal]"), l = CONFIG.legal, parts = [];
+  if (l.privacyUrl) parts.push('<a href="' + esc(l.privacyUrl) + '">' + bi("سياسة الخصوصية", "Privacy policy") + '</a>');
+  if (l.termsUrl) parts.push('<a href="' + esc(l.termsUrl) + '">' + bi("الشروط والأحكام", "Terms & conditions") + '</a>');
+  if (lg) lg.innerHTML = parts.join(" · ");
+  var y = $("[data-year]"); if (y) y.textContent = new Date().getFullYear();
+}
+
+function renderCart() {
+  var count = cartCount(), badge = $("[data-cart-count]");
+  if (badge) { badge.textContent = count > 99 ? "99+" : String(count); badge.classList.toggle("has-items", count > 0); }
+  var lbl = $("[data-cart-label]"); if (lbl) lbl.textContent = T("سلة المشتريات، " + count + " عنصر", "Shopping cart, " + count + " items");
+  var body = $("[data-cart-body]"), foot = $("[data-cart-foot]"); if (!body) return;
+  if (!cart.items.length) {
+    body.innerHTML = '<div class="oz-empty">' + icon("i-cart") + '<b>' + bi("سلتك فاضية", "Your cart is empty") + '</b>' +
+      bi("أضف أطباقك ومشروباتك ومشترياتك من المطعم والكافيه والسوبر ماركت.", "Add dishes, drinks and groceries from the restaurant, café and market.") +
+      '<div style="display:flex;gap:8px;justify-content:center;margin-top:18px;flex-wrap:wrap"><a class="oz-btn oz-btn--sm" href="' + ROUTES.restaurant + '">' + bi("المطعم", "Restaurant") + '</a><a class="oz-btn oz-btn--sm oz-btn--ghost" href="' + ROUTES.cafe + '">' + bi("الكافيه", "Café") + '</a><a class="oz-btn oz-btn--sm oz-btn--ghost" href="' + ROUTES.market + '">' + bi("السوبر ماركت", "Market") + '</a></div></div>';
+    if (foot) foot.hidden = true; return;
+  }
+  if (foot) foot.hidden = false;
+  var SECT = { r: ["المطعم", "Restaurant"], c: ["الكافيه", "Café"], m: ["السوبر ماركت", "Market"] }, order = ["r", "c", "m"];
+  var secs = order.filter(function (d) { return cart.items.some(function (i) { return BY_ID[i.id].d === d; }); });
+  var sorted = [];
+  order.forEach(function (d) { cart.items.forEach(function (i) { if (BY_ID[i.id].d === d) sorted.push(i); }); });
+  var lastSec = "";
+  body.innerHTML = sorted.map(function (i) {
+    var p = BY_ID[i.id], k = lineKey(i), head = "", unit = displayPrice(p, i.size), v = priceIn(p, i.size, currency);
+    if (secs.length > 1 && p.d !== lastSec) { lastSec = p.d; head = '<h3 class="oz-line__sec">' + bi(SECT[p.d][0], SECT[p.d][1]) + '</h3>'; }
+    var lineTotal = v != null ? fmt(v * i.qty, currency) : fmt(priceIn(p, i.size, "SAR") * i.qty, "SAR");
+    return head + '<div class="oz-line">' + mediaHTML(imgKey(p), p.ar, p.en, "", 120) +
+      '<div><b>' + esc(T(p.ar, p.en)) + '</b><small>' + esc(sizeLabel(i.size) ? sizeLabel(i.size) + " · " : "") + esc(unit.text) + '</small>' +
+      (i.note ? '<small class="oz-line__note">' + bi("ملاحظة: ", "Note: ") + esc(i.note) + '</small>' : '') +
+      '<div><span class="oz-qty"><button type="button" data-dec="' + esc(k) + '" aria-label="' + esc(T("إنقاص الكمية", "Decrease quantity")) + '">−</button><output aria-live="polite">' + i.qty + '</output><button type="button" data-inc="' + esc(k) + '" aria-label="' + esc(T("زيادة الكمية", "Increase quantity")) + '">+</button></span></div>' +
+      '<button type="button" class="oz-rm" data-rm="' + esc(k) + '">' + bi("إزالة", "Remove") + '</button></div>' +
+      '<div class="oz-line__price">' + esc(lineTotal) + '</div></div>';
+  }).join("") +
+    '<button type="button" class="oz-rm oz-clearcart" data-clear-cart>' + bi("إفراغ السلة", "Clear cart") + '</button>';
+  mountAllMedia(body);
+  var t = displayTotal();
+  $("[data-cart-total]").textContent = t.text;
+  $("[data-cart-fine]").innerHTML = (t.fallback ? bi("بعض الأصناف ليس لها سعر معتمد بالعملة المختارة، لذلك الإجمالي بالريال السعودي. ", "Some items have no approved price in the selected currency, so the total is shown in SAR. ") : "") +
+    bi("هذه عملة عرض فقط؛ طريقة الدفع وعملته تختارها عند مراجعة الطلب.", "This is a display currency only; you choose the payment method and its currency when reviewing the order.");
+}
+
+function renderAll(swap) {
+  renderPicks(swap); renderRestCats(); renderCafeList(); renderGallery(); renderSuggestions();
+  renderPayMethods(); renderFooterInfo(); renderCart(); renderAuth();
+  if ($("#oz-ck").classList.contains("is-open")) renderCheckout();
+  if (currentPD && $("#oz-pd").classList.contains("is-open")) renderPD();
+  PAGE_RENDERERS.forEach(function (fn) { fn(swap); });
+}
+
+/* =============================================================
+   9. ADD-TO-CART FEEDBACK + TOASTS
+   ============================================================= */
+function toast(html) {
+  var wrap = $("[data-toasts]"); if (!wrap) return;
+  var t = document.createElement("div"); t.className = "oz-toast"; t.innerHTML = icon("i-check") + "<span>" + html + "</span>";
+  wrap.appendChild(t);
+  setTimeout(function () { t.classList.add("out"); setTimeout(function () { t.remove(); }, 400); }, 2600);
+}
+function flyToCart(from) {
+  var target = $("[data-open-cart]"); if (!from || !target || reduceMotion || !from.getBoundingClientRect) return;
+  var a = from.getBoundingClientRect(), b = target.getBoundingClientRect();
+  if (!b.width) return;
+  var dot = document.createElement("div"); dot.className = "oz-flyer"; root.appendChild(dot);
+  var x0 = a.left + a.width / 2 - 9, y0 = a.top + a.height / 2 - 9, x1 = b.left + b.width / 2 - 9, y1 = b.top + b.height / 2 - 9;
+  dot.style.left = x0 + "px"; dot.style.top = y0 + "px";
+  if (!dot.animate) { dot.remove(); return; }
+  dot.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: "translate(" + (x1 - x0) / 2 + "px," + (Math.min(y0, y1) - y0 - 80) + "px) scale(1.2)", opacity: 1, offset: .5 }, { transform: "translate(" + (x1 - x0) + "px," + (y1 - y0) + "px) scale(.4)", opacity: .6 }],
+    { duration: 750, easing: "cubic-bezier(.5,0,.3,1)" }).onfinish = function () { dot.remove(); };
+}
+function doAdd(id, size, btn, qty, note) {
+  qty = qty || 1;
+  if (!addToCart(id, size, qty, note)) return;
+  var p = BY_ID[id];
+  flyToCart(btn);
+  if (btn && btn.classList.contains("oz-add")) { btn.classList.add("is-done"); btn.innerHTML = icon("i-check") + '<span class="oz-sr">' + bi("تمت الإضافة", "Added") + '</span>'; setTimeout(function () { btn.classList.remove("is-done"); btn.innerHTML = icon("i-plus") + '<span class="oz-sr">' + bi("أضف إلى السلة", "Add to cart") + '</span>'; }, 1400); }
+  if (btn && btn.classList.contains("oz-addtxt")) { btn.classList.add("is-done"); setTimeout(function () { btn.classList.remove("is-done"); }, 1400); }
+  toast(esc(T("تمت إضافة " + (qty > 1 ? qty + " × " : "") + p.ar + (sizeLabel(size) ? " (" + sizeLabel(size) + ")" : "") + " إلى السلة", (qty > 1 ? qty + " × " : "") + p.en + (sizeLabel(size) ? " (" + sizeLabel(size) + ")" : "") + " added to your cart")));
+}
+
+/* =============================================================
+   10. OVERLAYS: drawer, modals, mobile menu, lightbox (focus-safe)
+   ============================================================= */
+var lastFocus = null, openLayer = null;
+var FOCUSABLE = 'a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])';
+function lockScroll(on) { document.documentElement.style.overflow = on ? "hidden" : ""; }
+function openLayerEl(el, opts) {
+  closeLayer(true);
+  lastFocus = document.activeElement; openLayer = el;
+  el.classList.add("is-open"); el.setAttribute("aria-hidden", "false");
+  if (opts && opts.scrim) $("[data-scrim]").classList.add("is-open");
+  lockScroll(true);
+  setTimeout(function () { var f = el.querySelector(FOCUSABLE); if (f) f.focus({ preventScroll: true }); }, 60);
+}
+function closeLayer(silent) {
+  if (!openLayer) return;
+  var el = openLayer; openLayer = null;
+  el.classList.remove("is-open"); el.setAttribute("aria-hidden", "true");
+  $("[data-scrim]").classList.remove("is-open");
+  if (el.id === "oz-mm") $("[data-burger]").setAttribute("aria-expanded", "false");
+  lockScroll(false);
+  if (!silent && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+document.addEventListener("keydown", function (e) {
+  if (!openLayer) return;
+  if (e.key === "Escape") { closeLayer(); return; }
+  if (openLayer.id === "oz-lb" && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+    var forward = (e.key === "ArrowLeft") === (lang === "ar"); lbGo(forward ? 1 : -1); return;
+  }
+  if (e.key === "Tab") {
+    var f = $$(FOCUSABLE, openLayer).filter(function (x) { return x.offsetParent !== null; });
+    if (!f.length) return;
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  }
+});
+
+/* Product details */
+var currentPD = null;
+function recommendFor(ids) { return (typeof PAGE.recommend === "function") ? PAGE.recommend(ids) : []; }
+function recCardsHTML(list) {
+  return list.map(function (r) {
+    var p = BY_ID[r], s = p.p ? Object.keys(p.p).reduce(function (a, b) { return p.p[a] <= p.p[b] ? a : b; }) : "single", dp = p.p ? displayPrice(p, s) : null, from = p.p && Object.keys(p.p).length > 1;
+    return '<div class="oz-rec">' + mediaHTML(imgKey(p), p.ar, p.en) + '<div class="oz-rec__b"><b>' + bi(p.ar, p.en) + '</b><span>' +
+      (dp && !dp.none ? (from ? bi("تبدأ من ", "From ") : "") + esc(dp.text) : bi("السعر غير متوفر حاليًا", "Price not available yet")) + '</span></div>' +
+      (p.p ? '<button type="button" class="oz-add oz-add--sm" data-add="' + p.id + '">' + icon("i-plus") + '<span class="oz-sr">' + bi("أضف لطلبك", "Add to order") + '</span></button>'
+           : '<a class="oz-rec__link" href="' + (p.d === "c" ? ROUTES.cafe : p.d === "m" ? ROUTES.market : ROUTES.restaurant) + '">' + bi("اسأل في الفرع", "Ask in store") + '</a>') + '</div>';
+  }).join("");
+}
+function renderPD() {
+  var p = BY_ID[currentPD.id], size = currentPD.size, qty = currentPD.qty, box = $("[data-pd-content]");
+  var sizes = p.p ? Object.keys(p.p) : [], dp = p.p ? displayPrice(p, size) : null;
+  var unit = p.p ? priceIn(p, size, currency) : null, cur = currency;
+  if (p.p && unit == null) { unit = priceIn(p, size, "SAR"); cur = "SAR"; }
+  var total = unit != null ? fmt(Math.round(unit * qty * 100) / 100, cur) : "";
+  var recs = recommendFor([p.id]).slice(0, 3);
+  box.innerHTML = '<div class="oz-pd">' + mediaHTML(imgKey(p), p.ar, p.en, "", p.d === "m" ? 800 : 0) +
+    '<div class="oz-pd__b"><span class="oz-eyebrow">' + (p.d === "r" ? bi("مطعم الواحة", "Oasis Restaurant") : p.d === "m" ? bi("سوبر ماركت أواسيس", "Oasis Market") : bi("كافيه الواحة", "Oasis Café")) + (CATS[p.c] ? ' · ' + bi(CATS[p.c][0], CATS[p.c][1]) : '') + '</span>' +
+    '<h3 id="oz-pd-title">' + esc(T(p.ar, p.en)) + '</h3><p class="oz-pcard__alt">' + esc(T(p.en, p.ar)) + '</p>' +
+    (p.d === "m" ? '<div class="oz-pd__facts">' + (p.b ? '<span><small>' + bi("العلامة التجارية", "Brand") + '</small><b>' + esc(p.b) + '</b></span>' : '') + (p.sz ? '<span><small>' + bi("حجم العبوة", "Package size") + '</small><b dir="ltr">' + esc(p.sz) + '</b></span>' : '') + '<span><small>' + bi("الوحدة", "Unit") + '</small><b>' + bi("حبة", "Piece") + '</b></span></div>' +
+      '<p class="oz-fine">' + bi("الصورة للتوضيح وقد يختلف شكل العبوة أو النكهة المتوفرة. ما عندنا بيانات مكونات أو قيم غذائية لهذا المنتج؛ اقرأ الملصق على العبوة أو اسأل فريق السوبر ماركت.", "Photo for illustration; packaging or available flavour may differ. We have no ingredient or nutrition data for this product; please read the pack label or ask the market team.") + '</p>' :
+    p.da ? '<p>' + esc(T(p.da, p.de)) + '</p>' : '<p>' + bi("لا يوجد وصف مفصّل لهذا الصنف في قائمة الواحة. تقدر تسأل فريق الفرع عن مكوناته.", "The Oasis menu has no detailed description for this item. Please ask our staff about its ingredients.") + '</p>') +
+    (p.d === "m" ? '' : '<p class="oz-fine">' + bi("المكونات كما هي مذكورة في قائمة الواحة. إذا عندك حساسية من أي مكون، فضلًا اسأل فريق الفرع قبل الطلب.", "Ingredients as listed on the Oasis menu. If you have a food allergy, please check with our staff before ordering.") + '</p>') +
+    (sizes.length > 1 ? '<div><b style="font-size:14px">' + bi("الحجم", "Size") + '</b><div class="oz-sizes" data-pd-sizes>' + sizes.map(function (s) {
+      return '<button type="button" data-pd-size="' + s + '" aria-pressed="' + (s === size) + '">' + esc(sizeLabel(s)) + ' · ' + esc(displayPrice(p, s).text) + '</button>';
+    }).join("") + '</div></div>' : '') +
+    (p.p ? '<div class="oz-pd__qty"><b style="font-size:14px">' + bi("الكمية", "Quantity") + '</b><span class="oz-qty"><button type="button" data-pd-qty="-1" aria-label="' + esc(T("إنقاص الكمية", "Decrease quantity")) + '">−</button><output aria-live="polite">' + qty + '</output><button type="button" data-pd-qty="1" aria-label="' + esc(T("زيادة الكمية", "Increase quantity")) + '">+</button></span></div>' : '') +
+    (p.p && PAGE.notes ? '<div class="oz-field oz-pd__note"><label for="oz-pd-note">' + bi("ملاحظات على الطلب (اختياري)", "Order notes (optional)") + '</label><textarea id="oz-pd-note" rows="2" maxlength="120" data-pd-note placeholder="' + esc(T("مثلًا: سكر خفيف", "e.g. less sugar")) + '">' + esc(currentPD.note || "") + '</textarea><small class="oz-fine">' + bi("الملاحظة طلب للفرع، وما تغيّر السعر.", "Notes are a request to the branch and do not change the price.") + '</small></div>' : '') +
+    '<div class="oz-pd__row">' + (p.p ? '<span class="oz-price is-swap" aria-live="polite"><small style="color:var(--muted);margin:0 0 0 6px">' + bi("الإجمالي", "Total") + '</small> ' + esc(total) + (cur !== currency ? '<small>*</small>' : '') + '</span>' +
+    '<button type="button" class="oz-btn" data-pd-add>' + icon("i-plus") + bi((PAGE.addLabel ? PAGE.addLabel[0] : "أضف إلى السلة") + (PAGE.ctaTotal ? " — " + total : ""), (PAGE.addLabel ? PAGE.addLabel[1] : "Add to cart") + (PAGE.ctaTotal ? " — " + total : "")) + '</button>'
+    : '<span class="oz-alert" style="margin:0">' + bi("السعر غير متوفر حاليًا، لذلك لا يمكن طلب هذا الصنف أونلاين بعد.", "No price is listed yet, so this item cannot be ordered online for now.") + '</span>') + '</div>' +
+    '<p class="oz-fine">' + priceNoteHTML() + '</p>' +
+    (recs.length ? '<div class="oz-pd__recs"><b>' + (p.d === "m" ? bi("منتجات قد تعجبك", "You may also like") : bi("كمل طلبك بشيء لذيذ", "Complete your order")) + '</b>' + recCardsHTML(recs) + '</div>' : '') +
+    '</div></div>';
+  mountAllMedia(box);
+}
+var PD_OPEN = [];
+function openPD(id) { var p = BY_ID[id]; if (!p) return; currentPD = { id: id, size: pickSize[id] || firstSize(p), qty: 1, note: "" }; renderPD(); openLayerEl($("#oz-pd")); PD_OPEN.forEach(function (fn) { try { fn(id); } catch (e) {} }); }
+
+/* Lightbox */
+var lbIndex = 0;
+function lbShow(n) {
+  lbIndex = (n + GALLERY.length) % GALLERY.length;
+  var g = GALLERY[lbIndex], m = $("[data-lb-media]");
+  m.innerHTML = ""; m.className = "oz-media oz-media--dark"; m.__mounted = false;
+  m.setAttribute("data-img", g[0]); m.setAttribute("data-label-ar", g[2]); m.setAttribute("data-label-en", g[3]); m.setAttribute("data-eager", ""); m.setAttribute("data-w", "1200"); m.setAttribute("data-sizes", "90vw");
+  mountMedia(m);
+  $("[data-lb-cap]").textContent = T(g[2], g[3]) + "  ·  " + (lbIndex + 1) + " / " + GALLERY.length;
+}
+function lbGo(d) { lbShow(lbIndex + d); }
+
+/* =============================================================
+   11. CHECKOUT  (cash default · card · Gammal Tech wallet)
+   ============================================================= */
+var ck = { method: "cash", fulfil: "pickup", status: null, busy: false };
+function orderRef() { return "OZ-" + Date.now().toString(36).toUpperCase().slice(-6); }
+function orderSummaryText(cur) {
+  return cart.items.map(function (i) { var p = BY_ID[i.id]; return i.qty + "× " + p.en + (i.size !== "single" ? " (" + i.size + ")" : "") + (i.note ? " [" + i.note + "]" : ""); }).join(", ");
+}
+function cardQuote() {
+  /* the first confirmed card currency that can price every line */
+  var cs = CONFIG.payments.cardCurrencies;
+  for (var n = 0; n < cs.length; n++) { var t = totalIn(cs[n]); if (t != null) return { cur: cs[n], amount: t }; }
+  return null;
+}
+function renderCheckout() {
+  var box = $("[data-ck-content]"); if (!box) return;
+  if (!cart.items.length) { box.innerHTML = '<h2 id="oz-ck-title">' + bi("مراجعة الطلب", "Order review") + '</h2><div class="oz-alert">' + bi("سلتك فاضية.", "Your cart is empty.") + '</div>' + (ck.status ? '<div class="oz-alert ' + ck.status.type + '" role="status">' + ck.status.html + '</div>' : ''); return; }
+  var tSAR = totalIn("SAR"), td = displayTotal();
+  var lines = cart.items.map(function (i) {
+    var p = BY_ID[i.id], v = priceIn(p, i.size, td.cur);
+    return '<div class="oz-ck__line"><span>' + i.qty + ' × ' + esc(T(p.ar, p.en)) + (sizeLabel(i.size) ? ' <small style="color:var(--muted)">(' + esc(sizeLabel(i.size)) + ')</small>' : '') + (i.note ? '<br><small style="color:var(--muted)">' + esc(i.note) + '</small>' : '') + '</span><b>' + esc(fmt(v * i.qty, td.cur)) + '</b></div>';
+  }).join("") + '<div class="oz-ck__line"><b>' + bi("الإجمالي", "Total") + '</b><b>' + esc(td.text) + '</b></div>';
+
+  var cq = cardQuote(), rateEGP = CONFIG.rates.EGP, walletAmt = (typeof rateEGP === "number" && rateEGP > 0) ? Math.round(tSAR * rateEGP * 100) / 100 : null;
+  var payOn = CONFIG.payments.enabled, linkMode = CONFIG.payments.cardMode === "link";
+  var cardOK = payOn && !!cq && (!linkMode || !!CONFIG.payments.projectId), walletOK = payOn && walletAmt != null;
+  var fee = CONFIG.payments.cardServiceFeePercent;
+
+  var methods =
+    '<label><input type="radio" name="oz-pay" value="cash"' + (ck.method === "cash" ? " checked" : "") + '>' +
+      '<span><b>' + icon("i-cash", "") .replace("<svg", '<svg style="width:18px;height:18px;vertical-align:-3px;margin-inline-end:6px"') + bi("الدفع نقداً عند الاستلام", "Cash on pickup") + '</b><small>' +
+      bi("تدفع عند استلام طلبك من الفرع. ما يحتاج دفع إلكتروني.", "Pay when you collect your order at the branch. No online payment needed.") + '</small></span></label>' +
+    '<label><input type="radio" name="oz-pay" value="card"' + (ck.method === "card" ? " checked" : "") + '>' +
+      '<span><b>' + bi("الدفع بالبطاقة البنكية", "Pay by bank card") + '</b><small>' +
+      (cq && linkMode ? bi("يُخصم " + fmt(cq.amount, cq.cur) + (CONFIG.payments.cardFeeOnCustomer ? " + رسوم خدمة البطاقة تظهر لك في صفحة الدفع قبل التأكيد" : "") + ". بدون تسجيل حساب، وبيانات البطاقة تُدخل في صفحة الدفع الآمنة لجمال تك فقط.", "Charged " + fmt(cq.amount, cq.cur) + (CONFIG.payments.cardFeeOnCustomer ? " plus a card service fee shown on the payment page before you confirm" : "") + ". No account needed; card details are entered only on Gammal Tech's secure payment page.")
+       : cq ? bi("يُخصم " + fmt(cq.amount, cq.cur) + " بعملة " + cq.cur + " + رسوم خدمة " + fee + "% تضيفها جمال تك وتظهر قبل التأكيد. بيانات البطاقة تُدخل في صفحة الدفع الآمنة لجمال تك فقط.", "Charged " + fmt(cq.amount, cq.cur) + " in " + cq.cur + " plus a " + fee + "% service fee added by Gammal Tech and shown before you confirm. Card details are entered only on Gammal Tech's secure payment page.")
+          : bi("بعض الأصناف ليس لها سعر بعملة دفع مدعومة.", "Some items have no price in a supported payment currency.")) +
+      '</small></span>' + (cardOK ? '' : '<span class="oz-soon">' + bi("غير مفعّل", "Not active") + '</span>') + '</label>' +
+    '<label><input type="radio" name="oz-pay" value="wallet"' + (ck.method === "wallet" ? " checked" : "") + '>' +
+      '<span><b>' + bi("محفظة جمال تك", "Gammal Tech Wallet") + '</b><small>' +
+      (walletAmt != null ? bi("يُخصم " + fmt(walletAmt, "EGP") + " بالجنيه المصري من محفظتك (" + fmt(tSAR, "SAR") + " بسعر 1 ر.س = " + CONFIG.rates.EGP + " ج.م" + (RATE_INFO ? "، " + RATE_INFO.date : "") + "). يحتاج تسجيل دخول جمال تك.", "Charged " + fmt(walletAmt, "EGP") + " in Egyptian pounds from your wallet (" + fmt(tSAR, "SAR") + " at 1 SAR = " + CONFIG.rates.EGP + " EGP" + (RATE_INFO ? ", " + RATE_INFO.date : "") + "). Needs a Gammal Tech sign-in.")
+        : bi("الدفع بالمحفظة بالجنيه المصري. تعذر جلب سعر الصرف الآن، حاول بعد شوي.", "Wallet payments are in Egyptian pounds. The exchange rate couldn't be loaded right now; please try again shortly.")) +
+      '</small></span>' + (walletOK ? '' : '<span class="oz-soon">' + bi("غير مفعّل", "Not active") + '</span>') + '</label>';
+
+  var fulfil = '<label><input type="radio" name="oz-ful" value="pickup" checked><span><b>' + bi("استلام من الفرع", "Pick up at the branch") + '</b><small>' + bi("4087 شارع جرير، قاعدة الأمير سلطان الجوية، الخرج · " + CONFIG.contact.hours_ar.replace("ساعات العمل: ", ""), "4087 Jarir St, Prince Sultan Air Base, Al Kharj · " + CONFIG.contact.hours_en.replace("Opening hours: ", "")) + '</small></span></label>' +
+    (CONFIG.fulfilment.delivery ? '<label><input type="radio" name="oz-ful" value="delivery"' + (ck.fulfil === "delivery" ? " checked" : "") + '><span><b>' + bi("توصيل", "Delivery") + '</b></span></label>' : '');
+
+  var action = "", info = "";
+  if (ck.method === "cash") {
+    if (orderEmailOn() || CONFIG.orders.whatsapp || CONFIG.orders.endpoint) {
+      info = '<div class="oz-field"><label for="oz-name">' + bi("الاسم", "Name") + '</label><input id="oz-name" autocomplete="name" required maxlength="60"></div>' +
+        '<div class="oz-field"><label for="oz-phone">' + bi("رقم الجوال", "Mobile number") + '</label><input id="oz-phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required maxlength="20"></div>' +
+        (ck.fulfil === "delivery" ? '<div class="oz-field"><label for="oz-addr">' + bi("عنوان التوصيل", "Delivery address") + '</label><textarea id="oz-addr" rows="2" maxlength="200" required></textarea></div>' : '') +
+        '<div class="oz-field"><label for="oz-note">' + bi("ملاحظات (اختياري)", "Notes (optional)") + '</label><textarea id="oz-note" rows="2" maxlength="200"></textarea></div>';
+      action = '<button type="button" class="oz-btn" data-ck-submit>' + bi("إرسال الطلب", "Send order") + '</button>';
+    } else {
+      info = '<div class="oz-alert">' + bi("الطلب الإلكتروني غير مفعّل حاليًا، ولن يصل طلبك للفرع من هنا. تقدر تعرض هذا الملخص عند الكاشير وتدفع نقدًا.", "Online ordering is not active yet, so this order is not sent to the branch from here. You can show this summary at the counter and pay in cash.") + '</div>';
+    }
+  } else if (ck.method === "card") {
+    info = !cardOK && payOn && cq ? '<div class="oz-alert">' + bi("الدفع بالبطاقة غير مفعّل حاليًا. لم يتم خصم أي مبلغ.", "Card payment is not active yet. Nothing has been charged.") + '</div>' : !payOn ? '<div class="oz-alert">' + bi("الدفع الإلكتروني غير مفعّل حاليًا إلى أن تعتمد إدارة الواحة إعدادات الدفع. لم يتم خصم أي مبلغ.", "Online payment is not active until Oasis approves the payment settings. Nothing has been charged.") + '</div>'
+      : (!cq ? '<div class="oz-alert">' + bi("لا يمكن الدفع بالبطاقة لهذا الطلب حاليًا.", "Card payment is not available for this order right now.") + '</div>' : '');
+    if (cardOK) action = '<button type="button" class="oz-btn" data-ck-pay="card">' + icon("i-card") + bi("ادفع " + fmt(cq.amount, cq.cur) + ((linkMode && !CONFIG.payments.cardFeeOnCustomer) ? "" : " + الرسوم"), "Pay " + fmt(cq.amount, cq.cur) + ((linkMode && !CONFIG.payments.cardFeeOnCustomer) ? "" : " + fee")) + '</button>';
+  } else {
+    info = !walletOK ? '<div class="oz-alert">' + bi("الدفع بالمحفظة غير مفعّل حاليًا. لم يتم خصم أي مبلغ.", "Wallet payment is not active yet. Nothing has been charged.") + '</div>' : '';
+    if (walletOK) action = '<button type="button" class="oz-btn" data-ck-pay="wallet">' + icon("i-wallet") + bi("ادفع " + fmt(walletAmt, "EGP"), "Pay " + fmt(walletAmt, "EGP")) + '</button>';
+  }
+  var status = ck.status ? '<div class="oz-alert ' + ck.status.type + '" role="status">' + ck.status.html + '</div>' : '';
+
+  box.innerHTML = '<h2 id="oz-ck-title">' + bi("مراجعة الطلب", "Review your order") + '</h2>' +
+    '<h3>' + bi("طلبك", "Your order") + '</h3><div class="oz-ck__lines">' + lines + '</div>' +
+    (td.fallback ? '<p class="oz-fine" style="margin-top:8px">' + bi("الإجمالي بالريال السعودي لعدم توفر سعر معتمد بالعملة المختارة.", "Total shown in SAR because there is no approved price in the selected currency.") + '</p>' : '') +
+    '<h3>' + bi("طريقة الاستلام", "Fulfilment") + '</h3><div class="oz-opt">' + fulfil + '</div>' +
+    '<h3>' + bi("طريقة الدفع", "Payment method") + '</h3><div class="oz-opt" data-ck-methods>' + methods + '</div>' +
+    (cart.items.some(function (i) { return BY_ID[i.id].d === "m"; }) ? '<p class="oz-fine" style="margin-top:12px">' + bi("أسعار السوبر ماركت شاملة ضريبة القيمة المضافة. الفرع يتأكد من توفّر كل منتج وسعره قبل قبول الطلب، ولو تغيّر شيء نبلغك قبل أي دفع.", "Market prices include VAT. The branch checks each product's availability and price before accepting the order; if anything changed, you are told before any payment.") + '</p>' : '') +
+    info + status +
+    '<div class="oz-ck__acts">' + action + '<button type="button" class="oz-btn oz-btn--ghost" data-close-modal>' + bi("رجوع للتسوق", "Continue shopping") + '</button></div>' +
+    '<p class="oz-fine" style="margin-top:16px">' + bi("عملة العرض (" + currency + ") للاطلاع فقط. عملات الدفع المدعومة: نقدًا بالريال عند الاستلام، والبطاقة بعملة " + CONFIG.payments.cardCurrencies.join("/") + "، والمحفظة بالجنيه المصري.", "The display currency (" + currency + ") is for reference only. Supported payment currencies: cash in SAR on pickup, card in " + CONFIG.payments.cardCurrencies.join("/") + ", wallet in EGP.") + '</p>';
+}
+function setStatus(type, ar, en) { ck.status = { type: type, html: bi(ar, en) }; renderCheckout(); }
+
+/* Only for paying from a Gammal Tech Wallet: the wallet belongs to a Gammal Tech account, so Gammal Tech asks its owner to sign in.
+   It is separate from signing in to this site (phone number only, section 12). */
+function ensureLogin() {
+  if (!hasSDK()) return Promise.reject(new Error("sdk"));
+  if (GammalTech.isLoggedIn()) return Promise.resolve(true);
+  return GammalTech.login().then(function () { return true; });
+}
+function friendlyError(err) {
+  var m = (err && err.message) || "";
+  if (m === "sdk") return ["خدمة تسجيل الدخول والدفع غير متاحة حاليًا. حاول لاحقًا.", "Sign-in and payment services are unavailable right now. Please try again later."];
+  if (/cancel/i.test(m)) return ["تم الإلغاء. لم يتم خصم أي مبلغ.", "Cancelled. Nothing was charged."];
+  if (/already in progress/i.test(m)) return ["فيه نافذة مفتوحة بالفعل. أكملها أو أغلقها ثم حاول مرة ثانية.", "A window is already open. Finish or close it, then try again."];
+  if (/network|timeout/i.test(m)) return ["تعذر الاتصال. تأكد من الإنترنت وحاول مرة ثانية.", "Connection problem. Check your internet and try again."];
+  return ["صار خطأ غير متوقع. لم يتم خصم أي مبلغ، وسلتك محفوظة.", "Something went wrong. Nothing was charged and your cart is saved."];
+}
+function payNow(kind) {
+  if (ck.busy || !CONFIG.payments.enabled) return;
+  var ref = orderRef(), desc = ("Oasis Plaza " + ref + ": " + orderSummaryText()).slice(0, 190);
+  if (kind === "card" && CONFIG.payments.cardMode === "link") return payByLink(ref, desc);
+  ck.busy = true;
+  setStatus("", "جاري فتح نافذة الدفع الآمنة…", "Opening the secure payment window…");
+  ensureLogin().then(function () {
+    var onDeliver = function (info) {
+      /* Runs only after Gammal Tech verified the payment. */
+      ck.lastTxn = info && info.txn;
+    };
+    if (kind === "card") { var q = cardQuote(); if (!q) throw new Error("quote"); return GammalTech.payCard(q.amount, q.cur, desc, onDeliver); }
+    var amt = Math.round(totalIn("SAR") * CONFIG.rates.EGP * 100) / 100;
+    return GammalTech.pay(amt, desc, onDeliver);
+  }).then(function (res) {
+    ck.busy = false;
+    if (res && res.success) {
+      var txn = res.txn || ck.lastTxn || "", payTxt = kind === "card" ? "بطاقة بنكية (مدفوع)" : "محفظة جمال تك (مدفوع)";
+      var wa = waButtonHTML({ ref: ref, pay: payTxt, txn: txn });
+      notifyPaidOrder(ref, kind === "card" ? "card" : "Gammal Tech Wallet", txn, kind === "card" ? "" : (Math.round(totalIn("SAR") * CONFIG.rates.EGP * 100) / 100) + " EGP");
+      cart.items = []; writeCart();
+      ck.status = { type: "ok", html: bi("تم الدفع بنجاح. رقم العملية: " + txn + " · رقم الطلب: " + ref + ". أرسل الطلب للفرع على واتساب عشان يجهزونه:", "Payment successful. Transaction: " + txn + " · Order: " + ref + ". Send the order to the branch on WhatsApp so they can prepare it:") + wa };
+      renderCheckout();
+    } else { setStatus("err", "لم يكتمل الدفع. سلتك محفوظة.", "The payment was not completed. Your cart is saved."); }
+  }).catch(function (err) {
+    ck.busy = false; var f = friendlyError(err); setStatus(/cancel/i.test(err && err.message) ? "" : "err", f[0], f[1]);
+  });
+}
+/* Guest card checkout through the Gammal Tech hosted Payment Link (no login, no card data on this site). */
+var PENDING_KEY = "oasis_pending_payment_v1";
+function payByLink(ref, desc) {
+  var q = cardQuote(), pid = String(CONFIG.payments.projectId || "");
+  if (!q || !pid) return;
+  var back = location.origin + location.pathname + "?oz_order=" + encodeURIComponent(ref);
+  var base = CONFIG.payments.cardFeeOnCustomer ? "https://api.gammal.tech/sdk/pay/link/" : "https://api.gammal.tech/sdk/pay/link-no-fees/";
+  var url = base + "?pid=" + encodeURIComponent(pid) + "&amount=" + encodeURIComponent(q.amount.toFixed(2)) + "&desc=" + encodeURIComponent(desc) +
+    "&currency=" + encodeURIComponent(q.cur) + "&callback=" + encodeURIComponent(back);
+  /* Order snapshot for the return page (no personal data). The cart is kept until verification. */
+  try { sessionStorage.setItem(PENDING_KEY, JSON.stringify({ ref: ref, amount: q.amount, cur: q.cur, at: Date.now() })); } catch (e) {}
+  setStatus("", "جاري تحويلك لصفحة الدفع الآمنة…", "Taking you to the secure payment page…");
+  location.href = url;
+}
+function handlePaymentReturn() {
+  var qs = new URLSearchParams(location.search), ref = qs.get("oz_order");
+  if (!ref) return;
+  var pending = null; try { pending = JSON.parse(sessionStorage.getItem(PENDING_KEY) || "null"); } catch (e) {}
+  var status = qs.get("status"), txn = (qs.get("txn") || "").slice(0, 60);
+  function clean() { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
+  function show(type, ar, en) { ck.status = { type: type, html: bi(ar, en) }; renderCheckout(); openLayerEl($("#oz-ck")); }
+  if (status === "cancelled") { clean(); show("", "تم إلغاء الدفع. لم يتم خصم أي مبلغ، وسلتك محفوظة.", "Payment cancelled. Nothing was charged and your cart is saved."); return; }
+  if (!qs.get("payment_token")) {
+    clean();
+    if (status === "success" && txn) show("", "رجعت من صفحة الدفع برقم عملية " + txn + ". ما نقدر نؤكد الدفع من هنا؛ فريق الواحة يتحقق منه في لوحة جمال تك. سلتك محفوظة.", "You returned with transaction " + txn + ". This page cannot confirm the payment by itself; Oasis checks it in the Gammal Tech dashboard. Your cart is saved.");
+    else show("err", "ما قدرنا نتحقق من الدفع. سلتك محفوظة.", "We could not verify the payment. Your cart is saved.");
+    return;
+  }
+  /* Verify the signed payment_token with Gammal Tech (never trust ?status=success alone). */
+  var s = document.createElement("script"); s.src = "https://api.gammal.tech/sdk/pay/link/verify.js";
+  s.onerror = function () { show("err", "تعذر التحقق من الدفع الآن. لا تدفع مرة ثانية؛ تواصل معنا برقم الطلب " + ref + ". سلتك محفوظة.", "The payment could not be verified right now. Do not pay again; contact us with order " + ref + ". Your cart is saved."); };
+  s.onload = function () {
+    if (typeof window.GammalVerify !== "function") return s.onerror();
+    window.GammalVerify(function (payment) {
+      clean();
+      payment = payment || {};
+      var match = pending && pending.ref === ref && String(payment.currency || "").toUpperCase() === pending.cur && Math.abs(Number(payment.amount) - pending.amount) < 0.01 &&
+        (!payment.project_id || String(payment.project_id) === String(CONFIG.payments.projectId));
+      if (payment.status === 1 && match) {
+        try { sessionStorage.removeItem(PENDING_KEY); } catch (e) {}
+        notifyPaidOrder(ref, "card (payment link)", txn, pending.amount + " " + pending.cur);
+        setTimeout(function () { if (ck.status && ck.status.type === "ok") { ck.status.html += waButtonHTML({ ref: ref, pay: "بطاقة بنكية (مدفوع " + pending.amount + " " + pending.cur + ")", txn: txn }); renderCheckout(); } }, 0);
+        show("ok", "تم التحقق من دفعتك. رقم الطلب " + ref + (txn ? " · رقم العملية " + txn : "") + ". احتفظ بالرقم وأبرزه عند الاستلام. تقدر تفرغ سلتك من زر “إفراغ السلة”.", "Your payment is verified. Order " + ref + (txn ? " · transaction " + txn : "") + ". Keep this number and show it on pickup. You can empty your cart with “Clear cart”.");
+      } else if (payment.status === 1) {
+        show("err", "الدفعة حقيقية لكن مبلغها لا يطابق هذا الطلب. لا تدفع مرة ثانية؛ تواصل معنا برقم الطلب " + ref + ".", "The payment is genuine but its amount does not match this order. Do not pay again; contact us with order " + ref + ".");
+      } else if (payment.status === 2) {
+        show("", "هذه الدفعة تم التحقق منها من قبل. لا حاجة للدفع مرة ثانية.", "This payment was already verified before. There is no need to pay again.");
+      } else {
+        show("err", "ما قدرنا نتحقق من الدفع. لم نعتمد الطلب، وسلتك محفوظة.", "We could not verify the payment. The order is not confirmed and your cart is saved.");
+      }
+    });
+  };
+  document.head.appendChild(s);
+}
+/* ---- Order hand-off to the branch: email (Web3Forms, company inbox) + WhatsApp button ---- */
+function orderLinesText() {
+  return cart.items.map(function (i) { var p = BY_ID[i.id]; var v = priceIn(p, i.size, "SAR");
+    return "- " + i.qty + " × " + p.ar + (i.size !== "single" ? " (" + T(SIZE[i.size][0], SIZE[i.size][1]) + ")" : "") + (v != null ? " — " + Math.round(v * i.qty * 100) / 100 + " ر.س" : "") + (i.note ? " — ملاحظة: " + i.note : ""); }).join("\n");
+}
+function orderLinesHTML() {
+  return "<ul>" + cart.items.map(function (i) { var p = BY_ID[i.id]; var v = priceIn(p, i.size, "SAR");
+    return "<li>" + i.qty + " × " + esc(p.ar) + " / " + esc(p.en) + (i.size !== "single" ? " (" + i.size + ")" : "") + (v != null ? " — " + Math.round(v * i.qty * 100) / 100 + " SAR" : "") + (i.note ? " — " + esc(i.note) : "") + "</li>"; }).join("") + "</ul>";
+}
+/* WhatsApp message for the branch. info: { ref, pay, name, phone, note, txn } */
+function orderWaUrl(info) {
+  var num = String(CONFIG.orders.whatsapp || "").replace(/\D/g, ""); if (!num) return "";
+  var t = ["السلام عليكم، طلب جديد من موقع أواسيس بلازا", "رقم الطلب: " + info.ref,
+    info.name ? "الاسم: " + info.name : "", info.phone ? "الجوال: " + info.phone : "",
+    "الاستلام: من الفرع", "الدفع: " + info.pay + (info.txn ? " (رقم العملية " + info.txn + ")" : ""), "", orderLinesText(), "",
+    "الإجمالي: " + totalIn("SAR") + " ر.س", info.note ? "ملاحظات: " + info.note : ""].filter(function (x, n) { return x !== "" || n === 6 || n === 8; }).join("\n");
+  return "https://wa.me/" + num + "?text=" + encodeURIComponent(t.slice(0, 1800));
+}
+function waButtonHTML(info) {
+  var u = orderWaUrl(info); if (!u) return "";
+  return '<p style="margin-top:10px"><a class="oz-btn oz-btn--sm" href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + bi("أرسل الطلب للفرع عبر واتساب", "Send the order to the branch on WhatsApp") + '</a></p>';
+}
+function orderEmailOn() { return !!(CONFIG.orders.submitByEmail && /^[0-9a-f-]{30,40}$/i.test(String(CONFIG.orders.web3formsKey || ""))); }
+/* Sends one order email to the company inbox. Resolves true only when Web3Forms confirms it accepted the email. */
+function sendOrderEmail(subject, text) {
+  if (!orderEmailOn() || !window.fetch) return Promise.resolve(false);
+  return fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({ access_key: CONFIG.orders.web3formsKey, subject: subject.slice(0, 150), from_name: "Oasis Plaza website", message: text.slice(0, 5000) }) })
+    .then(function (r) { return r.json().then(function (j) { return r.ok !== false && !!j && j.success !== false && (j.success === true || r.status === 200); }, function () { return false; }); })
+    .then(function (ok) { return ok; }, function () { return false; });
+}
+function orderEmailText(info) {
+  return ["طلب جديد من موقع أواسيس بلازا / New website order", "رقم الطلب / Order: " + info.ref,
+    info.name ? "الاسم / Name: " + info.name : "", info.phone ? "الجوال / Mobile: " + info.phone : "",
+    "الاستلام / Fulfilment: من الفرع (pickup)", "الدفع / Payment: " + info.pay + (info.txn ? " — رقم العملية / Txn: " + info.txn : "") + (info.amount ? " — " + info.amount : ""),
+    "", orderLinesText(), "", "الإجمالي / Total: " + totalIn("SAR") + " ر.س SAR", info.note ? "ملاحظات / Notes: " + info.note : ""]
+    .filter(function (x, n) { return x !== "" || n === 6 || n === 8; }).join("\n");
+}
+/* Email a paid order (card/wallet) after the payment was verified. */
+function notifyPaidOrder(ref, pay, txn, amountText) {
+  return sendOrderEmail("Oasis Plaza PAID order " + ref, orderEmailText({ ref: ref, pay: pay + " (PAID, verified)", txn: txn, amount: amountText }));
+}
+function submitCashOrder() {
+  if (ck.busy || !(orderEmailOn() || CONFIG.orders.whatsapp || CONFIG.orders.endpoint)) return;
+  var name = ($("#oz-name") || {}).value || "", phone = ($("#oz-phone") || {}).value || "", note = ($("#oz-note") || {}).value || "", addr = ($("#oz-addr") || {}).value || "";
+  name = name.trim(); phone = phone.trim();
+  if (!name || !/^[+\d\s()-]{7,20}$/.test(phone) || (ck.fulfil === "delivery" && !addr.trim())) { setStatus("err", "فضلًا أدخل الاسم ورقم جوال صحيح.", "Please enter your name and a valid mobile number."); return; }
+  var ref = orderRef(), tSAR = totalIn("SAR");
+  if (CONFIG.orders.endpoint) {
+    /* Guest cash order to the Oasis order service. The service re-checks prices; the cart is
+       cleared only when it answers ok:true. Customer details are sent once and never stored here. */
+    ck.busy = true; setStatus("", "جاري إرسال طلبك…", "Sending your order…");
+    fetch(CONFIG.orders.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({
+      ref: ref, payment: "cash", paymentStatus: "pending_collection", fulfilment: ck.fulfil, currency: "SAR", totalSAR: tSAR,
+      customer: { name: name.slice(0, 60), phone: phone, address: addr.slice(0, 200) }, notes: note.slice(0, 200),
+      items: cart.items.map(function (i) { return { id: i.id, size: i.size, qty: i.qty, note: i.note || "" }; }) }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j || j.ok !== true) throw new Error((j && j.message) || "order"); return j; }); })
+      .then(function (j) {
+        ck.busy = false; cart.items = []; writeCart();
+        var id = String(j.orderId || ref).slice(0, 40);
+        setStatus("ok", "استلمنا طلبك رقم " + id + ". الدفع نقدًا عند الاستلام.", "We received your order " + id + ". Pay in cash on pickup.");
+      })
+      .catch(function () { ck.busy = false; setStatus("err", "تعذر إرسال الطلب. سلتك محفوظة، جرّب مرة ثانية.", "The order could not be sent. Your cart is saved; please try again."); });
+    return;
+  }
+  var waInfo = { ref: ref, pay: "نقدًا عند الاستلام", name: name, phone: phone, note: note };
+  var wa = waButtonHTML(waInfo);
+  if (!orderEmailOn()) {
+    /* No email service yet: the order reaches the branch only when the customer sends it on WhatsApp. */
+    ck.status = { type: "", html: bi("طلبك " + ref + " جاهز. اضغط الزر وأرسله للفرع على واتساب، والطلب يوصل لما تضغط إرسال هناك. الدفع نقدًا عند الاستلام.", "Your order " + ref + " is ready. Press the button and send it to the branch on WhatsApp; it reaches the branch once you press Send there. Pay in cash on pickup.") + wa };
+    renderCheckout(); return;
+  }
+  ck.busy = true; setStatus("", "جاري إرسال طلبك…", "Sending your order…");
+  sendOrderEmail("Oasis Plaza order " + ref + " — " + name, orderEmailText(waInfo)).then(function (ok) {
+    ck.busy = false;
+    if (ok) {
+      cart.items = []; writeCart();
+      ck.status = { type: "ok", html: bi("وصل طلبك " + ref + " لإيميل الفرع. الدفع نقدًا عند الاستلام. لتأكيد أسرع أرسله كمان على واتساب:", "Your order " + ref + " reached the branch by email. Pay in cash on pickup. For a faster confirmation, also send it on WhatsApp:") + wa };
+    } else {
+      ck.status = { type: "err", html: bi("تعذر إرسال الطلب بالإيميل، وسلتك محفوظة. أرسله للفرع على واتساب بدلًا من ذلك؛ الطلب يوصل لما تضغط إرسال هناك.", "The order could not be emailed and your cart is saved. Send it to the branch on WhatsApp instead; it reaches the branch once you press Send there.") + wa };
+    }
+    renderCheckout();
+  });
+}
+
+/* =============================================================
+   12. AUTHENTICATION  (phone number + WhatsApp code: GammalTech.app)
+   Customers never need an email or a Gammal Tech account. The project owner must
+   open sign-in for customers once from /admin ("Customer sign-in"); until then
+   only the owner and listed staff receive a code.
+   ============================================================= */
+var authed = false, me = null;
+/* The host page may load the SDK a second time, so always read the current object */
+function appSDK() { return hasSDK() && window.GammalTech.app ? window.GammalTech.app : null; }
+function renderAuth() {
+  $$("[data-auth-root]").forEach(function (r) { r.classList.toggle("is-authed", authed); });
+  var lbl = $("[data-account-label]"); if (lbl) lbl.textContent = authed ? T("حسابي", "My account") : T("تسجيل الدخول", "Sign in");
+  $$("[data-login-btn]").forEach(function (b) {
+    var t = b.querySelector("[data-login-text]");
+    if (t) t.innerHTML = authed ? bi("تسجيل الخروج", "Sign out") : bi("تسجيل الدخول", "Sign in");
+  });
+  var gate = $("[data-chat-gate]"); if (gate) gate.hidden = authed;
+  if (authed) $$(".oz-msg.is-signin").forEach(function (m) { m.parentNode.removeChild(m); }); /* the sign-in reminder is no longer true */
+}
+function doLogin() {
+  var app = appSDK();
+  if (!app) { toast(esc(T("خدمة تسجيل الدخول غير متاحة حاليًا.", "Sign-in is unavailable right now."))); return; }
+  app.signIn({ title: T("تسجيل الدخول برقم الجوال", "Sign in with your phone"), dial: CONFIG.login.dial, placeholder: "05xxxxxxxx", lang: lang })
+    .then(function (user) { onSignedIn(user); toast(esc(T("أهلًا بك! تم تسجيل دخولك.", "Welcome! You are signed in."))); })
+    /* errors (wrong number, wrong code, paused) are shown inside the window itself; it only rejects when closed */
+    .catch(function () { toast(esc(T("تم إلغاء تسجيل الدخول.", "Sign-in was cancelled."))); });
+}
+function signedOut() { authed = false; me = null; clearTimeout(cartTimer); renderAuth(); }
+function doLogout() {
+  var app = appSDK(); if (!app) return;
+  app.signOut().then(function () { signedOut(); toast(esc(T("تم تسجيل الخروج.", "You are signed out."))); });
+}
+/* One private record per phone in GammalTech.app.db: { oasis_cart, oasis_prefs, oasis_favorites, oasis_shopping_list }.
+   Customers can read and write only the record they created. */
+var USER_DATA = "customer_data";
+function userRecordId() { return me && me.phone ? "u" + String(me.phone).replace(/\D/g, "") : ""; }
+function sessionEnded(err) { if (err && err.status === 401) signedOut(); }
+var saveQueue = Promise.resolve();
+/* Merges top-level keys, so other saved data is kept. One write at a time. */
+function saveUserData(changes) {
+  var id = userRecordId();
+  if (!authed || !id || !appSDK()) return;
+  saveQueue = saveQueue.then(function () {
+    var app = appSDK();
+    if (!authed || !app || userRecordId() !== id) return;
+    return app.db.patch(USER_DATA, id, changes).catch(function (err) {
+      if (!err || err.status !== 404) throw err;
+      var rec = { id: id }; Object.keys(changes).forEach(function (k) { rec[k] = changes[k]; });
+      return app.db.put(USER_DATA, rec);
+    });
+  }).catch(sessionEnded);
+}
+function onSignedIn(user) {
+  me = user || null; authed = true; renderAuth();
+  var app = appSDK(), id = userRecordId(); if (!app || !id) return;
+  /* Restore a saved cart/preferences for this phone. */
+  app.db.get(USER_DATA, id).catch(function (err) { if (err && err.status === 404) return null; throw err; }).then(function (data) {
+    if (!authed || userRecordId() !== id) return;
+    data = data || {};
+    if (!cart.items.length && data.oasis_cart && Array.isArray(data.oasis_cart.items) && data.oasis_cart.items.length) {
+      store(KEYS.cart, JSON.stringify(data.oasis_cart)); cart = readCart(); renderCart();
+    }
+    if (!store(KEYS.lang) && data.oasis_prefs && data.oasis_prefs.lang) applyLang(data.oasis_prefs.lang, true);
+    PAGE_AUTH.forEach(function (fn) { try { fn(data); } catch (e) {} });
+    saveRemoteCart();
+  }).catch(sessionEnded);
+}
+var cartTimer = null;
+function scheduleRemoteCartSave() { if (!authed) return; clearTimeout(cartTimer); cartTimer = setTimeout(saveRemoteCart, 1200); }
+function saveRemoteCart() { saveUserData({ oasis_cart: { v: 1, items: cart.items, updatedAt: cart.updatedAt } }); }
+function saveRemotePrefs() { saveUserData({ oasis_prefs: { lang: lang, currency: currency } }); }
+
+/* =============================================================
+   13. OASIS ASSISTANT  (phone sign-in required; guest AI call, 0.40 EGP each)
+   ============================================================= */
+var chatHistory = [], chatBusy = false;
+var SYSTEM_PROMPT =
+  "You are \"Oasis Assistant / مساعد الواحة\", the friendly ordering assistant of Oasis Plaza (Oasis Restaurant, Oasis Café and Oasis Market) in Al Kharj, Saudi Arabia. " +
+  "Reply in the customer's language: natural, warm Saudi-friendly Arabic, or clear English. Keep answers short (under 120 words), use simple lists when listing items. " +
+  "STRICT RULES: Use ONLY the MENU DATA sent with each message. Never invent products, prices, sizes, ingredients, discounts, availability, opening hours, phone numbers, delivery, or reviews. " +
+  "Prices are in Saudi Riyals (SAR); state the size when an item has Medium/Large. When asked for a budget, add up exact menu prices and keep the total within the budget, showing the math. " +
+  "Market products: only items listed in the MENU DATA exist; their photos are illustrations and stock is not tracked online, so never promise availability. Never give ingredient, allergy, nutrition or health claims for market products. " +
+  "If information is not in the MENU DATA (for example calories or allergens), say politely that you do not have that information yet and suggest asking the staff. " +
+  "Do not discuss topics unrelated to Oasis Plaza; gently steer back to the menu. Do not claim to place orders or take payments; tell the customer they can add items to the cart on the website. " +
+  "Verified contact: phone and WhatsApp +966 50 008 8700; email info@zndco.com; open every day 10 AM to 12 midnight; address 4087 Jarir St, Prince Sultan Air Base district, Al Kharj 16462 (short address OAPA4087). Delivery is not confirmed. " +
+  "Verified services at Oasis Plaza: restaurant, café, market with everyday essentials, bazaar with local finds, gifts & souvenirs, barber, tailoring & embroidery, outdoor seating. " +
+  "Items flagged 'no price' cannot be ordered online yet.";
+
+/* Market items sent to the assistant: only the ones relevant to the question (or a small sample per aisle) */
+function marketSubset(question) {
+  var q = " " + String(question || "").toLowerCase() + " ", words = q.replace(/[^\u0600-\u06ffa-z0-9 ]+/g, " ").split(" ").filter(function (w) { return w.length > 2; });
+  var hits = [], byAisle = {};
+  CATALOG.forEach(function (p) {
+    if (p.d !== "m") return;
+    var hay = (p.en + " " + p.ar + " " + (p.b || "") + " " + CATS[p.c][0] + " " + CATS[p.c][1]).toLowerCase(), score = 0;
+    words.forEach(function (w) { if (hay.indexOf(w) > -1) score++; });
+    if (score) hits.push([score, p]);
+    (byAisle[p.c] = byAisle[p.c] || []).push(p);
+  });
+  hits.sort(function (a, b) { return b[0] - a[0]; });
+  var list = hits.slice(0, 60).map(function (h) { return h[1]; });
+  if (list.length < 25) Object.keys(byAisle).forEach(function (c) { byAisle[c].slice(0, 6).forEach(function (p) { if (list.indexOf(p) < 0) list.push(p); }); });
+  return list;
+}
+function menuData(question) {
+  var q = (question || "").toLowerCase(), groups = {};
+  var mk = marketSubset(question);
+  CATALOG.filter(function (p) { return p.d !== "m" || mk.indexOf(p) > -1; }).forEach(function (p) {
+    var price = p.p ? Object.keys(p.p).map(function (s) { return (s === "single" ? "" : s + " ") + p.p[s]; }).join(" / ") + " SAR" : "no price";
+    var line = "- " + p.en + " | " + p.ar + " | " + price;
+    if (p.de && (q.indexOf(p.en.toLowerCase()) > -1 || q.indexOf(p.ar) > -1)) line += " | " + p.de;
+    if (p.d === "m") line += (p.b ? " | brand " + p.b : "") + (p.sz ? " | " + p.sz : "");
+    var g = (p.d === "r" ? "Restaurant" : p.d === "m" ? "Market" : "Café") + " – " + CATS[p.c][1];
+    (groups[g] = groups[g] || []).push(line);
+  });
+  var order = Object.keys(groups).sort(function (a, b) { return (PAGE.aiFocus && a.indexOf(PAGE.aiFocus) === 0 ? -1 : 0) - (PAGE.aiFocus && b.indexOf(PAGE.aiFocus) === 0 ? -1 : 0); });
+  var out = order.map(function (g) { return g + ":\n" + groups[g].join("\n"); }).join("\n");
+  var aisles = {}; CATALOG.forEach(function (p) { if (p.d === "m") aisles[p.c] = (aisles[p.c] || 0) + 1; });
+  out = "Market aisles (product counts): " + Object.keys(aisles).map(function (c) { return CATS[c][1] + " " + aisles[c]; }).join(", ") + ". Only part of the market list is included below; if a product is not listed, say you could not find it and suggest the site search.\n" + out;
+  return out.length > 8800 ? out.slice(0, 8800) : out; /* message limit is 10,000 characters */
+}
+function addMsg(text, who, cls) {
+  var log = $("[data-chat-log]"), m = document.createElement("div");
+  m.className = "oz-msg " + who + (cls ? " " + cls : ""); m.textContent = text; /* safe rendering: text only */
+  if (text) { var tm = document.createElement("time"); tm.className = "oz-msg__time"; var d = new Date(); tm.dateTime = d.toISOString();
+    try { tm.textContent = d.toLocaleTimeString(lang === "ar" ? "ar-SA" : "en-US", { hour: "numeric", minute: "2-digit" }); } catch (e) { tm.textContent = d.getHours() + ":" + ("0" + d.getMinutes()).slice(-2); }
+    m.appendChild(tm); }
+  log.appendChild(m); log.scrollTop = log.scrollHeight; return m;
+}
+function welcome() {
+  var log = $("[data-chat-log]"); if (!log || log.children.length) return;
+  var w = PAGE.welcome || ["هلا والله! أنا مساعد الواحة، كيف أقدر أساعدك اليوم؟", "Hello and welcome! I'm the Oasis Assistant. How can I help you today?"];
+  addMsg(T(w[0], w[1]), "bot");
+}
+function openChat() {
+  var c = $("#oz-chat"); welcome();
+  c.classList.add("is-open"); c.setAttribute("aria-hidden", "false"); $(".oz-fab").classList.add("is-hidden");
+  renderAuth();
+  setTimeout(function () { var i = $("[data-chat-input]"); if (i) i.focus({ preventScroll: true }); }, 120);
+}
+function closeChat() {
+  var c = $("#oz-chat"); c.classList.remove("is-open"); c.setAttribute("aria-hidden", "true"); $(".oz-fab").classList.remove("is-hidden");
+  $(".oz-fab").focus({ preventScroll: true });
+}
+function sendChat(text) {
+  text = (text || "").trim().slice(0, 500);
+  if (!text || chatBusy) return;
+  if (!hasSDK()) { addMsg(T("المساعد غير متاح حاليًا. حاول بعد شوي.", "The assistant is unavailable right now. Please try again shortly."), "bot", "err"); return; }
+  if (!authed) {
+    /* Login is required before any (paid) AI request. Nothing is sent until the user signs in and presses send again. */
+    var gate = $("[data-chat-gate]"); if (gate) gate.hidden = false;
+    $("[data-chat-input]").value = text;
+    addMsg(T("سجّل دخولك برقم جوالك أول، وبعدها اضغط إرسال.", "Please sign in with your phone number first, then press send."), "bot", "is-signin");
+    return;
+  }
+  addMsg(text, "me"); $("[data-chat-input]").value = "";
+  chatBusy = true; $("[data-chat-send]").disabled = true;
+  var typing = addMsg("", "bot"); typing.innerHTML = '<span class="oz-typing" aria-label="' + esc(T("المساعد يكتب", "Assistant is typing")) + '"><i></i><i></i><i></i></span>';
+  var message = "MENU DATA (verified, prices in SAR):\n" + menuData(text) + "\n\nCUSTOMER MESSAGE:\n" + text;
+  /* ai.chat needs a Gammal Tech account; customers here have only a phone session */
+  GammalTech.ai.chat.anonymous(message, { system_prompt: SYSTEM_PROMPT, temperature: 0.3, max_tokens: 700, history: chatHistory.slice(-12) })
+    .then(function (reply) {
+      typing.remove();
+      reply = String(reply || "").trim() || T("ما قدرت أجاوب الحين، جرّب مرة ثانية.", "I couldn't answer just now, please try again.");
+      addMsg(reply, "bot");
+      chatHistory.push({ role: "user", content: text }, { role: "assistant", content: reply });
+    })
+    .catch(function (err) {
+      typing.remove();
+      var m = (err && err.message) || "";
+      addMsg(/network|timeout/i.test(m) ? T("تعذر الاتصال. تأكد من الإنترنت وجرب مرة ثانية.", "Connection problem. Check your internet and try again.")
+        : T("صار خطأ بسيط، جرّب مرة ثانية بعد شوي.", "Something went wrong, please try again shortly."), "bot", "err");
+    })
+    .then(function () { chatBusy = false; $("[data-chat-send]").disabled = false; });
+}
+
+/* =============================================================
+   14. EVENTS (delegated)
+   ============================================================= */
+root.addEventListener("click", function (e) {
+  var t = e.target.closest ? e.target.closest("button,a,[data-close-modal],[data-close-mm],[data-scrim]") : null;
+  if (!t || !root.contains(t)) return;
+  for (var h = 0; h < PAGE_CLICKS.length; h++) if (PAGE_CLICKS[h](t, e)) return;
+  var a;
+  if ((a = t.getAttribute("data-set-lang"))) return applyLang(a, true);
+  if ((a = t.getAttribute("data-add"))) return doAdd(a, pickSize[a] || firstSize(BY_ID[a]), t);
+  if ((a = t.getAttribute("data-details"))) return openPD(a);
+  if (t.hasAttribute("data-size")) { var card = t.closest("[data-pid]"); pickSize[card.getAttribute("data-pid")] = t.getAttribute("data-size"); return renderPicks(true); }
+  if (t.hasAttribute("data-pd-size")) { currentPD.size = t.getAttribute("data-pd-size"); pickSize[currentPD.id] = currentPD.size; renderPicks(); PAGE_RENDERERS.forEach(function (fn) { fn(false); }); return renderPD(); }
+  if (t.hasAttribute("data-pd-add")) { doAdd(currentPD.id, currentPD.size, t, currentPD.qty, currentPD.note); return; }
+  if ((a = t.getAttribute("data-pd-qty"))) { currentPD.qty = Math.max(1, Math.min(99, currentPD.qty + (+a))); return renderPD(); }
+  if (t.hasAttribute("data-chat-clear")) { chatHistory = []; var lg = $("[data-chat-log]"); if (lg) lg.innerHTML = ""; welcome(); return; }
+  if (t.hasAttribute("data-clear-cart")) {
+    if (t.getAttribute("data-armed") !== "1") { t.setAttribute("data-armed", "1"); t.innerHTML = bi("متأكد؟ اضغط مرة ثانية للإفراغ", "Sure? Press again to clear"); return; }
+    cart.items = []; writeCart(); toast(esc(T("تم إفراغ السلة.", "Cart cleared."))); return;
+  }
+  if (t.hasAttribute("data-open-cart")) { renderCart(); return openLayerEl($("#oz-drawer"), { scrim: true }); }
+  if (t.hasAttribute("data-close-cart") || t.hasAttribute("data-scrim")) return closeLayer();
+  if ((a = t.getAttribute("data-inc"))) { var it = cart.items.filter(function (i) { return lineKey(i) === a; })[0]; if (it) { setQty(a, it.qty + 1); bumpBadge(); } return; }
+  if ((a = t.getAttribute("data-dec"))) { var it2 = cart.items.filter(function (i) { return lineKey(i) === a; })[0]; if (it2) setQty(a, it2.qty - 1); return; }
+  if ((a = t.getAttribute("data-rm"))) return setQty(a, 0);
+  if (t.hasAttribute("data-open-checkout")) { ck.status = null; renderCheckout(); return openLayerEl($("#oz-ck")); }
+  if (t.hasAttribute("data-close-modal")) return closeLayer();
+  if (t.hasAttribute("data-ck-submit")) return submitCashOrder();
+  if ((a = t.getAttribute("data-ck-pay"))) return payNow(a);
+  if (t.hasAttribute("data-burger")) { t.setAttribute("aria-expanded", "true"); return openLayerEl($("#oz-mm")); }
+  if (t.hasAttribute("data-close-mm")) return closeLayer();
+  if (t.hasAttribute("data-account-btn")) {
+    if (!authed) return doLogin();
+    var menu = $("[data-account-menu]"), open = !menu.classList.contains("is-open");
+    menu.classList.toggle("is-open", open); t.setAttribute("aria-expanded", String(open)); return;
+  }
+  if (t.hasAttribute("data-logout")) { $("[data-account-menu]").classList.remove("is-open"); return doLogout(); }
+  if (t.hasAttribute("data-login-btn")) { closeLayer(true); return authed && !t.closest("[data-chat-gate]") ? doLogout() : doLogin(); }
+  if ((a = t.getAttribute("data-lb-open"))) { lbShow(+a); return openLayerEl($("#oz-lb")); }
+  if (t.hasAttribute("data-lb-close")) return closeLayer();
+  if (t.hasAttribute("data-lb-prev")) return lbGo(-1);
+  if (t.hasAttribute("data-lb-next")) return lbGo(1);
+  if (t.hasAttribute("data-open-chat")) return openChat();
+  if (t.hasAttribute("data-close-chat")) return closeChat();
+  if ((a = t.getAttribute("data-ask"))) { openChat(); $("[data-chat-input]").value = a; return sendChat(a); }
+});
+root.addEventListener("change", function (e) {
+  var t = e.target;
+  for (var h = 0; h < PAGE_CHANGES.length; h++) if (PAGE_CHANGES[h](t, e)) return;
+  if (t.matches("[data-currency-select]")) return applyCurrency(t.value, true);
+  if (t.name === "oz-pay") { ck.method = t.value; ck.status = null; return renderCheckout(); }
+  if (t.name === "oz-ful") { ck.fulfil = t.value; return renderCheckout(); }
+});
+document.addEventListener("click", function (e) {
+  var m = $("[data-account-menu]"); if (m && m.classList.contains("is-open") && !e.target.closest("[data-auth-root]")) m.classList.remove("is-open");
+});
+var form = $("[data-chat-form]");
+form.addEventListener("submit", function (e) { e.preventDefault(); sendChat($("[data-chat-input]").value); });
+$("[data-chat-input]").addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); sendChat(this.value); } });
+$("[data-chat-input]").addEventListener("input", function () { this.style.height = "auto"; this.style.height = Math.min(this.scrollHeight, 120) + "px"; });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape" && $("#oz-chat").classList.contains("is-open") && !openLayer) closeChat(); });
+
+/* =============================================================
+   15. MOTION: reveals, sticky nav, parallax
+   ============================================================= */
+var io = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
+  entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } });
+}, { threshold: 0.14, rootMargin: "0px 0px -6% 0px" }) : null;
+function observeReveals(scope) { $$(".oz-rv:not(.is-in),.oz-sec-line:not(.is-in)", scope).forEach(function (el) { if (io && !reduceMotion) io.observe(el); else el.classList.add("is-in"); }); }
+
+var nav = $("#oz-nav"), plx = $$("[data-parallax]"), ticking = false;
+function onScroll() {
+  if (ticking) return; ticking = true;
+  requestAnimationFrame(function () {
+    var y = window.scrollY || 0;
+    nav.classList.toggle("is-solid", y > 40);
+    if (!reduceMotion && window.innerWidth > 760) {
+      var vh = window.innerHeight;
+      plx.forEach(function (el) {
+        var r = el.getBoundingClientRect(); if (r.bottom < -100 || r.top > vh + 100) return;
+        var f = parseFloat(el.getAttribute("data-parallax")) || 0, c = el.getAttribute("data-parallax-mode") === "scroll" ? -y : r.top + r.height / 2 - vh / 2;
+        el.style.translate = "0 " + (-c * f).toFixed(1) + "px";
+      });
+    }
+    ticking = false;
+  });
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+window.addEventListener("resize", onScroll, { passive: true });
+
+
+
+/* =============================================================
+   15b. LIVE SAR→EGP RATE (wallet + EGP display)
+   ============================================================= */
+var RATE_INFO = null, RATE_KEY = "oasis_rate_egp_v1";
+function okRate(r) { return typeof r === "number" && isFinite(r) && r > 3 && r < 60; }
+function setEgpRate(info, rerender) {
+  CONFIG.rates.EGP = info.r; RATE_INFO = info;
+  if (rerender) renderAll(true);
+}
+function loadEgpRate() {
+  var list = (CONFIG.liveRates && CONFIG.liveRates.EGP) || [];
+  try {
+    var c = JSON.parse(sessionStorage.getItem(RATE_KEY) || "null");
+    if (c && okRate(c.r) && Date.now() - c.at < 30 * 60000) { setEgpRate(c, false); return; }
+  } catch (e) {}
+  if (!window.fetch) return;
+  (function next(i) {
+    if (i >= list.length) return;
+    fetch(list[i][0], { cache: "no-store" }).then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+      .then(function (d) {
+        var r = d && d.rates && d.rates.EGP != null ? +d.rates.EGP : (d && d.sar && d.sar.egp != null ? +d.sar.egp : NaN);
+        if (!okRate(r)) throw new Error("bad rate");
+        var day = (d.time_last_update_utc ? new Date(d.time_last_update_utc) : (d.date ? new Date(d.date + "T00:00:00Z") : new Date()));
+        var info = { r: Math.round(r * 10000) / 10000, src: list[i][1], date: isNaN(day) ? "" : day.toISOString().slice(0, 10), at: Date.now() };
+        try { sessionStorage.setItem(RATE_KEY, JSON.stringify(info)); } catch (e) {}
+        setEgpRate(info, true);
+      })
+      .catch(function () { next(i + 1); });
+  })(0);
+}
+loadEgpRate();
+
+/* =============================================================
+   16. START
+   ============================================================= */
+(function () {
+  var head = $(".oz-chat__head [data-close-chat]");
+  if (head && !$("[data-chat-clear]")) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "oz-icon-btn oz-chat__clear"; b.setAttribute("data-chat-clear", "");
+    b.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M5 7h14M10 11v6m4-6v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg><span class="oz-sr">' + bi("مسح المحادثة", "Clear conversation") + '</span>';
+    head.parentNode.insertBefore(b, head);
+  }
+})();
+root.addEventListener("input", function (e) { if (e.target.matches && e.target.matches("[data-pd-note]") && currentPD) currentPD.note = e.target.value; });
+applyLang(lang, false);
+$$("[data-currency-select]").forEach(function (s) { s.value = currency; });
+mountAllMedia(root);
+observeReveals(root);
+onScroll();
+requestAnimationFrame(function () { root.classList.add("is-ready"); });
+
+/* Session check on page load (no popup, no paid call) */
+renderAuth();
+if (appSDK() && appSDK().isSignedIn()) {
+  appSDK().me().then(onSignedIn, function (err) {
+    if (err && (err.status === 401 || err.status === 403)) { signedOut(); return; }
+    var saved = appSDK() && appSDK().user(); if (saved) onSignedIn(saved); /* offline: keep the saved session */
+  });
+}
+
+try { handlePaymentReturn(); } catch (e) {}
+
+/* Shared helpers for later pages (same IDs and storage everywhere) */
+window.OasisPlaza = { version: 1, catalog: CATALOG, routes: ROUTES, keys: KEYS, addToCart: addToCart, openCart: function () { openLayerEl($("#oz-drawer"), { scrim: true }); } };
+})();
+</script>

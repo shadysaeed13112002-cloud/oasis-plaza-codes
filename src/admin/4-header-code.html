@@ -1,0 +1,111 @@
+<!-- ============================================================
+     OASIS PLAZA — ADMIN DASHBOARD — HEADER CODE
+     Paste into the MeNooN "Header code" field.
+     Fonts + all page styles (scoped under #oza).
+     ============================================================ -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#151718">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.gammal.tech" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@600;700;800&family=Noto+Kufi+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<style>
+#oza{
+  --ink:#151718; --ink-2:#202426; --oasis:#008ACD; --green:#174D3B; --gold:#C5A46D; --gold-d:#80622F;
+  --ivory:#F8F5EF; --white:#fff; --sand:#E9E1D3; --muted:#5F6366; --line:rgba(21,23,24,.12); --red:#A32A22;
+  --r:14px; --pill:999px; --sh:0 2px 6px rgba(21,23,24,.08),0 22px 48px rgba(21,23,24,.16);
+  --f-head:"Noto Kufi Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;
+  font-family:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  color:var(--ink); background:var(--ivory); line-height:1.7; font-size:16px; min-height:100vh; -webkit-font-smoothing:antialiased;
+}
+#oza[data-lang="en"]{ --f-head:"Montserrat","IBM Plex Sans Arabic",system-ui,sans-serif; }
+#oza *,#oza *::before,#oza *::after{ box-sizing:border-box; }
+#oza [hidden]{ display:none !important; }
+#oza[data-lang="ar"] [data-en],#oza[data-lang="en"] [data-ar]{ display:none !important; }
+#oza h1,#oza h2,#oza p,#oza ul,#oza dl,#oza dd{ margin:0; padding:0; }
+#oza ul{ list-style:none; }
+#oza a{ color:inherit; text-decoration:none; }
+#oza button{ font:inherit; color:inherit; cursor:pointer; background:none; border:0; padding:0; }
+#oza :focus-visible{ outline:3px solid var(--oasis); outline-offset:2px; border-radius:6px; }
+#oza h1,#oza h2{ font-family:var(--f-head); line-height:1.45; font-weight:700; }
+#oza bdi{ unicode-bidi:isolate; }
+#oza .a-wrap{ width:min(100% - 32px,1040px); margin-inline:auto; }
+
+/* top bar */
+#oza .a-top{ background:var(--ink); color:#fff; }
+#oza .a-top__in{ min-height:68px; display:flex; align-items:center; gap:14px; }
+#oza .a-brand{ display:inline-flex; align-items:center; gap:7px; font-family:"Montserrat",sans-serif; font-weight:800; font-size:18px; letter-spacing:.04em; direction:ltr; }
+#oza .a-brand svg{ width:20px; height:24px; color:var(--oasis); }
+#oza .a-brand b{ color:#35A9E3; font-weight:800; }
+#oza .a-top__tools{ margin-inline-start:auto; display:flex; align-items:center; gap:10px; }
+#oza .a-top button{ min-height:44px; padding:0 14px; border:1px solid rgba(255,255,255,.3); border-radius:var(--pill); font-size:14px; font-weight:600; }
+#oza .a-top button:hover{ background:rgba(255,255,255,.12); }
+
+/* buttons */
+#oza .a-btn{ display:inline-flex; align-items:center; justify-content:center; min-height:46px; padding:8px 22px; border-radius:var(--pill); background:var(--green); color:#fff; font-weight:600; font-size:15px; }
+#oza .a-btn:hover{ background:#103a2c; }
+#oza .a-btn--ghost{ background:transparent; color:var(--ink); border:1px solid var(--line); }
+#oza .a-btn--ghost:hover{ background:var(--white); }
+#oza .a-btn--red{ background:var(--red); }
+#oza .a-btn--red:hover{ background:#7f1f19; }
+#oza button[disabled]{ opacity:.55; cursor:default; }
+
+/* sign-in and own-card views */
+#oza .a-main{ padding-block:36px 72px; }
+#oza .a-gate{ max-width:460px; margin:6vh auto 0; background:var(--white); border:1px solid var(--line); border-radius:22px; padding:36px 28px; text-align:center; }
+#oza .a-gate h1{ font-size:25px; }
+#oza .a-gate p{ color:var(--muted); margin-top:10px; }
+#oza .a-gate .a-btn{ width:100%; margin-top:24px; }
+#oza .a-gate .a-note{ font-size:14px; margin-top:16px; }
+#oza .a-err{ background:#FBEBE9; color:var(--red); border-radius:10px; padding:10px 14px; font-size:14.5px; margin-top:16px !important; }
+
+/* dashboard */
+#oza .a-head{ display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; }
+#oza .a-head h1{ font-size:clamp(24px,4vw,32px); }
+#oza .a-head p{ color:var(--muted); }
+#oza .a-stats{ display:grid; grid-template-columns:repeat(2,1fr); margin-top:26px; background:var(--white); border:1px solid var(--line); border-radius:var(--r); overflow:hidden; }
+#oza .a-stats div{ padding:14px 18px; }
+#oza .a-stats dt{ font-size:14px; color:var(--muted); }
+#oza .a-stats dd{ font-size:24px; font-weight:700; line-height:1.4; font-variant-numeric:tabular-nums; }
+@media (min-width:760px){ #oza .a-stats{ grid-template-columns:repeat(4,1fr); } #oza .a-stats div + div{ border-inline-start:1px solid var(--line); } }
+#oza .a-tools{ display:flex; flex-wrap:wrap; gap:10px; margin:30px 0 14px; align-items:center; }
+#oza .a-tools h2{ font-size:20px; margin-inline-end:auto; }
+#oza input,#oza select{ font:inherit; color:inherit; width:100%; min-height:46px; padding:8px 14px; background:var(--white); border:1px solid rgba(21,23,24,.28); border-radius:10px; }
+#oza .a-tools input{ width:min(100%,240px); }
+#oza .a-tools select{ width:auto; min-width:150px; }
+
+#oza .a-list{ background:var(--white); border:1px solid var(--line); border-radius:var(--r); }
+#oza .a-row{ display:grid; grid-template-columns:1fr auto; gap:6px 14px; align-items:center; padding:16px 18px; }
+#oza .a-row + .a-row{ border-top:1px solid var(--line); }
+#oza .a-row b{ display:block; font-weight:600; overflow-wrap:anywhere; }
+#oza .a-row small{ color:var(--muted); font-size:14px; }
+#oza .a-role{ justify-self:end; padding:3px 12px; border-radius:var(--pill); background:var(--sand); font-size:14px; font-weight:600; white-space:nowrap; }
+#oza .a-role--owner{ background:var(--ink); color:#fff; }
+#oza .a-role--admin{ background:var(--green); color:#fff; }
+#oza .a-state{ font-size:14px; color:var(--green); font-weight:600; }
+#oza .a-state--off{ color:var(--red); }
+#oza .a-acts{ grid-column:1/-1; display:flex; flex-wrap:wrap; gap:4px 18px; }
+#oza .a-acts button{ min-height:44px; font-size:14.5px; font-weight:600; color:var(--green); text-decoration:underline; text-underline-offset:4px; }
+#oza .a-acts button[data-act="remove"]{ color:var(--red); }
+#oza .a-acts span{ font-size:14px; color:var(--muted); }
+@media (min-width:760px){
+  #oza .a-row{ grid-template-columns:minmax(0,1fr) 150px 80px 250px; }
+  #oza .a-role{ justify-self:start; }
+  #oza .a-acts{ grid-column:auto; justify-content:flex-end; }
+}
+#oza .a-empty{ padding:36px 20px; text-align:center; color:var(--muted); }
+
+/* dialog */
+#oza .a-dlg{ position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:16px; background:rgba(21,23,24,.6); overflow-y:auto; }
+#oza .a-dlg__box{ width:100%; max-width:460px; background:var(--ivory); border-radius:20px; padding:26px 24px; box-shadow:var(--sh); }
+#oza .a-dlg h2{ font-size:21px; }
+#oza .a-dlg p{ margin-top:8px; color:var(--muted); }
+#oza .a-f{ margin-top:16px; }
+#oza .a-f label{ display:block; font-weight:600; font-size:15px; margin-bottom:6px; }
+#oza .a-f small{ display:block; color:var(--muted); font-size:13.5px; margin-top:5px; }
+#oza .a-phone{ display:grid; grid-template-columns:104px 1fr; gap:8px; direction:ltr; }
+#oza .a-dlg__foot{ display:flex; gap:10px; margin-top:24px; }
+#oza .a-dlg__foot .a-btn{ flex:1; }
+#oza .a-toast{ position:fixed; z-index:120; bottom:24px; left:50%; transform:translateX(-50%); width:max-content; max-width:92vw; background:var(--ink); color:#fff; padding:12px 22px; border-radius:var(--pill); font-size:15px; box-shadow:var(--sh); }
+</style>

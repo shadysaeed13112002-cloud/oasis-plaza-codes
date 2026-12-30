@@ -1,0 +1,489 @@
+<!-- ============================================================
+     OASIS PLAZA — CAFÉ PAGE — BODY CODE
+     Paste into the MeNooN "Body code" field.
+     Routes: / · /restaurant · /cafe · /market · /about
+     ============================================================ -->
+<div id="oz" dir="rtl" lang="ar" data-lang="ar">
+
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-palm" viewBox="0 0 24 28"><path fill="currentColor" d="M12.6 9.2c2.6-3.4 6.6-3.9 9.9-2.2-3.1-.2-5.6.8-7.3 2.6 2.9-.9 5.9.1 7.6 2.6-2.6-1.2-5.3-1.2-7.4.1 1.2 1.6 1.7 3.6 1.3 5.6-.6-2-1.8-3.6-3.3-4.6-.1 4.9.9 10 2.6 14.5h-2.3c-1.4-4.3-2.2-9-2-13.8-1.6 1-2.8 2.7-3.3 4.6-.5-2 .1-4 1.3-5.6-2.1-1.3-4.8-1.3-7.4-.1 1.7-2.5 4.7-3.5 7.6-2.6C8.2 8.1 5.7 7.1 2.6 7.3c3.3-1.7 7.2-1.2 9.8 2.1-.1-2.6 1.4-5.3 4-6.6-1.3 1.6-2 3.6-1.8 6.4z"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M5 7h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9L5 7zm3 0V6a4 4 0 0 1 8 0v1"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-7.5 8a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-5-5 5 5-5 5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-zoom" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm9 2-4-4M11 8v6M8 11h6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5v-9z"/><circle cx="8.5" cy="9.5" r="1" fill="currentColor"/><circle cx="12" cy="9.5" r="1" fill="currentColor"/><circle cx="15.5" cy="9.5" r="1" fill="currentColor"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9L12 2.5zm6.5 12.5.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6l.1 6.5L15 12 3.5 13.9z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21zm0-9a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></symbol>
+  <symbol id="i-cup" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9zm13 1h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3m4-3v3"/></symbol>
+  <symbol id="i-dish" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M3 17h18M5 17a7 7 0 0 1 14 0M12 7V5m-2 0h4"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 8h16l-1 12H5L4 8zm4 0a4 4 0 0 1 8 0"/></symbol>
+  <symbol id="i-cash" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 7h18v10H3zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 10v4m12-4v4"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" d="M3 6h18v12H3zM3 10h18M7 15h4"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 7h15a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7zm0 0 11-3v3m1 7h4"/></symbol>
+  <symbol id="i-scissors" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm0 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm2.1-13.9L20 18M8.1 16.9 20 6"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 11h16v9H4zm-1-4h18v4H3zm9 0v13M12 7S10.5 3 8 3.5 8.5 7 12 7zm0 0s1.5-4 4-3.5S15.5 7 12 7z"/></symbol>
+  <symbol id="i-needle" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M19 5 6 18l-2 2m15-15a1.5 1.5 0 1 0-2-2l-1 3M9 9c-4 1-5 4-3 6s5 1 6-3"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15M5 19l7-7"/></symbol>
+  <!-- Market aisle icons (fallback for market products without a photo, on every page) -->
+  <symbol id="i-m-water" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M10 2.5h4v2.2l1.6 2.3v13a1.5 1.5 0 0 1-1.5 1.5H9.9a1.5 1.5 0 0 1-1.5-1.5V7l1.6-2.3zM8.4 11h7.2m-7.2 5h7.2"/></symbol>
+  <symbol id="i-m-can" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M8 4.5h8l1 2v11.5l-1 2H8l-1-2V6.5zM7 7h10M7 17h10M11 3.5h2"/></symbol>
+  <symbol id="i-m-juice" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" d="M8 7h8l-.9 13a1.2 1.2 0 0 1-1.2 1.1h-3.8A1.2 1.2 0 0 1 8.9 20zM12 7l2-4.5h2.5M8.3 11.5h7.4"/></symbol>
+  <symbol id="i-m-bolt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M13.5 2.5 5.5 13.5h6l-1 8 8-11h-6z"/></symbol>
+  <symbol id="i-m-protein" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M3 12h2m14 0h2M5 8.5v7M19 8.5v7M7.5 6.5v11M16.5 6.5v11M7.5 12h9"/></symbol>
+  <symbol id="i-m-chips" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6 3.5h12l-1 3 1 11-1 3H7l-1-3 1-11zM9.5 11.5c1.2-1.5 3.8-1.5 5 0-1.2 1.5-3.8 1.5-5 0z"/></symbol>
+  <symbol id="i-m-choc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6 3.5h12v17H6zM6 9h12M6 14.5h12M12 3.5v17"/></symbol>
+  <symbol id="i-m-cookie" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M20.5 12.5A8.5 8.5 0 1 1 11.5 3.5a3 3 0 0 0 3.2 3.4 3 3 0 0 0 3.4 3.4 3 3 0 0 0 2.4 2.2zM9 10h.01M8.5 15h.01M13 14h.01M15.5 16.5h.01"/></symbol>
+  <symbol id="i-m-candy" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M9 9a4.2 4.2 0 1 1 6 6 4.2 4.2 0 0 1-6-6zM9 9 5.5 5.5 3 7l1 2.5L9 9zm6 6 3.5 3.5L21 17l-1-2.5L15 15z"/></symbol>
+  <symbol id="i-m-ice" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M7 10a5 5 0 0 1 10 0zm0 0 5 11.5L17 10"/></symbol>
+  <symbol id="i-m-bowl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0zM8 8.5c0-1.5 1-1.5 1-3M12 8.5c0-1.5 1-1.5 1-3M16 8.5c0-1.5 1-1.5 1-3"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zm9 2-4-4"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-13v4.5l3 2"/></symbol>
+  <symbol id="i-tea" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 8h11l-1.3 10.2A2 2 0 0 1 13.7 20H9.3a2 2 0 0 1-2-1.8L6 8zm11 2h1.5a2 2 0 0 1 0 4h-2M10 4.5c-.8.9.8 1.6 0 2.5M13 4.5c-.8.9.8 1.6 0 2.5"/></symbol>
+  <symbol id="i-ice" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 6l2.5-1.5M9.5 19.5 12 18l2.5 1.5"/></symbol>
+  <symbol id="i-mint" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 21V10m0 0c0-4 2.5-6.5 7-7-.3 4.4-2.8 7-7 7zm0 4c0-3.3-2.2-5.4-6-5.8.3 3.6 2.4 5.8 6 5.8z"/></symbol>
+  <symbol id="i-glass" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6 4h12l-1.6 15a1.8 1.8 0 0 1-1.8 1.6H9.4a1.8 1.8 0 0 1-1.8-1.6L6 4zm.6 5.5h10.8M14 4l2.5-2"/></symbol>
+  <symbol id="i-frappe" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6.5 10h11l-1.4 9.4a1.8 1.8 0 0 1-1.8 1.6H9.7a1.8 1.8 0 0 1-1.8-1.6L6.5 10zM6 10c0-2.5 2.5-3.2 3.5-3.2C10 4.8 11 4 12 4s2 .8 2.5 2.8c1 0 3.5.7 3.5 3.2M13 4l1.5-2.5"/></symbol>
+  <symbol id="i-shake" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M7 9h10l-1.5 11h-7L7 9zm-.5 0a5.5 4 0 0 1 11 0M12 5V2.5l2.5-1"/><circle cx="12" cy="5.5" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-fruit" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 8c-3-2-7.5-.5-7.5 4.5S8 21 12 19.5c4 1.5 7.5-2 7.5-7S15 6 12 8zm0 0c0-2 1-3.5 3-4.5M12 8c-.8-1.2-2.2-1.8-3.6-1.6"/></symbol>
+  <symbol id="i-steam" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="M8 20c-1.5-1.8 1.5-3.2 0-5s1.5-3.2 0-5M12 20c-1.5-1.8 1.5-3.2 0-5s1.5-3.2 0-5s1.5-3.2 0-5M16 20c-1.5-1.8 1.5-3.2 0-5s1.5-3.2 0-5"/></symbol>
+  <symbol id="i-choc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M5 4h14v16H5zM5 9.3h14M5 14.6h14M9.7 4v16M14.3 4v16"/></symbol>
+</svg>
+
+<a class="oz-skip" href="#oz-main"><span data-ar>تخطَّ إلى المحتوى</span><span data-en>Skip to content</span></a>
+
+<!-- ================= 01 · NAVBAR ================= -->
+<header class="oz-nav" id="oz-nav">
+  <div class="oz-wrap oz-nav__in">
+    <a class="oz-brand" href="/" aria-label="Oasis Plaza">OASIS<svg aria-hidden="true"><use href="#i-palm"/></svg><b>PLAZA</b></a>
+    <nav class="oz-nav__links" aria-label="Main">
+      <a href="/"><span data-ar>الرئيسية</span><span data-en>Home</span></a>
+      <a href="/restaurant"><span data-ar>المطعم</span><span data-en>Restaurant</span></a>
+      <a href="/cafe" aria-current="page"><span data-ar>الكافيه</span><span data-en>Café</span></a>
+      <a href="/market"><span data-ar>الماركت</span><span data-en>Market</span></a>
+      <a href="/about"><span data-ar>اكتشف الواحة</span><span data-en>Discover Oasis</span></a>
+    </nav>
+    <div class="oz-nav__tools">
+      <div class="oz-pillsel" role="group" aria-label="Language / اللغة">
+        <button type="button" data-set-lang="ar" aria-pressed="true">ع</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <label class="oz-cur"><span class="oz-sr"><span data-ar>العملة</span><span data-en>Currency</span></span>
+        <select data-currency-select>
+          <option value="SAR">SAR · ر.س</option>
+          <option value="USD">USD · $</option>
+          <option value="EGP">EGP · ج.م</option>
+        </select>
+      </label>
+      <div class="oz-acctwrap oz-acct" data-auth-root>
+        <button type="button" class="oz-icon-btn" data-account-btn aria-haspopup="true" aria-expanded="false">
+          <svg aria-hidden="true"><use href="#i-user"/></svg><i class="oz-dot"></i>
+          <span class="oz-sr" data-account-label></span>
+        </button>
+        <div class="oz-acctmenu" data-account-menu role="menu">
+          <p><span data-ar>أنت مسجّل الدخول</span><span data-en>You are signed in</span></p>
+          <button type="button" role="menuitem" data-logout><span data-ar>تسجيل الخروج</span><span data-en>Sign out</span></button>
+        </div>
+      </div>
+      <button type="button" class="oz-icon-btn" data-open-cart aria-controls="oz-drawer">
+        <svg aria-hidden="true"><use href="#i-cart"/></svg>
+        <span class="oz-badge" data-cart-count aria-hidden="true">0</span>
+        <span class="oz-sr" data-cart-label><span data-ar>سلة المشتريات</span><span data-en>Shopping cart</span></span>
+      </button>
+      <button type="button" class="oz-icon-btn oz-burger" data-burger aria-controls="oz-mm" aria-expanded="false">
+        <span class="oz-sr"><span data-ar>القائمة</span><span data-en>Menu</span></span>
+        <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="oz-mm" id="oz-mm" aria-hidden="true">
+  <div class="oz-mm__scrim" data-close-mm></div>
+  <div class="oz-mm__panel" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="oz-mm__top">
+      <a class="oz-brand" href="/" style="color:#fff">OASIS<svg aria-hidden="true"><use href="#i-palm"/></svg><b>PLAZA</b></a>
+      <button type="button" class="oz-icon-btn" data-close-mm style="color:#fff"><svg aria-hidden="true"><use href="#i-x"/></svg><span class="oz-sr"><span data-ar>إغلاق</span><span data-en>Close</span></span></button>
+    </div>
+    <nav class="oz-mm__links" aria-label="Mobile">
+      <a href="/" style="--i:0"><span><span data-ar>الرئيسية</span><span data-en>Home</span></span><small>01</small></a>
+      <a href="/restaurant" style="--i:1"><span><span data-ar>المطعم</span><span data-en>Restaurant</span></span><small>02</small></a>
+      <a href="/cafe" style="--i:2" aria-current="page"><span><span data-ar>الكافيه</span><span data-en>Café</span></span><small>03</small></a>
+      <a href="/market" style="--i:3"><span><span data-ar>الماركت</span><span data-en>Market</span></span><small>04</small></a>
+      <a href="/about" style="--i:4"><span><span data-ar>اكتشف الواحة</span><span data-en>Discover Oasis</span></span><small>05</small></a>
+    </nav>
+    <div class="oz-mm__ctrl">
+      <label><span data-ar>اللغة</span><span data-en>Language</span></label>
+      <div class="oz-pillsel" role="group" aria-label="Language">
+        <button type="button" data-set-lang="ar" aria-pressed="true">العربية</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+      </div>
+      <label><span data-ar>عملة العرض</span><span data-en>Display currency</span></label>
+      <label class="oz-cur"><span class="oz-sr">Currency</span>
+        <select data-currency-select>
+          <option value="SAR">SAR · ر.س</option>
+          <option value="USD">USD · $</option>
+          <option value="EGP">EGP · ج.م</option>
+        </select>
+      </label>
+      <button type="button" class="oz-btn oz-btn--gold" data-login-btn><svg aria-hidden="true"><use href="#i-user"/></svg><span data-login-text><span data-ar>تسجيل الدخول</span><span data-en>Sign in</span></span></button>
+    </div>
+  </div>
+</div>
+
+<main id="oz-main">
+
+<!-- ================= 01 · CAFÉ HERO ================= -->
+<section class="oz-hero oz-chero oz-dark" aria-labelledby="oz-hero-title">
+  <div class="oz-hero__bg oz-media oz-media--dark" data-img="cafeHero" data-w="1400" data-sizes="100vw" data-eager data-parallax="0.25" data-parallax-mode="scroll" data-label-ar="جلسات كافيه الواحة" data-label-en="The Oasis Café lounge"><img data-static fetchpriority="high" decoding="async" alt="جلسات كافيه الواحة" sizes="100vw" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_700/oasis-plaza/venue/cafe-interior 700w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_1400/oasis-plaza/venue/cafe-interior 1400w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_1400/oasis-plaza/venue/cafe-interior"></div>
+  <div class="oz-chero__glow" aria-hidden="true"></div>
+  <div class="oz-wrap oz-hero__in oz-chero__in">
+    <div>
+      <span class="oz-hero__kicker oz-rise" style="--d:150"><i></i><span data-ar>كافيه الواحة</span><span data-en>Oasis Café</span></span>
+      <h1 id="oz-hero-title">
+        <span data-ar><span class="oz-mask"><span style="--d:300">مزاجك يبدأ</span></span><span class="oz-mask"><span style="--d:450" class="oz-gold">من أول رشفة</span></span></span>
+        <span data-en><span class="oz-mask"><span style="--d:300">Your mood starts</span></span><span class="oz-mask"><span style="--d:450" class="oz-gold">with the first sip</span></span></span>
+      </h1>
+      <p class="oz-hero__desc oz-rise" style="--d:700">
+        <span data-ar>من دفء القهوة المختصة إلى انتعاش المشروبات الباردة، اختر مشروبك واستمتع بلحظتك.</span>
+        <span data-en>From the warmth of specialty coffee to the freshness of cold drinks, choose your drink and enjoy the moment.</span>
+      </p>
+      <div class="oz-hero__ctas oz-rise" style="--d:880">
+        <a class="oz-btn oz-btn--gold" href="#oz-menu" data-scroll="oz-menu"><span data-ar>استكشف المنيو</span><span data-en>Explore the menu</span><svg class="oz-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="oz-btn oz-btn--light" href="#oz-mood" data-scroll="oz-mood"><svg aria-hidden="true"><use href="#i-spark"/></svg><span data-ar>وش يناسب مزاجك؟</span><span data-en>What suits your mood?</span></a>
+      </div>
+      <div class="oz-hero__meta oz-rise" style="--d:1050">
+        <span><svg aria-hidden="true"><use href="#i-cup"/></svg><span data-ar>قهوة ساخنة ومثلجة</span><span data-en>Hot &amp; iced coffee</span></span>
+        <span><svg aria-hidden="true"><use href="#i-mint"/></svg><span data-ar>موهيتو وشاي مثلج</span><span data-en>Mojitos &amp; iced tea</span></span>
+        <span><svg aria-hidden="true"><use href="#i-shake"/></svg><span data-ar>فرابيه، ميلك شيك وسموذي</span><span data-en>Frappés, shakes &amp; smoothies</span></span>
+        <span><svg aria-hidden="true"><use href="#i-clock"/></svg><span data-ar>من 10 صباحًا إلى 12 منتصف الليل</span><span data-en>10 AM to 12 midnight</span></span>
+      </div>
+    </div>
+    <div class="oz-chero__cups" aria-hidden="true">
+      <div class="oz-cup oz-cup--hot c1">
+        <span class="oz-steam"><i></i><i></i><i></i></span>
+        <div class="oz-media" data-img="hotSpanishLatte" data-w="400" data-sizes="260px" data-eager data-label-ar="سبانيش لاتيه" data-label-en="Spanish Latte"><img data-static fetchpriority="high" decoding="async" alt="سبانيش لاتيه" sizes="260px" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_200/oasis-plaza/cafe/spanish-latte 200w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_400/oasis-plaza/cafe/spanish-latte 400w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_400/oasis-plaza/cafe/spanish-latte"></div>
+        <span class="oz-cup__tag"><span data-ar>سبانيش لاتيه</span><span data-en>Spanish Latte</span></span>
+      </div>
+      <div class="oz-cup oz-cup--cold c2">
+        <span class="oz-drops"><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="oz-media" data-img="icedPistachioLatte" data-w="400" data-sizes="220px" data-eager data-label-ar="آيس بستاشيو لاتيه" data-label-en="Iced Pistachio Latte"><img data-static fetchpriority="high" decoding="async" alt="آيس بستاشيو لاتيه" sizes="220px" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_200/oasis-plaza/cafe/iced-pistachio-latte 200w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_400/oasis-plaza/cafe/iced-pistachio-latte 400w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_400/oasis-plaza/cafe/iced-pistachio-latte"></div>
+        <span class="oz-cup__tag"><span data-ar>آيس بستاشيو</span><span data-en>Iced Pistachio</span></span>
+      </div>
+      <div class="oz-cup oz-cup--cream c3">
+        <div class="oz-media" data-img="shakeLotus" data-w="400" data-sizes="190px" data-eager data-label-ar="ميلك شيك لوتس" data-label-en="Lotus Milkshake"><img data-static fetchpriority="high" decoding="async" alt="ميلك شيك لوتس" sizes="190px" srcset="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_200/oasis-plaza/cafe/lotus-milkshake 200w, https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_400/oasis-plaza/cafe/lotus-milkshake 400w" src="https://res.cloudinary.com/utjiont5/image/upload/f_auto,q_auto,c_limit,w_400/oasis-plaza/cafe/lotus-milkshake"></div>
+        <span class="oz-cup__tag"><span data-ar>ميلك شيك لوتس</span><span data-en>Lotus Shake</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="oz-scrollcue" aria-hidden="true">SCROLL</div>
+</section>
+
+<!-- ================= 02 · FEATURED DRINKS ================= -->
+<section class="oz-sec oz-picks oz-cpicks" id="oz-featured" aria-labelledby="oz-picks-title">
+  <div class="oz-wrap">
+    <div class="oz-head">
+      <div>
+        <span class="oz-eyebrow oz-rv"><span data-ar>من منيو الكافيه</span><span data-en>From the café menu</span></span>
+        <h2 class="oz-h2 oz-rv" style="--i:1" id="oz-picks-title"><span data-ar>اختيارات تستاهل التجربة</span><span data-en>Drinks worth trying</span></h2>
+      </div>
+      <p class="oz-lead oz-rv" style="--i:2"><span data-ar>نكهات مختلفة، وكل رشفة لها حكاية.</span><span data-en>Different flavours, and every sip has a story.</span></p>
+    </div>
+    <div class="oz-grid" data-picks aria-live="polite"></div>
+    <p class="oz-note" data-price-note></p>
+  </div>
+</section>
+
+<!-- ================= 03 · MOOD RECOMMENDER ================= -->
+<section class="oz-sec oz-moodsec oz-dark" id="oz-mood" aria-labelledby="oz-mood-title">
+  <div class="oz-wrap oz-moodsec__in">
+    <div class="oz-moodsec__intro">
+      <span class="oz-eyebrow oz-rv"><span data-ar>دليل المزاج</span><span data-en>Mood guide</span></span>
+      <h2 class="oz-h2 oz-rv" style="--i:1" id="oz-mood-title"><span data-ar>وش يناسب مزاجك اليوم؟</span><span data-en>What suits your mood today?</span></h2>
+      <p class="oz-lead oz-rv" style="--i:2"><span data-ar>ثلاث أسئلة سريعة، ونطلع لك أنسب مشروبات من منيو الكافيه. بدون تسجيل دخول.</span><span data-en>Three quick questions and we'll pick the best drinks from the café menu for you. No sign-in needed.</span></p>
+    </div>
+    <div class="oz-mood oz-rv oz-rv--zoom" data-mood aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= 04 · FULL MENU ================= -->
+<section class="oz-sec oz-menu oz-cmenu" id="oz-menu" aria-labelledby="oz-menu-title">
+  <div class="oz-wrap">
+    <div class="oz-head">
+      <div>
+        <span class="oz-eyebrow oz-rv"><span data-ar>منيو الكافيه</span><span data-en>Café menu</span></span>
+        <h2 class="oz-h2 oz-rv" style="--i:1" id="oz-menu-title"><span data-ar>كل مشروباتنا في مكان واحد</span><span data-en>All our drinks in one place</span></h2>
+      </div>
+      <p class="oz-lead oz-rv" style="--i:2"><span data-ar>اختر القسم، ابحث باسم المشروب أو مكوناته، ورتّب على كيفك.</span><span data-en>Pick a section, search by name or ingredient, and sort your way.</span></p>
+    </div>
+  </div>
+  <div class="oz-mbar">
+    <div class="oz-wrap">
+      <div class="oz-mbar__cats" role="tablist" aria-label="أقسام المنيو" data-al-ar="أقسام المنيو" data-al-en="Menu sections" data-menu-cats></div>
+    </div>
+  </div>
+  <div class="oz-wrap">
+    <div class="oz-mtools">
+      <form class="oz-msearch" role="search" data-menu-form>
+        <svg aria-hidden="true"><use href="#i-search"/></svg>
+        <label class="oz-sr" for="oz-msearch"><span data-ar>ابحث في المنيو</span><span data-en>Search the menu</span></label>
+        <input id="oz-msearch" type="search" maxlength="60" autocomplete="off" data-menu-search placeholder="وش ودّك تشرب اليوم؟" data-ph-ar="وش ودّك تشرب اليوم؟" data-ph-en="What would you like to drink today?">
+        <button type="button" class="oz-msearch__x" data-search-clear aria-label="مسح البحث" data-al-ar="مسح البحث" data-al-en="Clear search"><svg aria-hidden="true"><use href="#i-x"/></svg></button>
+      </form>
+      <div class="oz-ctemp" role="group" aria-label="الحرارة" data-al-ar="الحرارة" data-al-en="Temperature">
+        <button type="button" data-temp="all" aria-pressed="true"><span data-ar>الكل</span><span data-en>All</span></button>
+        <button type="button" data-temp="hot" aria-pressed="false"><svg aria-hidden="true"><use href="#i-steam"/></svg><span data-ar>ساخن</span><span data-en>Hot</span></button>
+        <button type="button" data-temp="cold" aria-pressed="false"><svg aria-hidden="true"><use href="#i-ice"/></svg><span data-ar>بارد</span><span data-en>Cold</span></button>
+      </div>
+      <div class="oz-msort">
+        <label for="oz-mprice"><span data-ar>السعر</span><span data-en>Price</span></label>
+        <select id="oz-mprice" data-menu-price>
+          <option value="all" data-ar-t="كل الأسعار" data-en-t="All prices">كل الأسعار</option>
+          <option value="lt20" data-ar-t="أقل من 20 ر.س" data-en-t="Under SAR 20">أقل من 20 ر.س</option>
+          <option value="20to23" data-ar-t="من 20 إلى 23 ر.س" data-en-t="SAR 20 to 23">من 20 إلى 23 ر.س</option>
+          <option value="gte24" data-ar-t="24 ر.س وأكثر" data-en-t="SAR 24 and up">24 ر.س وأكثر</option>
+        </select>
+      </div>
+      <div class="oz-msort">
+        <label for="oz-msort"><span data-ar>الترتيب</span><span data-en>Sort</span></label>
+        <select id="oz-msort" data-menu-sort>
+          <option value="default" data-ar-t="ترتيب المنيو" data-en-t="Menu order">ترتيب المنيو</option>
+          <option value="price-asc" data-ar-t="السعر: من الأقل للأعلى" data-en-t="Price: low to high">السعر: من الأقل للأعلى</option>
+          <option value="price-desc" data-ar-t="السعر: من الأعلى للأقل" data-en-t="Price: high to low">السعر: من الأعلى للأقل</option>
+          <option value="alpha" data-ar-t="أبجديًا" data-en-t="Alphabetical">أبجديًا</option>
+        </select>
+      </div>
+      <button type="button" class="oz-btn oz-btn--ghost oz-btn--sm" data-menu-reset-top hidden><svg aria-hidden="true"><use href="#i-x"/></svg><span data-ar>مسح الفلاتر</span><span data-en>Clear filters</span></button>
+    </div>
+    <p class="oz-mcount" data-menu-count aria-live="polite"></p>
+    <div class="oz-cgrid" data-menu-grid></div>
+    <div class="oz-empty" data-menu-empty hidden></div>
+    <div class="oz-center" style="margin-top:28px"><button type="button" class="oz-btn oz-btn--ghost" data-menu-more hidden></button></div>
+    <div data-menu-sentinel aria-hidden="true" style="height:1px"></div>
+    <p class="oz-note"><span data-ar>الأحجام والأسعار كما في منيو كافيه الواحة. الأسعار بالريال السعودي، وأي عملة ثانية للعرض فقط.</span><span data-en>Sizes and prices as listed on the Oasis Café menu. Prices are in Saudi Riyals; other currencies are for display only.</span></p>
+  </div>
+</section>
+
+<!-- ================= 05 · COMPLETE YOUR ORDER ================= -->
+<section class="oz-sec oz-recs" aria-labelledby="oz-recs-title">
+  <div class="oz-wrap">
+    <div class="oz-head">
+      <div>
+        <span class="oz-eyebrow oz-rv"><span data-ar>المطعم والكافيه بسلة وحدة</span><span data-en>Restaurant &amp; café, one cart</span></span>
+        <h2 class="oz-h2 oz-rv" style="--i:1" id="oz-recs-title"><span data-ar>كمّل طلبك بمشروب يضبط مزاجك</span><span data-en>Complete your order with the right drink</span></h2>
+      </div>
+      <p class="oz-lead oz-rv" style="--i:2" data-recs-sub></p>
+    </div>
+    <div class="oz-rgrid" data-recs aria-live="polite"></div>
+    <div style="margin-top:26px" class="oz-rv"><a class="oz-btn oz-btn--ghost oz-btn--sm" href="/restaurant"><span data-ar>تصفح منيو المطعم</span><span data-en>Browse the restaurant menu</span><svg class="oz-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ================= 06 · CAFÉ ATMOSPHERE ================= -->
+<section class="oz-sec oz-gal oz-catmo" aria-labelledby="oz-gal-title">
+  <div class="oz-wrap">
+    <div class="oz-head">
+      <div>
+        <span class="oz-eyebrow oz-rv"><span data-ar>أجواء الكافيه</span><span data-en>Café atmosphere</span></span>
+        <h2 class="oz-h2 oz-rv" style="--i:1" id="oz-gal-title"><span data-ar>مكانك المفضّل لكل لحظة</span><span data-en>Your favourite spot for every moment</span></h2>
+      </div>
+      <p class="oz-lead oz-rv" style="--i:2"><span data-ar>قهوتك، جلستك، ولحظتك الخاصة.</span><span data-en>Your coffee, your seat, your moment.</span></p>
+    </div>
+    <div class="oz-gal__grid oz-cgal" data-gallery></div>
+    <div style="margin-top:30px" class="oz-rv"><a class="oz-btn oz-btn--gold" href="/about"><span data-ar>تعرّف على أواسيس بلازا</span><span data-en>Discover Oasis Plaza</span><svg class="oz-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+  </div>
+</section>
+
+<!-- ================= PRICE LIST + QUICK ANSWERS (generated by tools/src/seo.py) ================= -->
+<section class="oz-sec oz-facts" id="facts" aria-labelledby="oz-facts-title">
+  <div class="oz-wrap">
+    <h2 class="oz-h2" id="oz-facts-title"><span data-ar>أسعار منيو كافيه أواسيس بلازا في الخرج</span><span data-en>Oasis Plaza Café menu prices, Al Kharj</span></h2>
+    <p class="oz-lead"><span data-ar>كافيه الواحة داخل أواسيس بلازا في الخرج. المنيو يشمل: المشروبات الساخنة، القهوة المثلجة، موهيتو وشاي مثلج، فرابيه، ميلك شيك، سموذي وعصائر. أسعار المشروبات من 7 إلى 27 ر.س.</span><span data-en>Oasis Café is inside Oasis Plaza in Al Kharj. The menu covers: Hot drinks, Iced coffee, Mojitos &amp; iced tea, Frappés, Milkshakes, Smoothies &amp; juices. Drinks cost 7 to 27 SAR.</span></p>
+    <p class="oz-lead"><a href="/restaurant"><span data-ar>منيو المطعم</span><span data-en>Restaurant menu</span></a> · <a href="/about"><span data-ar>العنوان والتواصل</span><span data-en>Location and contact</span></a></p>
+<div class="oz-facts__cols">
+<details><summary><h3><span data-ar>أسعار المشروبات الساخنة</span><span data-en>Hot drinks prices</span></h3></summary><ul><li><span><span data-ar>شاي أخضر بالليمون</span><span data-en>Green Lemon Tea</span></span><b><span data-ar>وسط 7 / كبير 11 ر.س</span><span data-en>M 7 / L 11 SAR</span></b></li><li><span><span data-ar>شاي أحمر</span><span data-en>Red Tea</span></span><b><span data-ar>وسط 7 / كبير 11 ر.س</span><span data-en>M 7 / L 11 SAR</span></b></li><li><span><span data-ar>كراميل ماكياتو</span><span data-en>Caramel Macchiato</span></span><b><span data-ar>وسط 19 / كبير 23 ر.س</span><span data-en>M 19 / L 23 SAR</span></b></li><li><span><span data-ar>هوت موكا</span><span data-en>Hot Mocha</span></span><b><span data-ar>وسط 19 / كبير 23 ر.س</span><span data-en>M 19 / L 23 SAR</span></b></li><li><span><span data-ar>وايت شوكليت موكا</span><span data-en>White Chocolate Mocha</span></span><b><span data-ar>وسط 19 / كبير 23 ر.س</span><span data-en>M 19 / L 23 SAR</span></b></li><li><span><span data-ar>سبانيش لاتيه</span><span data-en>Spanish Latte</span></span><b><span data-ar>وسط 19 / كبير 23 ر.س</span><span data-en>M 19 / L 23 SAR</span></b></li><li><span><span data-ar>فانيلا لاتيه</span><span data-en>Vanilla Latte</span></span><b><span data-ar>وسط 19 / كبير 23 ر.س</span><span data-en>M 19 / L 23 SAR</span></b></li><li><span><span data-ar>لاتيه</span><span data-en>Latte</span></span><b><span data-ar>وسط 18 / كبير 22 ر.س</span><span data-en>M 18 / L 22 SAR</span></b></li><li><span><span data-ar>كابتشينو</span><span data-en>Cappuccino</span></span><b><span data-ar>وسط 18 / كبير 22 ر.س</span><span data-en>M 18 / L 22 SAR</span></b></li><li><span><span data-ar>أمريكانو</span><span data-en>Americano</span></span><b><span data-ar>وسط 16 / كبير 20 ر.س</span><span data-en>M 16 / L 20 SAR</span></b></li><li><span><span data-ar>إسبريسو</span><span data-en>Espresso</span></span><b><span data-ar>11 ر.س</span><span data-en>11 SAR</span></b></li><li><span><span data-ar>V60</span><span data-en>V60</span></span><b><span data-ar>12 ر.س</span><span data-en>12 SAR</span></b></li></ul></details>
+<details><summary><h3><span data-ar>أسعار القهوة المثلجة</span><span data-en>Iced coffee prices</span></h3></summary><ul><li><span><span data-ar>آيس كراميل ماكياتو</span><span data-en>Iced Caramel Macchiato</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li><li><span><span data-ar>آيس وايت موكا</span><span data-en>Iced White Mocha</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li><li><span><span data-ar>آيس لوتس لاتيه</span><span data-en>Iced Lotus Latte</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li><li><span><span data-ar>آيس سبانيش لاتيه</span><span data-en>Iced Spanish Latte</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li><li><span><span data-ar>آيس V60</span><span data-en>Iced V60</span></span><b><span data-ar>وسط 14 ر.س</span><span data-en>M 14 SAR</span></b></li><li><span><span data-ar>آيس بستاشيو لاتيه</span><span data-en>Iced Pistachio Latte</span></span><b><span data-ar>وسط 25 / كبير 27 ر.س</span><span data-en>M 25 / L 27 SAR</span></b></li><li><span><span data-ar>آيس فانيلا لاتيه</span><span data-en>Iced Vanilla Latte</span></span><b><span data-ar>وسط 21 / كبير 25 ر.س</span><span data-en>M 21 / L 25 SAR</span></b></li><li><span><span data-ar>آيس أمريكانو</span><span data-en>Iced Americano</span></span><b><span data-ar>وسط 18 / كبير 21 ر.س</span><span data-en>M 18 / L 21 SAR</span></b></li></ul></details>
+<details><summary><h3><span data-ar>أسعار موهيتو وشاي مثلج</span><span data-en>Mojitos &amp; iced tea prices</span></h3></summary><ul><li><span><span data-ar>موهيتو خوخ</span><span data-en>Peach Mojito</span></span><b><span data-ar>وسط 23 / كبير 25 ر.س</span><span data-en>M 23 / L 25 SAR</span></b></li><li><span><span data-ar>موهيتو باشن فروت</span><span data-en>Passion Mojito</span></span><b><span data-ar>وسط 23 / كبير 25 ر.س</span><span data-en>M 23 / L 25 SAR</span></b></li><li><span><span data-ar>موهيتو فراولة</span><span data-en>Strawberry Mojito</span></span><b><span data-ar>وسط 23 / كبير 25 ر.س</span><span data-en>M 23 / L 25 SAR</span></b></li><li><span><span data-ar>شاي صن رايز</span><span data-en>Sunrise Tea</span></span><b><span data-ar>وسط 21 / كبير 25 ر.س</span><span data-en>M 21 / L 25 SAR</span></b></li><li><span><span data-ar>شاي باشن فروت مثلج</span><span data-en>Passion Iced Tea</span></span><b><span data-ar>وسط 21 / كبير 25 ر.س</span><span data-en>M 21 / L 25 SAR</span></b></li><li><span><span data-ar>شاي خوخ مثلج</span><span data-en>Peach Iced Tea</span></span><b><span data-ar>وسط 21 / كبير 25 ر.س</span><span data-en>M 21 / L 25 SAR</span></b></li><li><span><span data-ar>كركديه مثلج</span><span data-en>Iced Hibiscus</span></span><b><span data-ar>وسط 21 / كبير 25 ر.س</span><span data-en>M 21 / L 25 SAR</span></b></li></ul></details>
+<details><summary><h3><span data-ar>أسعار فرابيه</span><span data-en>Frappés prices</span></h3></summary><ul><li><span><span data-ar>فرابيه شوكولاتة</span><span data-en>Chocolate Frappe</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li><li><span><span data-ar>فرابيه كراميل</span><span data-en>Caramel Frappe</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li><li><span><span data-ar>فرابيه قهوة كلاسيك</span><span data-en>Frappe Coffee</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li></ul></details>
+<details><summary><h3><span data-ar>أسعار ميلك شيك</span><span data-en>Milkshakes prices</span></h3></summary><ul><li><span><span data-ar>ميلك شيك موز وزبدة الفول السوداني</span><span data-en>Banana Peanut Butter Milkshake</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li><li><span><span data-ar>ميلك شيك فانيليا</span><span data-en>Vanilla Milkshake</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li><li><span><span data-ar>ميلك شيك مانجو</span><span data-en>Mango Milkshake</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li><li><span><span data-ar>ميلك شيك لوتس</span><span data-en>Lotus Milkshake</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li><li><span><span data-ar>ميلك شيك أوريو</span><span data-en>Oreo Milkshake</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li><li><span><span data-ar>ميلك شيك ريسز</span><span data-en>Reese's Milkshake</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li></ul></details>
+<details><summary><h3><span data-ar>أسعار سموذي وعصائر</span><span data-en>Smoothies &amp; juices prices</span></h3></summary><ul><li><span><span data-ar>سموذي فراولة وأناناس</span><span data-en>Strawberry Pineapple Smoothie</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li><li><span><span data-ar>سموذي أناناس ومانجو</span><span data-en>Pineapple Mango Smoothie</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li><li><span><span data-ar>سموذي أناناس وموز</span><span data-en>Pineapple Banana Smoothie</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li><li><span><span data-ar>سموذي فراولة وموز</span><span data-en>Strawberry Banana Smoothie</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li><li><span><span data-ar>عصير وسموذي فراولة</span><span data-en>Strawberry Juice &amp; Smoothie</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li><li><span><span data-ar>عصير وسموذي مانجو</span><span data-en>Mango Juice &amp; Smoothie</span></span><b><span data-ar>وسط 22 / كبير 26 ر.س</span><span data-en>M 22 / L 26 SAR</span></b></li></ul></details>
+<details><summary><h3><span data-ar>أسعار إضافات بروتين</span><span data-en>Protein add-ons prices</span></h3></summary><ul><li><span><span data-ar>واي بروتين فراولة</span><span data-en>Whey Protein Strawberry</span></span><b><span data-ar>6 ر.س</span><span data-en>6 SAR</span></b></li><li><span><span data-ar>واي بروتين فانيليا</span><span data-en>Whey Protein Vanilla</span></span><b><span data-ar>6 ر.س</span><span data-en>6 SAR</span></b></li><li><span><span data-ar>واي بروتين شوكولاتة</span><span data-en>Whey Protein Chocolate</span></span><b><span data-ar>6 ر.س</span><span data-en>6 SAR</span></b></li></ul></details>
+</div>
+    <h3 class="oz-facts__sub"><span data-ar>أسئلة سريعة</span><span data-en>Quick answers</span></h3>
+<div class="oz-facts__cols">
+<details><summary><h3><span data-ar>وين موقع أواسيس بلازا في الخرج؟</span><span data-en>Where is Oasis Plaza in Al Kharj?</span></h3></summary><p><span data-ar>4087 شارع جرير، حي قاعدة الأمير سلطان الجوية، الخرج 16462. العنوان المختصر OAPA4087.</span><span data-en>4087 Jarir St, Prince Sultan Air Base district, Al Kharj 16462. Short address OAPA4087.</span></p></details>
+<details><summary><h3><span data-ar>وش مواعيد عمل أواسيس بلازا؟</span><span data-en>What are the Oasis Plaza opening hours?</span></h3></summary><p><span data-ar>يوميًا من 10 صباحًا إلى 12 منتصف الليل.</span><span data-en>Daily, 10 AM to 12 midnight.</span></p></details>
+<details><summary><h3><span data-ar>كيف أتواصل مع أواسيس بلازا؟</span><span data-en>How do I contact Oasis Plaza?</span></h3></summary><p><span data-ar>اتصل على <a href="tel:+966500088700"><bdi dir="ltr">+966 50 008 8700</bdi></a> أو راسلنا على <a href="mailto:info@zndco.com"><bdi dir="ltr">info@zndco.com</bdi></a>.</span><span data-en>Call <a href="tel:+966500088700"><bdi dir="ltr">+966 50 008 8700</bdi></a> or email <a href="mailto:info@zndco.com"><bdi dir="ltr">info@zndco.com</bdi></a>.</span></p></details>
+<details><summary><h3><span data-ar>هل فيه توصيل؟</span><span data-en>Is there delivery?</span></h3></summary><p><span data-ar>التوصيل غير متاح من الموقع حاليًا، والطلب للاستلام من الفرع.</span><span data-en>Delivery isn't available through the website yet. Orders are for pickup at the branch.</span></p></details>
+</div>
+  </div>
+</section>
+
+<!-- ================= 07 · AI ASSISTANT ================= -->
+<section class="oz-sec oz-ai" aria-labelledby="oz-ai-title">
+  <div class="oz-wrap oz-ai__in">
+    <div>
+      <span class="oz-eyebrow oz-rv"><span data-ar>مساعد الواحة</span><span data-en>Oasis Assistant</span></span>
+      <h2 class="oz-h2 oz-rv" style="--i:1" id="oz-ai-title"><span data-ar>محتار وش تشرب؟</span><span data-en>Not sure what to drink?</span></h2>
+      <p class="oz-lead oz-rv" style="--i:2"><span data-ar>اسأل مساعد الواحة عن المشروبات ومكوناتها وأسعارها، وهو يقترح لك اللي يناسب ذوقك.</span><span data-en>Ask the Oasis Assistant about our drinks, their ingredients and prices, and it will suggest what suits your taste.</span></p>
+      <div class="oz-ai__chips oz-rv" style="--i:3" data-ai-chips></div>
+      <div style="margin-top:28px" class="oz-rv" ><button type="button" class="oz-btn oz-btn--gold" data-open-chat><svg aria-hidden="true"><use href="#i-spark"/></svg><span data-ar>اسأل مساعد الواحة</span><span data-en>Ask the Oasis Assistant</span></button></div>
+    </div>
+    <div class="oz-ai__demo oz-rv oz-rv--zoom" aria-hidden="true">
+      <div class="oz-ai__bubble a"><span data-ar>ياهلا فيك! ☕ وش ودّك تشرب اليوم؟</span><span data-en>Welcome! ☕ What would you like to drink today?</span></div>
+      <div class="oz-ai__bubble u"><span data-ar>وش عندكم بأقل من 20 ريال؟</span><span data-en>What do you have under 20 SAR?</span></div>
+      <div class="oz-ai__bubble a"><span data-ar>عندنا مثلًا أمريكانو (وسط 16 ر.س)، لاتيه وكابتشينو (وسط 18 ر.س)، وآيس V60 بـ 14 ر.س.</span><span data-en>For example Americano (Medium 16 SAR), Latte and Cappuccino (Medium 18 SAR), and Iced V60 at 14 SAR.</span></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- Mobile sticky cart summary (shown only when the cart has items) -->
+<div class="oz-sticky" data-sticky-cart hidden>
+  <button type="button" class="oz-sticky__btn" data-open-cart>
+    <svg aria-hidden="true"><use href="#i-cart"/></svg>
+    <span data-sticky-text></span>
+    <b><span data-ar>عرض السلة</span><span data-en>View cart</span></b>
+  </button>
+</div>
+
+
+<!-- ================= 07 · FOOTER ================= -->
+<footer class="oz-foot oz-dark">
+  <div class="oz-wrap">
+    <div class="oz-foot__grid">
+      <div>
+        <a class="oz-brand" href="/">OASIS<svg aria-hidden="true"><use href="#i-palm"/></svg><b>PLAZA</b></a>
+        <p class="oz-foot__intro"><span data-ar>مجمع واحد... كل احتياجاتكم. مطعم الواحة، كافيه الواحة، وماركت الواحة في وجهة واحدة: مذاق مميز، تسوق متكامل، وأوقات أجمل.</span><span data-en>A complete experience in one place. Oasis Restaurant, Oasis Café and Oasis Market under one roof: good food, great shopping and good times.</span></p>
+        <p class="oz-foot__loc"><svg aria-hidden="true"><use href="#i-pin"/></svg><span><span data-ar>4087 شارع جرير، حي قاعدة الأمير سلطان الجوية، الخرج 16462، المملكة العربية السعودية<br><small style="opacity:.7">العنوان المختصر: OAPA4087</small></span><span data-en>4087 Jarir St, Prince Sultan Air Base, Al Kharj 16462, Saudi Arabia<br><small style="opacity:.7">Short address: OAPA4087</small></span></span></p>
+        <ul data-contact style="margin-top:12px"><li><a href="tel:+966500088700" dir="ltr">+966 50 008 8700</a></li><li><a href="https://wa.me/966500088700" rel="noopener" target="_blank">WhatsApp</a></li><li><a href="mailto:info@zndco.com">info@zndco.com</a></li><li><span data-ar>ساعات العمل: يوميًا من 10 صباحًا إلى 12 منتصف الليل</span><span data-en>Opening hours: daily, 10 AM to 12 midnight</span></li></ul>
+      </div>
+      <div>
+        <h4><span data-ar>تصفّح</span><span data-en>Explore</span></h4>
+        <ul>
+          <li><a href="/"><span data-ar>الرئيسية</span><span data-en>Home</span></a></li>
+          <li><a href="/restaurant"><span data-ar>المطعم</span><span data-en>Restaurant</span></a></li>
+          <li><a href="/cafe"><span data-ar>الكافيه</span><span data-en>Café</span></a></li>
+          <li><a href="/market"><span data-ar>الماركت</span><span data-en>Market</span></a></li>
+          <li><a href="/about"><span data-ar>اكتشف الواحة</span><span data-en>Discover Oasis</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h4><span data-ar>خدماتنا</span><span data-en>Our services</span></h4>
+        <ul>
+          <li><span data-ar>مطاعم</span><span data-en>Food</span></li>
+          <li><span data-ar>كافيه</span><span data-en>Café</span></li>
+          <li><span data-ar>تسوق</span><span data-en>Shopping</span></li>
+          <li><span data-ar>حلاق</span><span data-en>Barber</span></li>
+          <li><span data-ar>خياطة وتطريز</span><span data-en>Tailoring &amp; embroidery</span></li>
+          <li><span data-ar>هدايا ومقتنيات</span><span data-en>Gifts &amp; souvenirs</span></li>
+        </ul>
+      </div>
+      <div class="oz-foot__ctrl">
+        <h4><span data-ar>الإعدادات</span><span data-en>Preferences</span></h4>
+        <div class="oz-pillsel" role="group" aria-label="Language">
+          <button type="button" data-set-lang="ar" aria-pressed="true">العربية</button>
+          <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+        </div>
+        <label class="oz-cur"><span class="oz-sr">Currency</span>
+          <select data-currency-select>
+            <option value="SAR">SAR · ر.س</option>
+            <option value="USD">USD · $</option>
+            <option value="EGP">EGP · ج.م</option>
+          </select>
+        </label>
+        <h4 style="margin:14px 0 4px"><span data-ar>طرق الدفع</span><span data-en>Payment methods</span></h4>
+        <div class="oz-pay" data-pay-methods></div>
+      </div>
+    </div>
+    <div class="oz-foot__bottom">
+      <span>© <span data-year></span> Oasis Plaza · <span data-ar>جميع الحقوق محفوظة</span><span data-en>All rights reserved</span></span>
+      <span data-legal></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= CART DRAWER ================= -->
+<div class="oz-scrim" data-scrim></div>
+<aside class="oz-drawer" id="oz-drawer" role="dialog" aria-modal="true" aria-labelledby="oz-cart-title" aria-hidden="true">
+  <div class="oz-drawer__head">
+    <h2 id="oz-cart-title"><span data-ar>سلتك</span><span data-en>Your cart</span></h2>
+    <button type="button" class="oz-icon-btn" data-close-cart><svg aria-hidden="true"><use href="#i-x"/></svg><span class="oz-sr"><span data-ar>إغلاق السلة</span><span data-en>Close cart</span></span></button>
+  </div>
+  <div class="oz-drawer__body" data-cart-body></div>
+  <div class="oz-drawer__foot" data-cart-foot>
+    <div class="oz-sum"><span><span data-ar>المجموع</span><span data-en>Subtotal</span></span><strong data-cart-total>—</strong></div>
+    <p class="oz-fine" data-cart-fine></p>
+    <button type="button" class="oz-btn oz-btn--block" data-open-checkout><span data-ar>مراجعة الطلب</span><span data-en>Review order</span><svg class="oz-arrow" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+  </div>
+</aside>
+
+<!-- ================= PRODUCT DETAILS MODAL ================= -->
+<div class="oz-modal" id="oz-pd" role="dialog" aria-modal="true" aria-labelledby="oz-pd-title" aria-hidden="true">
+  <div class="oz-modal__bg" data-close-modal></div>
+  <div class="oz-modal__box">
+    <button type="button" class="oz-icon-btn oz-modal__x" data-close-modal><svg aria-hidden="true"><use href="#i-x"/></svg><span class="oz-sr"><span data-ar>إغلاق</span><span data-en>Close</span></span></button>
+    <div data-pd-content></div>
+  </div>
+</div>
+
+<!-- ================= CHECKOUT MODAL ================= -->
+<div class="oz-modal" id="oz-ck" role="dialog" aria-modal="true" aria-labelledby="oz-ck-title" aria-hidden="true">
+  <div class="oz-modal__bg" data-close-modal></div>
+  <div class="oz-modal__box">
+    <button type="button" class="oz-icon-btn oz-modal__x" data-close-modal><svg aria-hidden="true"><use href="#i-x"/></svg><span class="oz-sr"><span data-ar>إغلاق</span><span data-en>Close</span></span></button>
+    <div class="oz-ck" data-ck-content></div>
+  </div>
+</div>
+
+<!-- ================= GALLERY LIGHTBOX ================= -->
+<div class="oz-lb" id="oz-lb" role="dialog" aria-modal="true" aria-label="Gallery" aria-hidden="true">
+  <button type="button" class="oz-lb__btn oz-lb__close" data-lb-close><svg aria-hidden="true"><use href="#i-x"/></svg><span class="oz-sr"><span data-ar>إغلاق</span><span data-en>Close</span></span></button>
+  <button type="button" class="oz-lb__btn oz-lb__prev" data-lb-prev><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-chev"/></svg><span class="oz-sr"><span data-ar>السابق</span><span data-en>Previous</span></span></button>
+  <figure><div class="oz-media oz-media--dark" data-lb-media></div><figcaption data-lb-cap></figcaption></figure>
+  <button type="button" class="oz-lb__btn oz-lb__next" data-lb-next><svg aria-hidden="true"><use href="#i-chev"/></svg><span class="oz-sr"><span data-ar>التالي</span><span data-en>Next</span></span></button>
+</div>
+
+<!-- ================= CHATBOT ================= -->
+<button type="button" class="oz-fab" data-open-chat aria-controls="oz-chat"><svg aria-hidden="true"><use href="#i-chat"/></svg><span class="oz-sr"><span data-ar>افتح مساعد الواحة</span><span data-en>Open the Oasis Assistant</span></span></button>
+<section class="oz-chat" id="oz-chat" role="dialog" aria-modal="false" aria-labelledby="oz-chat-title" aria-hidden="true">
+  <div class="oz-chat__head">
+    <span class="oz-chat__av"><svg aria-hidden="true"><use href="#i-spark"/></svg></span>
+    <div><b id="oz-chat-title"><span data-ar>مساعد الواحة</span><span data-en>Oasis Assistant</span></b><small><span data-ar>يساعدك تختار من قائمة الواحة</span><span data-en>Helps you choose from the Oasis menu</span></small></div>
+    <button type="button" class="oz-icon-btn" data-close-chat><svg aria-hidden="true"><use href="#i-x"/></svg><span class="oz-sr"><span data-ar>إغلاق المحادثة</span><span data-en>Close chat</span></span></button>
+  </div>
+  <div class="oz-chat__log" data-chat-log role="log" aria-live="polite"></div>
+  <div class="oz-chat__gate" data-chat-gate hidden>
+    <span><span data-ar>سجّل دخولك برقم جوالك عشان تقدر تسأل مساعد الواحة.</span><span data-en>Please sign in with your phone number to chat with the Oasis Assistant.</span></span>
+    <button type="button" class="oz-btn oz-btn--sm" data-login-btn><span data-ar>تسجيل الدخول</span><span data-en>Sign in</span></button>
+  </div>
+  <div class="oz-chat__sugs" data-chat-sugs></div>
+  <form class="oz-chat__form" data-chat-form>
+    <label class="oz-sr" for="oz-chat-input"><span data-ar>اكتب سؤالك</span><span data-en>Type your question</span></label>
+    <textarea id="oz-chat-input" rows="1" maxlength="500" data-chat-input></textarea>
+    <button type="submit" class="oz-chat__send" data-chat-send><svg aria-hidden="true"><use href="#i-send"/></svg><span class="oz-sr"><span data-ar>إرسال</span><span data-en>Send</span></span></button>
+  </form>
+</section>
+
+<div class="oz-toasts" data-toasts aria-live="polite"></div>
+
+</div><!-- /#oz -->
+
+<!-- ============================================================
+     IMAGE GUIDE — CAFÉ PAGE
+     All photos are real Cloudinary URLs (cloud "utjiont5") set in the
+     IMAGES object at the top of the FOOTER CODE, one per menu drink.
+     cafeHero / cafe ← venue/cafe-interior (1037×583, the largest café photo supplied)
+     cafeCounter     ← venue/cafe-counter (small collage crop: used only as a small gallery tile)
+     outdoor         ← venue/outdoor-seating (small collage crop: small gallery tile)
+     Missing assets: no official logo file and no larger café interior photo were supplied.
+     Send them and they can replace the wordmark / hero photo.
+     ============================================================ -->
